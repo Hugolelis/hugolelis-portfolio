@@ -1,5 +1,5 @@
-:root,[data-theme=light]{color-scheme:light;--bg:#fafafa;--hero:#f0f0ee;--fg:#161616;--mute:#757575;--line:#e3e3e3;--surface:#f0f0ee;--btn:#161616;--btn-fg:#fafafa;--api:#2563eb;--cli:#7c3aed;--ai:#db2777;--tool:#16a34a}
-[data-theme=dark]{color-scheme:dark;--bg:#111;--hero:#0a0a0a;--fg:#f2f2f2;--mute:#8a8a8a;--line:#2a2a2a;--surface:#181818;--btn:#f2f2f2;--btn-fg:#111;--api:#60a5fa;--cli:#a78bfa;--ai:#f472b6;--tool:#4ade80}
+:root,[data-theme=light]{color-scheme:light;--bg:#fafafa;--fg:#161616;--mute:#757575;--line:#e3e3e3;--surface:#f0f0ee;--btn:#161616;--btn-fg:#fafafa;--api:#2563eb;--cli:#7c3aed;--ai:#db2777;--tool:#16a34a}
+[data-theme=dark]{color-scheme:dark;--bg:#111;--fg:#f2f2f2;--mute:#8a8a8a;--line:#2a2a2a;--surface:#181818;--btn:#f2f2f2;--btn-fg:#111;--api:#60a5fa;--cli:#a78bfa;--ai:#f472b6;--tool:#4ade80}
 *{box-sizing:border-box;margin:0}
 #root{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}
 body{background:var(--bg);color:var(--fg);font:16px/1.6 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
@@ -370,9 +370,6 @@ section.home+.page .eyebrow{margin-top:24px}
 
 @media(max-width:560px){.role span{display:block}.role i{display:none}}
 
-/* hero um tom mais escuro que o resto, com o topo na mesma cor enquanto a página não rola */
-section.home{width:100%;background:var(--hero);border-bottom:1px solid var(--line)}
-#root:has(section.home)>.top:not(.scrolled){background:var(--hero)}
 
 /* áreas de interesse e tecnologias no Sobre: preenchidas como o botão "Fale comigo" */
 .about .chips .chip{background:var(--fg);border-color:var(--fg);color:var(--bg);font-weight:500}
