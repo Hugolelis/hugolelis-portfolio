@@ -371,9 +371,15 @@ section.home+.page .eyebrow{margin-top:24px}
 @media(max-width:560px){.role span{display:block}.role i{display:none}}
 
 
-/* áreas de interesse e tecnologias no Sobre: preenchidas como o botão "Fale comigo" */
-.about .chips .chip{background:var(--fg);border-color:var(--fg);color:var(--bg);font-weight:500}
-
 /* hero centrado de verdade: mesmo respiro em cima e embaixo, sem herdar a margem das .eyebrow de seção */
 section.home{padding-top:32px;padding-bottom:32px}
 section.home .eyebrow{margin-top:0}
+
+/* hero: malha de pontos que acende em volta do cursor. Só com mouse; no celular a home não anima */
+@media(hover:hover) and (min-width:769px){
+  section.home{position:relative;isolation:isolate}
+  section.home::before,section.home::after{content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(var(--dot) 1.5px,transparent 2px) 0 0/24px 24px}
+  section.home::before{--dot:var(--mute);opacity:.45;mask-image:radial-gradient(closest-side,#000,transparent)}
+  section.home::after{--dot:var(--fg);opacity:0;transition:opacity .4s;mask-image:radial-gradient(220px at var(--x,50%) var(--y,50%),#000,transparent)}
+  section.home:hover::after{opacity:.85}
+}
