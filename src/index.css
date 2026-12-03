@@ -374,7 +374,7 @@ section.home .by{margin-top:clamp(22px,4vh,40px);font-size:clamp(17px,1.5vw,21px
 
 /* hero centrado de verdade: mesmo respiro em cima e embaixo, sem herdar a margem das .eyebrow de seção */
 section.home{padding-top:32px;padding-bottom:32px}
-section.home .eyebrow{margin-top:0}
+section.home .eyebrow{margin-top:0;font-size:13px;font-weight:700;color:var(--fg)}
 
 /* hero: malha de pontos que acende em volta do cursor. Só com mouse; no celular a home não anima */
 @media(hover:hover) and (min-width:769px){
