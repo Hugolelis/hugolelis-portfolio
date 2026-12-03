@@ -8,6 +8,7 @@ export function Footer() {
     { to: '/', name: t.home },
     { to: '/projetos', name: t.projects },
     { to: '/certificados', name: t.certs },
+    { to: '/blog', name: t.blog },
     { to: '/sobre', name: t.about },
   ]
   return (

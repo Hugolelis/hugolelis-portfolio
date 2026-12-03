@@ -383,3 +383,15 @@ section.home .eyebrow{margin-top:0}
   section.home::after{--dot:var(--fg);opacity:0;transition:opacity .4s;mask-image:radial-gradient(220px at var(--x,50%) var(--y,50%),#000,transparent)}
   section.home:hover::after{opacity:.85}
 }
+
+/* blog: lista em linhas com fio e a mesma animação dos cards (entrada ao rolar e subida no hover) */
+/* os fios ficam no próprio link para entrarem junto com o texto; parados no <li>, a entrada quase não aparecia */
+.posts{list-style:none;padding:0;margin-top:40px}
+.posts a{display:block;padding:24px 0;border-top:1px solid var(--line);transition:transform .3s ease}
+.posts li:last-child a{border-bottom:1px solid var(--line)}
+.posts a:hover,.posts a:focus-visible{transform:translateY(-4px)}
+@media(prefers-reduced-motion:reduce){.posts a{transition:none}.posts a:hover,.posts a:focus-visible{transform:none}}
+.posts h2{font-size:1.2rem;font-weight:600;letter-spacing:-.02em;margin:6px 0}
+.posts p{color:var(--mute)}
+.post p{margin-top:18px}
+.post h2{font-size:1.15rem;font-weight:600;letter-spacing:-.02em;margin-top:40px}

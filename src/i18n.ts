@@ -1,7 +1,7 @@
 import type { Lang } from './types'
 
 const pt = {
-  role: 'Desenvolvedor de software · Backend & IA',
+  role: 'Desenvolvedor de software',
   h1a: 'Construo para entender,',
   h1b: 'entendo para construir.',
   home: 'Início',
@@ -10,6 +10,9 @@ const pt = {
   projects: 'Projetos',
   certs: 'Certificados',
   about: 'Sobre',
+  blog: 'Blog',
+  blogTitle: 'Pensamentos sobre o que leio e construo.',
+  postNotFound: 'Post não encontrado.',
   aboutTitle: 'Desenvolvedor de software focado em backend, arquitetura e IA.',
   aboutText: 'Projeto softwares, modelo bancos relacionais e cuido do ciclo completo de aplicações, do planejamento ao deploy. Gosto de entender o que as ferramentas escondem e de times onde arquitetura e performance pesam mais do que entregar funcionalidade.',
   interestsLabel: 'Áreas de interesse',
@@ -54,7 +57,7 @@ const pt = {
 type Dict = Record<keyof typeof pt, string>
 
 const en: Dict = {
-  role: 'Software developer · Backend & AI',
+  role: 'Software developer',
   h1a: 'I build to understand,',
   h1b: 'I understand to build.',
   home: 'Home',
@@ -63,6 +66,9 @@ const en: Dict = {
   projects: 'Projects',
   certs: 'Certificates',
   about: 'About',
+  blog: 'Blog',
+  blogTitle: 'Thoughts on what I read and build.',
+  postNotFound: 'Post not found.',
   aboutTitle: 'Software developer focused on backend, architecture and AI.',
   aboutText: 'I design software, model relational databases and own the full lifecycle of applications, from planning to deploy. I like understanding what tools hide, and teams where architecture and performance matter more than shipping features.',
   interestsLabel: 'Areas of interest',

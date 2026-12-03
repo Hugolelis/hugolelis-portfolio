@@ -9,10 +9,11 @@ const items = [
   { to: '/', key: 'home' },
   { to: '/projetos', key: 'projects' },
   { to: '/certificados', key: 'certs' },
+  { to: '/blog', key: 'blog' },
   { to: '/sobre', key: 'about' },
 ] as const
 
-// topo fixo: logo e nome à esquerda, as 4 seções ao centro (hambúrguer em telas menores) e as ações à direita
+// topo fixo: logo e nome à esquerda, as 5 seções ao centro (hambúrguer em telas menores) e as ações à direita
 export function Top() {
   const { lang, theme, t, toggleLang, toggleTheme } = useApp()
   const path = usePath().replace(/\/$/, '') || '/'
@@ -44,7 +45,7 @@ export function Top() {
     }
   }, [menuOpen])
 
-  const isActive = (to: string) => path === to || (to === '/projetos' && path.startsWith('/projetos/'))
+  const isActive = (to: string) => path === to || (to !== '/' && path.startsWith(`${to}/`))
 
   return (
     <>
