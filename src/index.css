@@ -368,7 +368,8 @@ section.home+.page .eyebrow{margin-top:24px}
   section.home>:not(h1),h1.intro .w,#root>.top,footer{animation:none}
 }
 
-@media(max-width:560px){.role span{display:block}.role i{display:none}}
+/* nome assinando o hero, abaixo da frase */
+section.home .by{margin-top:clamp(22px,4vh,40px);font-size:clamp(17px,1.5vw,21px);font-weight:800;letter-spacing:-.02em;color:var(--fg)}
 
 
 /* hero centrado de verdade: mesmo respiro em cima e embaixo, sem herdar a margem das .eyebrow de seção */

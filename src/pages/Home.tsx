@@ -23,13 +23,14 @@ export function Home() {
   return (
     <>
     <section className="home" onPointerMove={spot}>
-      <p className="eyebrow role"><span>{t.role}</span><i aria-hidden="true"> · </i><span>Hugo Lelis</span></p>
+      <p className="eyebrow">{t.role}</p>
       <h1 className={intro ? 'intro' : undefined} aria-label={`${t.h1a} ${t.h1b}`}>
         <span aria-hidden="true">
           <span className="ph">{words(t.h1a)}</span>
           <span className="ph">{words(t.h1b, 'dim')}</span>
         </span>
       </h1>
+      <p className="by" style={{ '--d': 8 } as React.CSSProperties}>Hugo Lelis</p>
     </section>
     <Projects compact />
     <Certificates compact />
