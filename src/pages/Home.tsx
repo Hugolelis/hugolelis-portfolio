@@ -14,7 +14,7 @@ export function Home() {
   // cada palavra entra em sequência; a segunda frase fica em tom mais suave
   const words = (s: string, cls?: string) =>
     s.split(' ').map((w, n, all) => <span key={i} className={cls ? `w ${cls}` : 'w'} style={{ '--i': i++ } as React.CSSProperties}>{w}{n < all.length - 1 && ' '}</span>) // sem espaço no fim, senão a linha fica fora do centro
-  // posição do cursor para os pontos do hero acenderem em volta dele
+  // posição do cursor para a luz de fundo do hero acompanhar
   const spot = (e: React.PointerEvent<HTMLElement>) => {
     const r = e.currentTarget.getBoundingClientRect()
     e.currentTarget.style.setProperty('--x', `${e.clientX - r.left}px`)
