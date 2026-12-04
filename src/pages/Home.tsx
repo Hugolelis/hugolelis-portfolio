@@ -27,7 +27,7 @@ export function Home() {
       <p className="by" style={{ '--d': 8 } as React.CSSProperties}>Hugo Lelis</p>
       <button className="scrolldown" style={{ '--d': 9 } as React.CSSProperties} aria-label={t.scrollDown} title={t.scrollDown}
         onClick={e => e.currentTarget.parentElement?.nextElementSibling?.scrollIntoView({ behavior: 'smooth' })}>
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6" /></svg>
+        <i aria-hidden="true" />
       </button>
     </section>
     <Projects compact />

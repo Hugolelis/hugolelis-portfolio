@@ -376,16 +376,21 @@ section.home .by{margin-top:clamp(22px,4vh,40px);font-size:clamp(17px,1.5vw,21px
 section.home{padding-top:32px;padding-bottom:32px}
 section.home .eyebrow{margin-top:0;font-size:13px;font-weight:700;color:var(--fg)}
 
-/* hero: luz suave e parada atrás do conteúdo */
+/* hero: luz suave atrás do conteúdo, parada no lugar e pulsando */
 section.home{position:relative;isolation:isolate}
-section.home::before{content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(min(480px,95vw) at 50% 50%,color-mix(in srgb,var(--fg) var(--glow,7%),transparent),transparent);mask-image:linear-gradient(transparent,#000 18%,#000 82%,transparent)}
+section.home::before{content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(closest-side,color-mix(in srgb,var(--fg) var(--glow,7%),transparent),transparent)} /* closest-side: some antes da borda, senão o pulso mostra um quadrado */
+@media(min-width:769px) and (prefers-reduced-motion:no-preference){section.home::before{animation:glow 4s ease-in-out infinite}.scrolldown i::after{animation:drop 2.2s cubic-bezier(.6,0,.3,1) infinite}}
+@keyframes drop{from{transform:translateY(-100%)}to{transform:translateY(200%)}}
+@keyframes glow{0%,100%{opacity:.45;transform:scale(.82)}50%{opacity:1;transform:none}} /* só encolhe: crescer criaria rolagem lateral */
 /* no claro a sombra precisa ser bem mais forte para aparecer; a linha cinza escurece junto para não perder leitura */
-[data-theme=light] section.home{--glow:28%}
-[data-theme=light] section.home h1 .dim{color:#4d4d4d}
+[data-theme=light] section.home{--glow:38%}
+[data-theme=light] section.home h1 .dim{color:#3d3d3d}
 
-/* seta no pé do hero chamando para rolar; some em telas baixas, onde encostaria no nome */
-.scrolldown{position:absolute;left:0;right:0;bottom:16px;margin:0 auto;width:40px;height:40px;display:flex;align-items:center;justify-content:center;border:1px solid var(--line);border-radius:50%;background:none;color:var(--fg);cursor:pointer;transition:border-color .2s}
-.scrolldown:hover{border-color:var(--fg)}
+/* convite a rolar no pé do hero: um fio por onde um traço desce; some em telas baixas, onde encostaria no nome */
+.scrolldown{position:absolute;left:0;right:0;bottom:16px;margin:0 auto;width:44px;display:flex;justify-content:center;padding:4px 0;border:0;background:none;cursor:pointer}
+.scrolldown i{position:relative;width:2px;height:56px;border-radius:2px;overflow:hidden;background:color-mix(in srgb,var(--fg) 28%,transparent);transition:background .2s}
+.scrolldown:hover i{background:color-mix(in srgb,var(--fg) 50%,transparent)}
+.scrolldown i::after{content:'';position:absolute;left:0;top:0;width:100%;height:50%;background:var(--fg)}
 @media(max-height:500px){.scrolldown{display:none}}
 section.home+.page{scroll-margin-top:60px}
 
