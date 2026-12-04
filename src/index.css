@@ -376,15 +376,22 @@ section.home .by{margin-top:clamp(22px,4vh,40px);font-size:clamp(17px,1.5vw,21px
 section.home{padding-top:32px;padding-bottom:32px}
 section.home .eyebrow{margin-top:0;font-size:13px;font-weight:700;color:var(--fg)}
 
-/* hero: luz suave atrás do conteúdo, parada no lugar e pulsando */
-section.home{position:relative;isolation:isolate}
-section.home::before{content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(closest-side,color-mix(in srgb,var(--fg) var(--glow,7%),transparent),transparent)} /* closest-side: some antes da borda, senão o pulso mostra um quadrado */
-@media(min-width:769px) and (prefers-reduced-motion:no-preference){section.home::before{animation:glow 4s ease-in-out infinite}.scrolldown i::after{animation:drop 2.2s cubic-bezier(.6,0,.3,1) infinite}}
+/* hero: anéis da Arquitetura Limpa atrás da frase; a máscara apaga o miolo para nenhuma linha passar sob as letras */
+section.home{position:relative;isolation:isolate;overflow:hidden}
+.rings{position:absolute;left:50%;top:50%;margin:-400px 0 0 -400px;z-index:-1;pointer-events:none;mask-image:radial-gradient(ellipse 380px 135px at center,transparent 82%,#000 114%)}
+.rings circle{fill:none;stroke:color-mix(in srgb,var(--fg) 20%,transparent)}
+[data-theme=light] .rings circle{stroke:color-mix(in srgb,var(--fg) 28%,transparent)}
+.rings g:nth-child(even)>circle{stroke-dasharray:3 7}
+.rings circle.dot{fill:var(--fg);stroke:none}
+@media(min-width:769px) and (prefers-reduced-motion:no-preference){
+  .rings .orbit{animation:orbit calc(22s + var(--i)*11s) linear infinite}
+  .rings g:nth-child(even) .orbit{animation-direction:reverse}
+  .scrolldown i::after{animation:drop 2.2s cubic-bezier(.6,0,.3,1) infinite}
+}
+/* telas largas: a frase cresce, então os anéis e o miolo apagado crescem junto */
+@media(min-width:1100px){.rings{width:1000px;height:1000px;margin:-500px 0 0 -500px;mask-image:radial-gradient(ellipse 500px 180px at center,transparent 82%,#000 114%)}}
+@keyframes orbit{to{transform:rotate(360deg)}}
 @keyframes drop{from{transform:translateY(-100%)}to{transform:translateY(200%)}}
-@keyframes glow{0%,100%{opacity:.45;transform:scale(.82)}50%{opacity:1;transform:none}} /* só encolhe: crescer criaria rolagem lateral */
-/* no claro a sombra precisa ser bem mais forte para aparecer; a linha cinza escurece junto para não perder leitura */
-[data-theme=light] section.home{--glow:38%}
-[data-theme=light] section.home h1 .dim{color:#3d3d3d}
 
 /* convite a rolar no pé do hero: um fio por onde um traço desce; some em telas baixas, onde encostaria no nome */
 .scrolldown{position:absolute;left:0;right:0;bottom:16px;margin:0 auto;width:44px;display:flex;justify-content:center;padding:4px 0;border:0;background:none;cursor:pointer}

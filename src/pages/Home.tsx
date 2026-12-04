@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Books } from '../components/Books'
+import { Rings } from '../components/Rings'
 import { Blog } from './Blog'
 import { Certificates } from './Certificates'
 import { Projects } from './Projects'
@@ -17,6 +18,7 @@ export function Home() {
   return (
     <>
     <section className="home">
+      <Rings />
       <p className="eyebrow">{t.role}</p>
       <h1 className={intro ? 'intro' : undefined} aria-label={`${t.h1a} ${t.h1b}`}>
         <span aria-hidden="true">
