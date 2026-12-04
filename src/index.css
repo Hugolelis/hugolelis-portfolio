@@ -379,7 +379,10 @@ section.home .eyebrow{margin-top:0;font-size:13px;font-weight:700;color:var(--fg
 /* hero: uma luz suave, sem textura atrás das letras, que acompanha o cursor. Só com mouse; no celular a home não anima */
 @media(hover:hover) and (min-width:769px){
   section.home{position:relative;isolation:isolate}
-  section.home::before{content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(480px at var(--x,50%) var(--y,50%),color-mix(in srgb,var(--fg) 7%,transparent),transparent);mask-image:linear-gradient(transparent,#000 18%,#000 82%,transparent)}
+  section.home::before{content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(480px at var(--x,50%) var(--y,50%),color-mix(in srgb,var(--fg) var(--glow,7%),transparent),transparent);mask-image:linear-gradient(transparent,#000 18%,#000 82%,transparent)}
+  /* no claro a sombra precisa ser bem mais forte para aparecer; a linha cinza escurece junto para não perder leitura */
+  [data-theme=light] section.home{--glow:28%}
+  [data-theme=light] section.home h1 .dim{color:#4d4d4d}
 }
 
 /* blog: lista em linhas com fio e a mesma animação dos cards (entrada ao rolar e subida no hover) */
