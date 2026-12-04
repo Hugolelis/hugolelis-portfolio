@@ -20,7 +20,7 @@ a{color:inherit;text-decoration:none}
 .tools .icon{padding:0;width:34px}
 .tools .contact{width:34px;padding:0;gap:8px}
 .contact span{display:none}
-@media(max-width:359px){.logo b{display:none}}
+@media(max-width:560px){.logo b{display:none}} /* no celular, só a marca */
 
 /* home */
 .route{display:contents}
@@ -376,14 +376,18 @@ section.home .by{margin-top:clamp(22px,4vh,40px);font-size:clamp(17px,1.5vw,21px
 section.home{padding-top:32px;padding-bottom:32px}
 section.home .eyebrow{margin-top:0;font-size:13px;font-weight:700;color:var(--fg)}
 
-/* hero: uma luz suave, sem textura atrás das letras, que acompanha o cursor. Só com mouse; no celular a home não anima */
-@media(hover:hover) and (min-width:769px){
-  section.home{position:relative;isolation:isolate}
-  section.home::before{content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(480px at var(--x,50%) var(--y,50%),color-mix(in srgb,var(--fg) var(--glow,7%),transparent),transparent);mask-image:linear-gradient(transparent,#000 18%,#000 82%,transparent)}
-  /* no claro a sombra precisa ser bem mais forte para aparecer; a linha cinza escurece junto para não perder leitura */
-  [data-theme=light] section.home{--glow:28%}
-  [data-theme=light] section.home h1 .dim{color:#4d4d4d}
-}
+/* hero: luz suave e parada atrás do conteúdo */
+section.home{position:relative;isolation:isolate}
+section.home::before{content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(min(480px,95vw) at 50% 50%,color-mix(in srgb,var(--fg) var(--glow,7%),transparent),transparent);mask-image:linear-gradient(transparent,#000 18%,#000 82%,transparent)}
+/* no claro a sombra precisa ser bem mais forte para aparecer; a linha cinza escurece junto para não perder leitura */
+[data-theme=light] section.home{--glow:28%}
+[data-theme=light] section.home h1 .dim{color:#4d4d4d}
+
+/* seta no pé do hero chamando para rolar; some em telas baixas, onde encostaria no nome */
+.scrolldown{position:absolute;left:0;right:0;bottom:16px;margin:0 auto;width:40px;height:40px;display:flex;align-items:center;justify-content:center;border:1px solid var(--line);border-radius:50%;background:none;color:var(--fg);cursor:pointer;transition:border-color .2s}
+.scrolldown:hover{border-color:var(--fg)}
+@media(max-height:500px){.scrolldown{display:none}}
+section.home+.page{scroll-margin-top:60px}
 
 /* blog: lista em linhas com fio e a mesma animação dos cards (entrada ao rolar e subida no hover) */
 /* os fios ficam no próprio link para entrarem junto com o texto; parados no <li>, a entrada quase não aparecia */

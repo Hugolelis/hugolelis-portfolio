@@ -14,15 +14,9 @@ export function Home() {
   // cada palavra entra em sequência; a segunda frase fica em tom mais suave
   const words = (s: string, cls?: string) =>
     s.split(' ').map((w, n, all) => <span key={i} className={cls ? `w ${cls}` : 'w'} style={{ '--i': i++ } as React.CSSProperties}>{w}{n < all.length - 1 && ' '}</span>) // sem espaço no fim, senão a linha fica fora do centro
-  // posição do cursor para a luz de fundo do hero acompanhar
-  const spot = (e: React.PointerEvent<HTMLElement>) => {
-    const r = e.currentTarget.getBoundingClientRect()
-    e.currentTarget.style.setProperty('--x', `${e.clientX - r.left}px`)
-    e.currentTarget.style.setProperty('--y', `${e.clientY - r.top}px`)
-  }
   return (
     <>
-    <section className="home" onPointerMove={spot}>
+    <section className="home">
       <p className="eyebrow">{t.role}</p>
       <h1 className={intro ? 'intro' : undefined} aria-label={`${t.h1a} ${t.h1b}`}>
         <span aria-hidden="true">
@@ -31,6 +25,10 @@ export function Home() {
         </span>
       </h1>
       <p className="by" style={{ '--d': 8 } as React.CSSProperties}>Hugo Lelis</p>
+      <button className="scrolldown" style={{ '--d': 9 } as React.CSSProperties} aria-label={t.scrollDown} title={t.scrollDown}
+        onClick={e => e.currentTarget.parentElement?.nextElementSibling?.scrollIntoView({ behavior: 'smooth' })}>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6" /></svg>
+      </button>
     </section>
     <Projects compact />
     <Certificates compact />
