@@ -83,7 +83,12 @@ footer a{transition:color .2s}footer a:hover{color:var(--fg)}
 .media{display:flex;align-items:center;justify-content:center;aspect-ratio:4/3;margin-bottom:.75rem;border:1px solid var(--border);padding:1rem;border-radius:10px;background:var(--term-bg);overflow:hidden;transition:transform .3s ease}
 .certs .media{padding:0}
 .card:hover .media,.card:focus-visible .media{transform:translateY(-4px)}
-.media img{width:100%;height:100%;object-fit:contain;border-radius:6px;transition:transform .5s ease}
+.media img{width:100%;height:100%;object-fit:contain;border-radius:6px;transition:transform .5s ease,opacity .3s ease}
+/* carregando: anel no centro da moldura enquanto a imagem não chega */
+.media,.pmedia{position:relative}
+.media img.pending,.pmedia img.pending{opacity:0}
+.imgload{position:absolute;top:50%;left:50%;width:28px;height:28px;margin:-14px 0 0 -14px;border:2px solid color-mix(in srgb,var(--fg) 18%,transparent);border-top-color:var(--fg);border-radius:50%;animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(1turn)}}
 .certs .media img{object-fit:cover;border-radius:0}
 .card:hover .media img{transform:scale(1.02)}
 .banner{color:var(--text);font:600 1.6rem/1.3 'JetBrains Mono',monospace;letter-spacing:.08em;text-transform:uppercase;text-align:center;margin:0}

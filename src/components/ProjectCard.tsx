@@ -1,5 +1,6 @@
 import { useApp } from '../context/AppContext'
 import { Banner } from './Banner'
+import { Img } from './Img'
 import { Reveal } from './Reveal'
 import { Link } from './Link'
 import { projectSlug } from '../utils/projectSlug'
@@ -12,7 +13,7 @@ export function ProjectCard({ project, index }: { project: Project; index: numbe
         <Link to={`/projetos/${projectSlug(project)}`} className="card">
           <span className="media">
             {project.image ? (
-              <img src={project.image} alt="" loading="lazy" />
+              <Img src={project.image} alt="" loading="lazy" />
             ) : (
               <Banner text={project.banner?.[lang] ?? project.type} />
             )}
