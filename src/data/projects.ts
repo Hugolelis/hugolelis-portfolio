@@ -2,6 +2,57 @@ import type { Project } from '../types'
 
 export const projects: Project[] = [
   {
+    id: 7,
+    title: { pt: 'Nexo', en: 'Nexo' },
+    tag: 'Expo · Fastify · PostgreSQL · Prisma',
+    type: 'APP',
+    description: {
+      pt: [
+        'Rede social para gamers: descobrir jogos, organizar a biblioteca, avaliar e acompanhar os amigos',
+        'Projeto em equipe: API Fastify + PostgreSQL com catálogo da IGDB em cache e app Expo para iOS, Android e web',
+      ],
+      en: [
+        'Social platform for gamers: discover games, track your library, rate them and follow your friends',
+        'Team project: Fastify + PostgreSQL API with a cached IGDB catalog and an Expo app for iOS, Android and web',
+      ],
+    },
+    year: '2026',
+    link: 'https://github.com/Hugolelis/nexo-app',
+    features: {
+      pt: [
+        'Biblioteca: status por jogo, progresso, favoritos e listas públicas ou privadas',
+        'Avaliações: nota e texto publicados na hora, com denúncia e moderação posterior',
+        'Social: perfis públicos, seguir pessoas, feed de atividades e notificações',
+        'Sessões: JWT de 15 minutos e refresh token rotativo, com logout por sessão',
+        'Administração: painel de métricas, bloqueio de usuários, fila de moderação e auditoria',
+        'Documentação: contrato OpenAPI com Swagger em /docs e coleção do Postman',
+      ],
+      en: [
+        'Library: status per game, progress, favorites and public or private lists',
+        'Reviews: score and text published right away, with reports and after-the-fact moderation',
+        'Social: public profiles, follows, activity feed and notifications',
+        'Sessions: 15-minute JWT and a rotating refresh token, with per-session logout',
+        'Administration: metrics dashboard, user blocking, moderation queue and audit log',
+        'Docs: OpenAPI contract with Swagger UI at /docs and a Postman collection',
+      ],
+    },
+    caseStudy: {
+      problem: {
+        pt: 'Quem acompanha o que joga costuma usar planilhas ou plataformas presas a uma loja só. E um catálogo vindo de terceiros deixa o app refém da disponibilidade deles.',
+        en: 'People who track what they play tend to use spreadsheets or platforms tied to a single store. And a third-party catalog leaves the app at the mercy of its uptime.',
+      },
+      decision: {
+        pt: 'Todo resultado da IGDB vai para um cache no PostgreSQL e as leituras saem sempre dele: se a IGDB cai, o usuário vê dados antigos em vez de erro. O backend é organizado por funcionalidade, um módulo por domínio.',
+        en: 'Every IGDB result is cached in PostgreSQL and reads always come from it: if IGDB goes down, users see stale data instead of errors. The backend is organized by feature, one module per domain.',
+      },
+      facts: ['iOS · Android · Web', 'IGDB cache in PostgreSQL', 'Vitest + GitHub Actions'],
+    },
+    banner: {
+      pt: 'NEXO',
+      en: 'NEXO',
+    },
+  },
+  {
     id: 6,
     title: { pt: 'Person Detector', en: 'Person Detector' },
     tag: 'Python · YOLOv8 · PySide6 · OpenCV',
