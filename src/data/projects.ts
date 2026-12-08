@@ -47,10 +47,7 @@ export const projects: Project[] = [
       },
       facts: ['iOS · Android · Web', 'IGDB cache in PostgreSQL', 'Vitest + GitHub Actions'],
     },
-    banner: {
-      pt: 'NEXO',
-      en: 'NEXO',
-    },
+    image: '/projects/nexo.png',
   },
   {
     id: 6,
