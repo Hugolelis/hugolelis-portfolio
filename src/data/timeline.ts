@@ -4,28 +4,30 @@ import type { TimelineEntry } from '../types'
 export const timeline: TimelineEntry[] = [
   {
     id: 'metta-innovations',
-    role: { pt: 'Desenvolvedor de Software', en: 'Software Developer' },
-    org: { pt: 'Metta Innovations · Estágio', en: 'Metta Innovations · Internship' },
+    role: { pt: 'Estagiário de Desenvolvimento de Software', en: 'Software Developer Intern' },
+    org: { pt: 'Metta Innovations', en: 'Metta Innovations' },
     period: { pt: 'Jul 2025', en: 'Jul 2025' },
     current: true,
     category: 'work',
     description: {
-      pt: ['Empresa de visão computacional, onde desenvolvo em Python e C++'],
-      en: ['Computer vision company, where I build with Python and C++'],
+      pt: ['Empresa de visão computacional e inteligência artificial'],
+      en: ['Computer vision and artificial intelligence company'],
     },
     details: {
       pt: [
-        'Desenvolvi e mantive aplicações em C++ e Python, com integração a 2 bancos de dados: MySQL e PostgreSQL',
+        'Desenvolvi e mantive aplicações em C++ e Python, integradas a dois bancos de dados: MySQL e PostgreSQL',
         'Construí interfaces com Qt/QML e containerizei serviços com Docker, padronizando os ambientes',
-        'Escrevi testes unitários e atuei em time Scrumban (Scrum e Kanban), contribuindo para a qualidade do código',
+        'Trabalhei com dumps de banco de dados e Nginx',
+        'Escrevi testes unitários e atuei em um time Scrumban (Scrum e Kanban), contribuindo para a qualidade do código',
       ],
       en: [
-        'Built and maintained C++ and Python applications integrated with 2 databases: MySQL and PostgreSQL',
-        'Built interfaces with Qt/QML and containerized services with Docker, standardizing the environments',
+        'Developed and maintained applications in C++ and Python, integrated with two databases: MySQL and PostgreSQL',
+        'Built interfaces with Qt/QML and containerized services with Docker, standardizing environments',
+        'Worked with database dumps and Nginx',
         'Wrote unit tests and worked in a Scrumban team (Scrum and Kanban), contributing to code quality',
       ],
     },
-    skills: ['C++', 'Python', 'Qt/QML', 'MySQL', 'PostgreSQL', 'Docker', 'Unit tests', 'Scrumban'],
+    skills: ['C++', 'Python', 'Qt/QML', 'MySQL', 'PostgreSQL', 'Docker', 'Nginx', 'Scrumban'],
   },
   {
     id: 'unifoa',
@@ -35,17 +37,17 @@ export const timeline: TimelineEntry[] = [
     current: true,
     category: 'education',
     description: {
-      pt: ['Graduação em Sistemas de Informação, com foco em arquitetura, algoritmos e desenvolvimento de software'],
-      en: ['Information Systems degree, focused on architecture, algorithms, and software development'],
+      pt: ['Graduação em Sistemas de Informação, com foco em arquitetura de software, algoritmos e desenvolvimento backend'],
+      en: ['Information Systems degree, focused on software architecture, algorithms and backend development'],
     },
     details: {
       pt: [
-        'Previsão de conclusão em 2027, com coeficiente de rendimento de 8,9/10',
-        'Monitor bolsista de 3 disciplinas: Programação Backend, Banco de Dados e Estruturas de Dados e Algoritmos',
+        'Coeficiente de rendimento de 8,9/10, com conclusão prevista para 2027',
+        'Monitor bolsista em três disciplinas (Programação Backend, Banco de Dados e Estruturas de Dados e Algoritmos), tirando dúvidas e acompanhando os alunos nos exercícios',
       ],
       en: [
-        'Expected graduation in 2027, with a GPA of 8.9/10',
-        'Scholarship teaching assistant for 3 courses: Backend Programming, Databases, and Data Structures and Algorithms',
+        'GPA of 8.9/10, with graduation expected in 2027',
+        'Scholarship teaching assistant for three courses (Backend Programming, Databases, and Data Structures and Algorithms), answering questions and guiding students through exercises',
       ],
     },
     skills: ['Data structures', 'Algorithms', 'Backend', 'Databases'],
@@ -57,8 +59,8 @@ export const timeline: TimelineEntry[] = [
     period: { pt: '2023', en: '2023' },
     category: 'competition',
     description: {
-      pt: ['Competição nacional de programação em Python, realizada na faculdade Inatel, meu primeiro contato com programação'],
-      en: ['National Python programming competition, held at Inatel college, my first contact with programming'],
+      pt: ['Competição nacional de programação em Python sediada no Inatel. Foi meu primeiro contato com programação e o ponto de partida de tudo o que vem abaixo'],
+      en: ['National Python programming competition hosted at Inatel. My first contact with programming, and the starting point for everything below'],
     },
   },
 ]

@@ -21,7 +21,9 @@ export function Certificates({ compact = false }: { compact?: boolean }) {
       <section>
         <Reveal>
           <div className="head">
-            <span className="eyebrow">{t.certs} · {certificates.length}</span>
+            {compact
+              ? <h2 className="sec">{t.certs}</h2>
+              : <span className="eyebrow">{t.certs} · {certificates.length}</span>}
             {!compact && <h1 className="title">{t.cTitle}</h1>}
           </div>
         </Reveal>
@@ -44,7 +46,7 @@ export function Certificates({ compact = false }: { compact?: boolean }) {
         {compact ? (
           <Reveal>
             <div className="showmore">
-              <Link to="/certificados" className="viewall">{t.viewAll} <span aria-hidden="true">→</span></Link>
+              <Link to="/certificados" className="btn solid viewall">{t.viewAll} <span aria-hidden="true">→</span></Link>
             </div>
           </Reveal>
         ) : remaining > 0 && (

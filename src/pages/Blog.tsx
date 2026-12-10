@@ -17,7 +17,9 @@ export function Blog({ compact = false }: { compact?: boolean }) {
       <section className="narrow">
         <Reveal>
           <div className="head">
-            <span className="eyebrow">Blog · {posts.length}</span>
+            {compact
+              ? <h2 className="sec">Blog</h2>
+              : <span className="eyebrow">Blog · {posts.length}</span>}
             {!compact && <h1 className="title">{t.blogTitle}</h1>}
           </div>
         </Reveal>
@@ -38,7 +40,7 @@ export function Blog({ compact = false }: { compact?: boolean }) {
         {compact && (
           <Reveal>
             <div className="showmore">
-              <Link to="/blog" className="viewall">{t.viewAll} <span aria-hidden="true">→</span></Link>
+              <Link to="/blog" className="btn solid viewall">{t.viewAll} <span aria-hidden="true">→</span></Link>
             </div>
           </Reveal>
         )}

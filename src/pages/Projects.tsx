@@ -14,7 +14,9 @@ export function Projects({ compact = false }: { compact?: boolean }) {
       <section>
         <Reveal>
           <div className="head">
-            <span className="eyebrow">{t.projects} · {projects.length}</span>
+            {compact
+              ? <h2 className="sec">{t.projects}</h2>
+              : <span className="eyebrow">{t.projects} · {projects.length}</span>}
             {!compact && <h1 className="title">{t.pTitle}</h1>}
           </div>
         </Reveal>
@@ -24,7 +26,7 @@ export function Projects({ compact = false }: { compact?: boolean }) {
         {compact && (
           <Reveal>
             <div className="showmore">
-              <Link to="/projetos" className="viewall">{t.viewAll} <span aria-hidden="true">→</span></Link>
+              <Link to="/projetos" className="btn solid viewall">{t.viewAll} <span aria-hidden="true">→</span></Link>
             </div>
           </Reveal>
         )}
