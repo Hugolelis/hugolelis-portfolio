@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { Banner } from '../components/Banner'
-import { Img } from '../components/Img'
+import { Gallery } from '../components/Gallery'
 import { Link } from '../components/Link'
 import { ProjectCard } from '../components/ProjectCard'
 import { Reveal } from '../components/Reveal'
@@ -51,11 +51,9 @@ export function Project({ slug }: { slug: string }) {
             </a>
           </div>
         )}
-        <div className="pmedia rise d3">
-          {project.image
-            ? <Img src={project.image} alt={project.title[lang]} />
-            : <Banner text={project.banner?.[lang] ?? project.type} />}
-        </div>
+        {project.images?.length
+          ? <Gallery images={project.images} title={project.title[lang]} />
+          : <div className="pmedia rise d3"><Banner text={project.banner?.[lang] ?? project.type} /></div>}
 
         <div className="psec"><Reveal>
           <h2 className="label">{t.problem}</h2>

@@ -17,7 +17,8 @@ export interface Project {
   year: string
   link?: string
   deploy?: string
-  image?: string
+  /** screenshots, first one is the cover */
+  images?: string[]
   /** shown instead of a screenshot when the project has none */
   banner?: LocalizedText
   features: LocalizedList

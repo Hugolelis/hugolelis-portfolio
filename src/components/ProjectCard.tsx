@@ -12,8 +12,8 @@ export function ProjectCard({ project, index }: { project: Project; index: numbe
       <Reveal delay={(index % 3) * 0.12}>
         <Link to={`/projetos/${projectSlug(project)}`} className="card">
           <span className="media">
-            {project.image ? (
-              <Img src={project.image} alt="" loading="lazy" />
+            {project.images?.length ? (
+              <Img src={project.images[0]} alt="" loading="lazy" />
             ) : (
               <Banner text={project.banner?.[lang] ?? project.type} />
             )}

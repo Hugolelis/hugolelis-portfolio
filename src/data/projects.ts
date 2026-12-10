@@ -47,7 +47,7 @@ export const projects: Project[] = [
       },
       facts: ['iOS · Android · Web', 'IGDB cache in PostgreSQL', 'Vitest + GitHub Actions'],
     },
-    image: '/projects/nexo.png',
+    images: ['/projects/nexo/01.webp', '/projects/nexo/02.webp', '/projects/nexo/03.webp', '/projects/nexo/04.webp', '/projects/nexo/05.webp'],
   },
   {
     id: 6,
@@ -95,7 +95,7 @@ export const projects: Project[] = [
       },
       facts: ['14.8 fps, CPU only', 'Clips + CSV + occupancy chart', 'pytest + Docker'],
     },
-    image: '/projects/person-detector.webp',
+    images: ['/projects/person-detector/01.webp', '/projects/person-detector/02.webp', '/projects/person-detector/03.webp', '/projects/person-detector/04.webp'],
   },
   {
     id: 1,
@@ -143,10 +143,7 @@ export const projects: Project[] = [
       },
       facts: ['Rate limiting + CORS', 'Swagger /docs', 'Graceful shutdown'],
     },
-    banner: {
-      pt: 'API REST',
-      en: 'REST API',
-    },
+    images: ['/projects/generator-api/01.webp', '/projects/generator-api/02.webp', '/projects/generator-api/03.webp', '/projects/generator-api/04.webp'],
   },
   {
     id: 4,
@@ -194,7 +191,7 @@ export const projects: Project[] = [
       },
       facts: ['C++17, zero deps', 'ISO/IEC 18004', 'Terminal + PBM/PNG'],
     },
-    image: '/projects/qrcode.png',
+    images: ['/projects/qrcode/01.webp', '/projects/qrcode/02.webp', '/projects/qrcode/03.webp', '/projects/qrcode/04.webp', '/projects/qrcode/05.webp'],
   },
   {
     id: 3,
@@ -242,7 +239,7 @@ export const projects: Project[] = [
       },
       facts: ['300+ stopwords PT/EN', 'TXT · PDF · DOCX', 'Type-token ratio, hapax'],
     },
-    image: '/projects/lexio.png',
+    images: ['/projects/lexio/01.webp', '/projects/lexio/02.webp', '/projects/lexio/03.webp', '/projects/lexio/04.webp', '/projects/lexio/05.webp'],
   },
   {
     id: 2,
@@ -288,6 +285,6 @@ export const projects: Project[] = [
       },
       facts: ['MP4 720p/1080p/1440p', 'MP3 192 kbps', 'Duplicate protection'],
     },
-    image: '/projects/yt-downloader.png',
+    images: ['/projects/yt-downloader/01.webp', '/projects/yt-downloader/02.webp', '/projects/yt-downloader/03.webp', '/projects/yt-downloader/04.webp'],
   },
 ]
