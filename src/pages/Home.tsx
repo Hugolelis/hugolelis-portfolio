@@ -6,9 +6,12 @@ import { Projects } from './Projects'
 import { useApp } from '../context/AppContext'
 
 export function Home() {
-  const { t } = useApp()
-  // a entrada palavra a palavra só vale na abertura; depois disso, trocar de idioma não reanima a frase
+  const { t, lang } = useApp()
+  // a entrada palavra a palavra só vale na abertura. Trocar de idioma encerra a entrada na hora:
+  // as palavras são novas (outra quantidade), e com a entrada ainda ativa elas animavam de novo
   const [intro, setIntro] = useState(true)
+  const [introLang, setIntroLang] = useState(lang)
+  if (lang !== introLang) { setIntroLang(lang); setIntro(false) }
   useEffect(() => { const id = setTimeout(() => setIntro(false), 2600); return () => clearTimeout(id) }, [])
   let i = 0
   // cada palavra entra em sequência; a segunda frase fica em tom mais suave
