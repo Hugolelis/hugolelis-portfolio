@@ -264,8 +264,10 @@ h1.intro .w{animation:rise 1s cubic-bezier(.16,1,.3,1) both;animation-delay:calc
 .back:hover span{transform:translateX(-3px)}
 .back + .pmeta{margin-top:22px}
 
-/* home no celular: tudo cabe em uma tela, sem rolar */
+/* home no celular: tudo cabe em uma tela, sem rolar. O respiro de baixo reserva a área do indicador de rolagem
+   (16px ou 9vh do fundo + 44px de altura + os 32px do respiro de cima), para o conteúdo ficar no meio do espaço livre e não da tela toda */
 @media(max-width:560px){
+  section.home{padding-bottom:92px}
   .eyebrow{margin-bottom:18px}
   section.home h1{font-size:clamp(1.35rem,6.9vw,2.05rem)}
   .chips{gap:.35rem;margin-top:20px}
@@ -331,7 +333,7 @@ h1.intro .w{animation:rise 1s cubic-bezier(.16,1,.3,1) both;animation-delay:calc
 .bmeta{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:14px}
 .bauthor{font-size:.9rem;font-weight:500;color:var(--fg)}
 .btag{padding:.18rem .65rem;border:1px solid var(--border);border-radius:99px;font-size:.78rem;color:var(--muted)}
-.bhint{margin-top:18px;display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:.78rem;color:var(--muted)}
+.bhint{position:absolute;top:100%;left:0;margin-top:18px;display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:.78rem;color:var(--muted)}
 .bhint kbd{padding:1px 7px;border:1px solid var(--line);border-bottom-width:2px;border-radius:6px;font:.68rem 'JetBrains Mono',monospace;color:var(--muted);background:var(--surface)}
 @media(max-width:560px){.bshelf{--W:118px;--H:157px;--D:24px;gap:3px}.bk-stitle{font-size:10px}}
 @media(prefers-reduced-motion:reduce){.bslot,.bk{transition:none}.binfo-slot.on{animation:none}}
@@ -348,9 +350,10 @@ h1.intro .w{animation:rise 1s cubic-bezier(.16,1,.3,1) both;animation-delay:calc
 /* títulos das seções na home (projetos, certificados, blog e leituras): só o nome, em destaque e sem contagem */
 .sec,.shelfhome .tl .label{display:flex;justify-content:center;align-items:baseline;gap:.6rem;margin:clamp(44px,8vw,72px) 0 2.2rem;color:var(--fg);font:500 clamp(1.4rem,2.6vw,1.75rem)/1.2 Inter,system-ui,sans-serif;letter-spacing:-.03em;text-transform:none}
 .shelfhome .tl .label .n{display:none}
-.shelfhome .tl{margin-top:0}
+.shelfhome .tl{position:relative;margin-top:0}
 .shelfhome .binfo{text-align:left}
 section.home+.page .sec{margin-top:24px}
+section.home~.page:last-child{padding-bottom:calc(64px + clamp(44px,8vw,72px))}
 
 /* projetos e certificados na home: grade 2x2 mais estreita, para os cards não ficarem enormes */
 .gallery.tight,.gallery.certs.two{max-width:720px;margin-left:auto;margin-right:auto;column-gap:1.5rem}
@@ -401,6 +404,7 @@ section.home .by{margin-top:clamp(22px,4vh,40px);font-size:clamp(17px,1.5vw,21px
 .scrolldown:hover i{background:color-mix(in srgb,var(--fg) 50%,transparent)}
 .scrolldown i::after{content:'';position:absolute;left:0;top:0;width:100%;height:50%;background:var(--fg)}
 @media(min-height:640px){.scrolldown{bottom:9vh}}
+@media(max-width:560px) and (min-height:640px){section.home{padding-bottom:calc(9vh + 76px)}}
 @media(max-height:500px){.scrolldown{display:none}}
 section.home+.page{scroll-margin-top:60px}
 
