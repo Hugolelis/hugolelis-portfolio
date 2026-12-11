@@ -1,7 +1,6 @@
 import { Footer } from './components/Footer'
 import { Top } from './components/Top'
 import { About } from './pages/About'
-import { Blog, BlogPost } from './pages/Blog'
 import { Certificates } from './pages/Certificates'
 import { Home } from './pages/Home'
 import { Project } from './pages/Project'
@@ -14,8 +13,6 @@ export default function App() {
     path === '/projetos' ? <Projects /> :
     path === '/certificados' ? <Certificates /> :
     path === '/sobre' ? <About /> :
-    path === '/blog' ? <Blog /> :
-    path.startsWith('/blog/') ? <BlogPost key={path} slug={path.slice('/blog/'.length)} /> :
     path.startsWith('/projetos/') ? <Project key={path} slug={path.slice('/projetos/'.length)} /> :
     <Home />
   return (

@@ -23,7 +23,7 @@ export function Certificates({ compact = false }: { compact?: boolean }) {
           <div className="head">
             {compact
               ? <h2 className="sec">{t.certs}</h2>
-              : <span className="eyebrow">{t.certs} · {certificates.length}</span>}
+              : <span className="eyebrow">{t.certs}</span>}
             {!compact && <h1 className="title">{t.cTitle}</h1>}
           </div>
         </Reveal>
@@ -32,9 +32,9 @@ export function Certificates({ compact = false }: { compact?: boolean }) {
             const card = (
               <Reveal delay={(i % (compact ? 2 : 3)) * 0.12}>
                 <button className="card cert" onClick={() => setSelected(c)}>
-                  <span className="cert-top"><span>{c.issuer}</span><span>{c.year}</span></span>
+                  <span className="cert-top"><span>{c.issuer}</span><span className="year">{c.year}</span></span>
                   <span className="cert-name">{c.name}</span>
-                  <span className="cert-open">{t.openPdf}</span>
+                  <span className="cert-open">{t.openPdf}<i aria-hidden="true">↗</i></span>
                 </button>
               </Reveal>
             )

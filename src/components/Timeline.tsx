@@ -1,14 +1,15 @@
+import { useState } from 'react'
 import { useApp } from '../context/AppContext'
 import { timeline } from '../data'
+import { Expandable } from './Expandable'
 import type { TimelineEntry } from '../types'
 
-// os dados vêm do mais novo para o mais antigo; a lista lê de cima para baixo como trajetória
-const ordered = [...timeline].reverse()
-
-// linha do tempo vertical: um marcador por entrada (cheio enquanto está em andamento) com período, tipo e texto ao lado.
+// linha do tempo vertical, do mais recente para o mais antigo (o cargo atual é o que quem avalia procura primeiro).
+// Os detalhes (o que fez e as tecnologias) ficam atrás de "Ver detalhes"; só o cargo mais recente já abre aberto um marcador por entrada (cheio enquanto está em andamento) com período, tipo e texto ao lado.
 // O que fez e as tecnologias aparecem direto, sem abrir/fechar (só nas entradas que têm isso)
-function Item({ entry }: { entry: TimelineEntry }) {
+function Item({ entry, defaultOpen }: { entry: TimelineEntry; defaultOpen: boolean }) {
   const { t, lang } = useApp()
+  const [open, setOpen] = useState(defaultOpen)
   const details = entry.details?.[lang] ?? []
   const skills = entry.skills ?? []
   const category = { work: t.tlWork, education: t.tlEducation, competition: t.tlCompetition }[entry.category]
@@ -24,8 +25,18 @@ function Item({ entry }: { entry: TimelineEntry }) {
         <h3 className="tl-org">{entry.org[lang]}</h3>
         <span className="tl-role">{entry.role[lang]}</span>
         <ul className="tl-desc">{entry.description[lang].map(l => <li key={l}>{l}</li>)}</ul>
-        {details.length > 0 && <ul className="tl-more">{details.map(l => <li key={l}>{l}</li>)}</ul>}
-        {skills.length > 0 && <ul className="tl-skills">{skills.map(s => <li key={s} className="chip">{s}</li>)}</ul>}
+        {details.length > 0 && (
+          <>
+            {/* o botão fica logo abaixo do resumo e não muda de lugar: os detalhes abrem embaixo dele */}
+            <button type="button" className="tl-toggle" aria-expanded={open} onClick={() => setOpen(o => !o)}>
+              {open ? t.tlLess : t.tlMore}<i aria-hidden="true" />
+            </button>
+            <Expandable expanded={open}>
+              <ul className="tl-more">{details.map(l => <li key={l}>{l}</li>)}</ul>
+              {skills.length > 0 && <ul className="tl-skills">{skills.map(s => <li key={s} className="chip">{s}</li>)}</ul>}
+            </Expandable>
+          </>
+        )}
       </div>
     </li>
   )
@@ -35,9 +46,9 @@ export function Timeline() {
   const { t } = useApp()
   return (
     <section className="tl">
-      <h2 className="label"><span>{t.tlTitle}</span><span className="n">{ordered.length}</span></h2>
+      <h2 className="label">{t.tlTitle}</h2>
       <ol className="tl-list">
-        {ordered.map(e => <Item key={e.id} entry={e} />)}
+        {timeline.map((e, i) => <Item key={e.id} entry={e} defaultOpen={i === 0} />)}
       </ol>
     </section>
   )

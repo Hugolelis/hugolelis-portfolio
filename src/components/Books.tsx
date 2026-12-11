@@ -23,7 +23,7 @@ export function Books() {
 
   return (
     <section className="tl">
-      <h2 className="label"><span>{t.booksTitle}</span><span className="n">{books.length}</span></h2>
+      <h2 className="label">{t.booksTitle}</h2>
       <div className="bshelf" onKeyDown={onKeyDown}>
         {books.map((b, i) => (
           <button

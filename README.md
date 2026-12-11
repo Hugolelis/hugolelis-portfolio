@@ -49,9 +49,8 @@ The main goal was to keep the site fast and easy to maintain while still support
 |---|---|
 | **Projects** | Gallery of case studies; each card opens its own page with the problem, the decision behind the solution, the key features and links to the code and the deploy |
 | **Certificates** | Gallery of courses; each card opens the PDF in a modal, with a `.webp` preview for the card |
-| **Home** | Introduction, featured projects and certificates, the latest posts and the books I'm currently reading |
+| **Home** | Introduction, featured projects and certificates and the books I'm currently reading |
 | **About** | Short bio, interests and a career timeline |
-| **Blog** | Short posts with their own URL (`/blog/<slug>`), written in a typed data file |
 | **Contact** | Modal with GitHub, LinkedIn, email and the résumé (opens in a PDF viewer) |
 | **i18n** | Portuguese and English, switched from the header |
 | **Themes** | Light and dark; the first visit follows the browser language and the system theme, and the choice is then saved in the browser |
@@ -77,8 +76,8 @@ The main goal was to keep the site fast and easy to maintain while still support
 ├── public/            # Static files: favicon, résumé, certificate PDFs, project images, book covers
 ├── src/
 │   ├── components/    # Shared UI: cards, modals, footer, icons
-│   ├── pages/         # Home, About, Projects, Project, Certificates, Blog
-│   ├── data/          # Projects, certificates, stack, timeline, books and posts
+│   ├── pages/         # Home, About, Projects, Project, Certificates
+│   ├── data/          # Projects, certificates, stack, timeline and books
 │   ├── context/       # Language and theme state
 │   ├── hooks/         # Small reusable hooks
 │   ├── i18n.ts        # All interface text, in Portuguese and English
@@ -97,7 +96,7 @@ The main goal was to keep the site fast and easy to maintain while still support
 
 **Known limitations:**
 
-- Routes are in Portuguese (`/projetos`, `/certificados`, `/sobre`, `/blog`) and are the same for both languages.
+- Routes are in Portuguese (`/projetos`, `/certificados`, `/sobre`) and are the same for both languages.
 - There is no server side rendering or prerendering, so the page content is only available after JavaScript runs.
 - There are no automated tests; type checking and linting are the only checks.
 
@@ -143,7 +142,6 @@ Connect the repository to Vercel. No extra configuration is needed: the build co
 |---|---|
 | Projects | [src/data/projects.ts](src/data/projects.ts) (texts in PT and EN) |
 | Certificates | [src/data/certificates.ts](src/data/certificates.ts); put the PDF and its `.webp` preview in `public/courses/` |
-| Blog posts | [src/data/posts.ts](src/data/posts.ts) (newest first, texts in PT and EN) |
 | Stack, timeline and books | [src/data/](src/data/) |
 | Interface text | [src/i18n.ts](src/i18n.ts) |
 | Colors and layout | [src/index.css](src/index.css) |

@@ -16,7 +16,7 @@ export function Projects({ compact = false }: { compact?: boolean }) {
           <div className="head">
             {compact
               ? <h2 className="sec">{t.projects}</h2>
-              : <span className="eyebrow">{t.projects} · {projects.length}</span>}
+              : <span className="eyebrow">{t.projects}</span>}
             {!compact && <h1 className="title">{t.pTitle}</h1>}
           </div>
         </Reveal>

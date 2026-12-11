@@ -1,3 +1,4 @@
+import { Closing } from '../components/Closing'
 import { Timeline } from '../components/Timeline'
 import { stack } from '../data'
 import { useApp } from '../context/AppContext'
@@ -6,7 +7,11 @@ import { interests } from '../i18n'
 export function About() {
   const { t, lang } = useApp()
   const list = interests[lang]
-  const techs = [...stack.languages, ...stack.databases, ...stack.infra]
+  const groups = [
+    { label: t.stackLang, items: stack.languages },
+    { label: t.stackDb, items: stack.databases },
+    { label: t.stackInfra, items: stack.infra },
+  ]
   return (
     <div className="page">
       <section className="narrow about">
@@ -19,18 +24,25 @@ export function About() {
           <p className="about-text">{t.aboutText}</p>
         </div>
         <section className="tl">
-          <h2 className="label"><span>{t.interestsLabel}</span><span className="n">{list.length}</span></h2>
+          <h2 className="label">{t.interestsLabel}</h2>
           <ul className="chips">
             {list.map(i => <li key={i} className="chip">{i}</li>)}
           </ul>
         </section>
         <section className="tl">
-          <h2 className="label"><span>{t.stackLabel}</span><span className="n">{techs.length}</span></h2>
-          <ul className="chips">
-            {techs.map(x => <li key={x} className="chip">{x}</li>)}
-          </ul>
+          <h2 className="label">{t.stackLabel}</h2>
+          {/* uma linha por grupo: dá para varrer o que ele usa em cada camada sem ler as dez etiquetas */}
+          <dl className="stack">
+            {groups.map(g => (
+              <div key={g.label}>
+                <dt>{g.label}</dt>
+                <dd><ul className="chips">{g.items.map(x => <li key={x} className="chip">{x}</li>)}</ul></dd>
+              </div>
+            ))}
+          </dl>
         </section>
         <Timeline />
+        <Closing />
       </section>
     </div>
   )

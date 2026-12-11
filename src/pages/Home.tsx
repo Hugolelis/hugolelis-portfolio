@@ -1,8 +1,8 @@
 import { useEffect, useState } from 'react'
 import { Books } from '../components/Books'
+import { Closing } from '../components/Closing'
 import { GithubIcon } from '../components/icons'
 import { PdfModal } from '../components/PdfModal'
-import { Blog } from './Blog'
 import { Certificates } from './Certificates'
 import { Projects } from './Projects'
 import { useApp } from '../context/AppContext'
@@ -23,7 +23,6 @@ export function Home() {
   return (
     <>
     <section className="home">
-      <p className="eyebrow">{t.role}</p>
       <h1 className={intro ? 'intro' : undefined} aria-label={`${t.h1a} ${t.h1b}`}>
         <span aria-hidden="true">
           <span className="ph">{words(t.h1a)}</span>
@@ -45,7 +44,7 @@ export function Home() {
     <Projects compact />
     <Certificates compact />
     <div className="page"><section className="narrow shelfhome"><Books /></section></div>
-    <Blog compact />
+    <div className="page"><Closing /></div>
     {cvOpen && <PdfModal name={t.cv} issuer="Hugo de Lelis" file="/Hugolelis_cv.pdf" onClose={() => setCvOpen(false)} />}
     </>
   )

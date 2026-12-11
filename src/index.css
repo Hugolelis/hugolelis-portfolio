@@ -25,13 +25,12 @@ a{color:inherit;text-decoration:none}
 .route{display:contents}
 /* hero centrado de verdade: mesmo respiro em cima e embaixo; o relative ancora o indicador de rolagem */
 section.home{position:relative;flex:none;min-height:calc(100dvh - 67px);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:32px 24px}
-section.home .eyebrow{margin-top:0;font-size:13px;font-weight:700;color:var(--fg)}
 section.home h1{text-wrap:balance;font-weight:300;font-size:clamp(2rem,4.6vw,2.9rem);line-height:1.15;letter-spacing:-.035em;max-width:760px;margin:0}
 h1 .w{display:inline-block;white-space:pre}
 h1 .dim{color:var(--mute)}
 h1 .ph{display:block} /* cada metade da frase é uma linha; só quebra dentro dela se não couber */
 .avatar{flex:none;width:96px;height:96px;border-radius:50%;object-fit:cover;border:1px solid var(--line)}
-.btn{width:170px;text-align:center;padding:14px 0;border-radius:99px;font-weight:500;border:1px solid var(--btn);transition:opacity .2s,transform .2s}
+.btn{cursor:pointer;width:170px;text-align:center;padding:14px 0;border-radius:99px;font-weight:500;border:1px solid var(--btn);transition:opacity .2s,transform .2s}
 .btn:hover{opacity:.85;transform:translateY(-1px)}
 .links{list-style:none;padding:0;width:min(680px,100%);margin-top:56px;text-align:left}
 .links li{border-bottom:1px solid var(--line)}
@@ -96,7 +95,8 @@ footer a{transition:color .2s}footer a:hover{color:var(--fg)}
 .desc{color:var(--muted);font-size:.9rem;line-height:1.6}
 
 /* botões: sólido para a ação principal, fantasma para as outras */
-.btn.solid{background:var(--accent);border-color:var(--accent);color:var(--bg);border-radius:6px;height:42px;display:inline-flex;align-items:center;justify-content:center;gap:.5rem;padding:0 1.25rem;font-size:.85rem;font-weight:500}
+.btn.solid{background:var(--accent);border-color:var(--accent);color:var(--bg);border-radius:6px;height:42px;display:inline-flex;align-items:center;justify-content:center;gap:.5rem;padding:0 1.25rem;font-size:.85rem;font-weight:500;transition:opacity .2s,transform .2s,background .2s,border-color .2s}
+.btn.solid:hover{opacity:1;transform:translateY(-2px);background:color-mix(in srgb,var(--fg) 80%,var(--bg));border-color:color-mix(in srgb,var(--fg) 80%,var(--bg))} /* o cinza de 85% de opacidade quase não aparecia no botão claro: agora escurece/clareia de verdade e sobe 2px, como os cards */
 .btn.ghost{border-color:var(--border);background:var(--surface);color:var(--text);border-radius:6px;width:auto;padding:0 1.25rem;height:42px;display:inline-flex;align-items:center;justify-content:center;gap:.6rem;font-size:.85rem;font-weight:500;cursor:pointer;font-family:inherit}
 .btn.ghost:hover{border-color:var(--fg);opacity:1;transform:none}
 .showmore{display:flex;justify-content:center;margin-top:3.5rem}
@@ -190,8 +190,7 @@ h1.intro .w{animation:rise 1s cubic-bezier(.16,1,.3,1) both;animation-delay:calc
 
 /* experiências: fios finos como na lista de links; período à esquerda, texto à direita */
 .tl{width:min(680px,100%);margin-top:56px;text-align:left}
-.tl .label{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:1.5rem;color:var(--fg);font:600 1.05rem Inter,system-ui,sans-serif;letter-spacing:-.02em;text-transform:none}
-.tl .label .n{color:var(--muted);font:400 .75rem 'JetBrains Mono',monospace;letter-spacing:.04em}
+.tl .label{display:flex;align-items:baseline;margin-bottom:1.5rem;color:var(--fg);font:600 1.05rem Inter,system-ui,sans-serif;letter-spacing:-.02em;text-transform:none}
 /* linha do tempo: trilho vertical à esquerda com um marcador por entrada; o texto fica solto, sem card, como o resto da página */
 .tl-list{display:flex;flex-direction:column;gap:2.4rem;margin:0;padding:0 0 0 30px;list-style:none}
 .tl-item{position:relative}
@@ -206,11 +205,16 @@ h1.intro .w{animation:rise 1s cubic-bezier(.16,1,.3,1) both;animation-delay:calc
 .tl-now{color:var(--fg)}
 .tl-org{font-size:1.1rem;font-weight:500;letter-spacing:-.01em;margin:0 0 .2rem}
 .tl-role{display:block;font:.76rem 'JetBrains Mono',monospace;color:var(--muted);margin-bottom:.7rem}
-.tl-desc{list-style:none;padding:0;margin:0;color:var(--muted);font-size:.86rem;line-height:1.55}
+.tl-desc{list-style:none;padding:0;margin:0;color:var(--muted);font-size:.9rem;line-height:1.6}
 .tl-desc li+li{margin-top:.35rem}
-.tl-more{list-style:none;padding:0;margin:.9rem 0 0;display:flex;flex-direction:column;gap:.5rem;color:var(--muted);font-size:.86rem;line-height:1.55}
+/* "Ver detalhes": botão pequeno no mesmo desenho do .btn.ghost (borda fina, cantos de 6px, borda forte no hover) e seta que gira */
+.tl-toggle{display:inline-flex;align-items:center;gap:.55rem;height:32px;margin-top:1rem;padding:0 .8rem;border:1px solid var(--border);border-radius:6px;background:var(--surface);color:var(--fg);font:500 .8rem Inter,system-ui,sans-serif;cursor:pointer;transition:border-color .2s}
+.tl-toggle:hover,.tl-toggle:focus-visible{border-color:var(--fg)}
+.tl-toggle i{width:6px;height:6px;margin-top:-3px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:rotate(45deg);transition:transform .25s ease,margin .25s ease}
+.tl-toggle[aria-expanded=true] i{margin-top:3px;transform:rotate(-135deg)}
+.tl-more{list-style:none;padding:0;margin:1.1rem 0 0;display:flex;flex-direction:column;gap:.5rem;color:var(--muted);font-size:.9rem;line-height:1.6}
 .tl-more li{position:relative;padding-left:1rem}
-.tl-more li::before{content:'–';position:absolute;left:0}
+.tl-more li::before{content:'';position:absolute;left:.1rem;top:calc(.8em - 2px);width:4px;height:4px;border-radius:50%;background:var(--muted)} /* bolinha centrada na primeira linha */
 .tl-skills{display:flex;flex-wrap:wrap;gap:.4rem;list-style:none;padding:0;margin:1rem 0 .2rem}
 .tl-skills .chip{padding:.15rem .6rem;font-size:.74rem;color:var(--muted)}
 @media(max-width:560px){.tl-list{padding-left:24px}.tl-dot{left:-24px}.tl-item:not(:last-child)::before{left:-19px}}
@@ -233,8 +237,14 @@ h1.intro .w{animation:rise 1s cubic-bezier(.16,1,.3,1) both;animation-delay:calc
 .top a,.tools button{white-space:nowrap}
 
 /* página Sobre */
-.about-text{max-width:60ch;margin:0;color:var(--muted);font-size:1.02rem;line-height:1.8}
+.about-text{max-width:60ch;margin:0;color:color-mix(in srgb,var(--fg) 80%,var(--bg));font-size:1.05rem;line-height:1.8}
+.about-bio .avatar{width:112px;height:112px}
 .tl .chips{justify-content:flex-start;max-width:none;margin:0}
+.stack{display:flex;flex-direction:column;gap:.9rem;margin:0}
+.stack>div{display:grid;grid-template-columns:170px 1fr;align-items:center;gap:.5rem 1rem}
+.stack dt{color:var(--muted);font:.72rem 'JetBrains Mono',monospace;letter-spacing:.06em;text-transform:uppercase}
+.stack dd{margin:0}
+@media(max-width:560px){.stack>div{grid-template-columns:1fr}}
 
 /* entrada da página Sobre: cada bloco sobe em sequência, como na home */
 .about>*{animation:rise .9s cubic-bezier(.16,1,.3,1) both;animation-delay:calc(var(--i,0)*.12s)}
@@ -347,13 +357,17 @@ h1.intro .w{animation:rise 1s cubic-bezier(.16,1,.3,1) both;animation-delay:calc
 .about .tl:last-child{margin-bottom:0}
 .about .tl .label{margin-bottom:1.5rem}
 
-/* títulos das seções na home (projetos, certificados, blog e leituras): só o nome, em destaque e sem contagem */
+/* títulos das seções na home (projetos, certificados e leituras): só o nome, em destaque e sem contagem */
 .sec,.shelfhome .tl .label{display:flex;justify-content:center;align-items:baseline;gap:.6rem;margin:clamp(44px,8vw,72px) 0 2.2rem;color:var(--fg);font:500 clamp(1.4rem,2.6vw,1.75rem)/1.2 Inter,system-ui,sans-serif;letter-spacing:-.03em;text-transform:none}
-.shelfhome .tl .label .n{display:none}
 .shelfhome .tl{position:relative;margin-top:0}
 .shelfhome .binfo{text-align:left}
 section.home+.page .sec{margin-top:24px}
-section.home~.page:last-child{padding-bottom:calc(64px + clamp(44px,8vw,72px))}
+
+/* fecho da página (home e sobre): chamada para conversar, centralizada como os títulos da home */
+.closing{text-align:center;padding-bottom:32px}
+.closing-text{max-width:44ch;margin:-.6rem auto 0;color:var(--muted);font-size:.95rem;line-height:1.6;text-wrap:balance}
+.closing .cta{margin-top:1.6rem}
+.about .closing{margin-top:1.5rem}
 
 /* projetos e certificados na home: grade 2x2 mais estreita, para os cards não ficarem enormes */
 .gallery.tight,.gallery.certs.two{max-width:720px;margin-left:auto;margin-right:auto;column-gap:1.5rem}
@@ -368,18 +382,21 @@ section.home~.page:last-child{padding-bottom:calc(64px + clamp(44px,8vw,72px))}
 
 /* hero em telas maiores: cargo e nome em cima, a frase grande embaixo */
 @media(min-width:561px){
-  section.home .eyebrow{margin-bottom:34px}
   section.home h1{font-size:clamp(2.4rem,5.4vw,4.6rem);max-width:1000px;line-height:1.1}
 }
 
-/* certificado como cartão de texto: emissor e ano no topo, nome do curso em destaque e a ação embaixo (o PDF abre no modal) */
-.card.cert{justify-content:space-between;gap:1.25rem;aspect-ratio:4/3;padding:1.3rem 1.4rem;border:1px solid var(--border);border-radius:10px;background:var(--term-bg);transition:transform .3s ease,border-color .2s}
+/* certificado como cartão de texto: emissor e ano no topo, nome do curso logo abaixo (sempre na mesma posição) e a ação fixa no pé, separada por um fio (o PDF abre no modal) */
+.card.cert{justify-content:flex-start;gap:0;min-height:11rem;padding:1.15rem 1.4rem 0;border:1px solid var(--border);border-radius:10px;background:var(--term-bg);transition:transform .3s ease,border-color .2s}
 .card.cert:hover,.card.cert:focus-visible{transform:translateY(-4px);border-color:var(--fg)}
-.gallery.certs.two .card.cert{aspect-ratio:16/10} /* mesma proporção da imagem dos projetos na home (.tight .media) */
-.cert-top{display:flex;justify-content:space-between;gap:1rem;color:var(--muted);font:.66rem/1.5 'JetBrains Mono',monospace;letter-spacing:.06em;text-transform:uppercase}
-.cert-name{color:var(--fg);font-size:1.3rem;font-weight:500;letter-spacing:-.02em;line-height:1.3}
-.cert-open{color:var(--muted);font:.72rem 'JetBrains Mono',monospace;letter-spacing:.05em;transition:color .2s}
-.card.cert:hover .cert-open{color:var(--fg)}
+.cert-top{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;color:var(--muted);font-size:.8rem;line-height:1.5}
+.cert-name{flex:1;margin:.85rem 0 1rem;color:var(--fg);font-size:1.2rem;font-weight:500;letter-spacing:-.02em;line-height:1.3;text-wrap:balance}
+.cert-open{display:flex;align-items:center;justify-content:space-between;padding:.8rem 0;border-top:1px solid var(--line);color:var(--muted);font-size:.82rem;transition:color .2s}
+.cert-open i{font-style:normal;transition:transform .2s}
+.card.cert:hover .cert-open,.card.cert:focus-visible .cert-open{color:var(--fg)}
+.card.cert:hover .cert-open i,.card.cert:focus-visible .cert-open i{transform:translate(2px,-2px)}
+.gallery.certs{margin-bottom:-2rem}
+.gallery.certs .card.cert{margin-bottom:2rem} /* entre cartões de texto, menos ar que entre cards com imagem */
+@media(max-width:640px){.card.cert{min-height:0}.gallery.certs{margin-bottom:-1rem}.gallery.certs .card.cert{margin-bottom:1rem}.cert-name{font-size:1.1rem}}
 @media(prefers-reduced-motion:reduce){.card.cert{transition:none}.card.cert:hover{transform:none}}
 
 /* home no celular: sem nenhuma animação, tudo aparece pronto */
@@ -407,15 +424,3 @@ section.home .by{margin-top:clamp(22px,4vh,40px);font-size:clamp(17px,1.5vw,21px
 @media(max-width:560px) and (min-height:640px){section.home{padding-bottom:calc(9vh + 76px)}}
 @media(max-height:500px){.scrolldown{display:none}}
 section.home+.page{scroll-margin-top:60px}
-
-/* blog: lista em linhas com fio e a mesma animação dos cards (entrada ao rolar e subida no hover) */
-/* os fios ficam no próprio link para entrarem junto com o texto; parados no <li>, a entrada quase não aparecia */
-.posts{list-style:none;padding:0;margin-top:40px}
-.posts a{display:block;padding:24px 0;border-top:1px solid var(--line);transition:transform .3s ease}
-.posts li:last-child a{border-bottom:1px solid var(--line)}
-.posts a:hover,.posts a:focus-visible{transform:translateY(-4px)}
-@media(prefers-reduced-motion:reduce){.posts a{transition:none}.posts a:hover,.posts a:focus-visible{transform:none}}
-.posts h2{font-size:1.2rem;font-weight:600;letter-spacing:-.02em;margin:6px 0}
-.posts p{color:var(--mute)}
-.post p{margin-top:18px}
-.post h2{font-size:1.15rem;font-weight:600;letter-spacing:-.02em;margin-top:40px}
