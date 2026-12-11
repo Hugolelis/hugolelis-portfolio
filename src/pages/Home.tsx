@@ -1,5 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Books } from '../components/Books'
+import { GithubIcon } from '../components/icons'
+import { PdfModal } from '../components/PdfModal'
 import { Blog } from './Blog'
 import { Certificates } from './Certificates'
 import { Projects } from './Projects'
@@ -11,6 +13,7 @@ export function Home() {
   // as palavras são novas (outra quantidade), e com a entrada ainda ativa elas animavam de novo
   const [intro, setIntro] = useState(true)
   const [introLang, setIntroLang] = useState(lang)
+  const [cvOpen, setCvOpen] = useState(false)
   if (lang !== introLang) { setIntroLang(lang); setIntro(false) }
   useEffect(() => { const id = setTimeout(() => setIntro(false), 2600); return () => clearTimeout(id) }, [])
   let i = 0
@@ -28,15 +31,22 @@ export function Home() {
         </span>
       </h1>
       <p className="by" style={{ '--d': 8 } as React.CSSProperties}>Hugo Lelis</p>
-      <button className="scrolldown" style={{ '--d': 9 } as React.CSSProperties} aria-label={t.scrollDown} title={t.scrollDown}
+      {/* o que faço em uma linha e os dois atalhos que um recrutador procura primeiro */}
+      <p className="pitch" style={{ '--d': 9 } as React.CSSProperties}>{t.pitch}</p>
+      <div className="cta" style={{ '--d': 10 } as React.CSSProperties}>
+        <button type="button" className="btn solid" onClick={() => setCvOpen(true)}>{t.cv}</button>
+        <a className="btn ghost" href="https://github.com/Hugolelis" target="_blank" rel="noreferrer"><GithubIcon size={16} />GitHub</a>
+      </div>
+      <button className="scrolldown" style={{ '--d': 11 } as React.CSSProperties} aria-label={t.scrollDown} title={t.scrollDown}
         onClick={e => e.currentTarget.parentElement?.nextElementSibling?.scrollIntoView({ behavior: 'smooth' })}>
         <i aria-hidden="true" />
       </button>
     </section>
     <Projects compact />
     <Certificates compact />
+    <div className="page"><section className="narrow shelfhome"><Books /></section></div>
     <Blog compact />
-    <div className="page"><section className="narrow about shelfhome"><Books /></section></div>
+    {cvOpen && <PdfModal name={t.cv} issuer="Hugo de Lelis" file="/Hugolelis_cv.pdf" onClose={() => setCvOpen(false)} />}
     </>
   )
 }
