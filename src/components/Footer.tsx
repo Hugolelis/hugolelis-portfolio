@@ -6,8 +6,8 @@ export function Footer() {
   const { t } = useApp()
   const pages = [
     { to: '/', name: t.home },
-    { to: '/projetos', name: t.projects },
-    { to: '/certificados', name: t.certs },
+    { to: '/#projetos', name: t.projects },
+    { to: '/#certificados', name: t.certs },
     { to: '/sobre', name: t.about },
   ]
   return (

@@ -1,6 +1,8 @@
 import { useRef, useState, type CSSProperties, type KeyboardEvent } from 'react'
 import { useApp } from '../context/AppContext'
 import { books } from '../data'
+import { useInView } from '../hooks/useInView'
+import { Reveal } from './Reveal'
 
 // Estante com os livros de lombada para fora. Clique para puxar um livro (ele gira e mostra a capa),
 // clique de novo para guardar. Setas navegam entre os livros e Esc guarda.
@@ -8,6 +10,7 @@ export function Books() {
   const { t, lang } = useApp()
   const [open, setOpen] = useState<number | null>(0)
   const refs = useRef<(HTMLButtonElement | null)[]>([])
+  const { ref: shelf, inView } = useInView<HTMLDivElement>(0.15)
   const book = open === null ? null : books[open]
 
   const onKeyDown = (e: KeyboardEvent) => {
@@ -23,8 +26,8 @@ export function Books() {
 
   return (
     <section className="tl">
-      <h2 className="label">{t.booksTitle}</h2>
-      <div className="bshelf" onKeyDown={onKeyDown}>
+      <Reveal><h2 className="label">{t.booksTitle}</h2></Reveal>
+      <div ref={shelf} className={`bshelf${inView ? ' in' : ''}`} onKeyDown={onKeyDown}>
         {books.map((b, i) => (
           <button
             key={b.cover}

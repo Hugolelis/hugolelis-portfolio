@@ -7,8 +7,8 @@ import { usePath } from '../router'
 
 const items = [
   { to: '/', key: 'home' },
-  { to: '/projetos', key: 'projects' },
-  { to: '/certificados', key: 'certs' },
+  { to: '/#projetos', key: 'projects' },
+  { to: '/#certificados', key: 'certs' },
   { to: '/sobre', key: 'about' },
 ] as const
 
@@ -19,15 +19,24 @@ export function Top() {
   const [contactOpen, setContactOpen] = useState(false)
   const [menuOpen, setMenuOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
+  const [spy, setSpy] = useState('') // seção da home que está na tela
   const menuRef = useRef<HTMLDivElement>(null)
 
-  // com a página rolada, o topo ganha um fio embaixo para se separar do conteúdo que passa por baixo
+  // com a página rolada, o topo ganha um fio embaixo para se separar do conteúdo que passa por baixo;
+  // na home, o item do menu acompanha a seção que cruza 40% da altura da janela
   useEffect(() => {
-    const on = () => setScrolled(window.scrollY > 8)
+    const on = () => {
+      setScrolled(window.scrollY > 8)
+      const mid = window.innerHeight * 0.4
+      setSpy(['projetos', 'certificados'].find(id => {
+        const r = document.getElementById(id)?.getBoundingClientRect()
+        return r && r.top <= mid && r.bottom > mid
+      }) ?? '')
+    }
     on()
     window.addEventListener('scroll', on, { passive: true })
     return () => window.removeEventListener('scroll', on)
-  }, [])
+  }, [path])
 
   // fecha o menu ao clicar fora ou com Esc
   useEffect(() => {
@@ -44,7 +53,12 @@ export function Top() {
     }
   }, [menuOpen])
 
-  const isActive = (to: string) => path === to || (to !== '/' && path.startsWith(`${to}/`))
+  const isActive = (to: string) => {
+    const hash = to.split('#')[1]
+    if (hash) return (path === '/' && spy === hash) || (hash === 'projetos' && path.startsWith('/projetos/'))
+    if (to === '/') return path === '/' && !spy
+    return path === to
+  }
 
   return (
     <>

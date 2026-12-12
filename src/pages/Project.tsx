@@ -38,7 +38,7 @@ export function Project({ slug }: { slug: string }) {
       <section className="narrow">
         {/* topo da página: entra em sequência ao abrir; as seções de baixo animam ao rolar */}
         <div className="rise">
-          <Link to="/projetos" className="back"><span aria-hidden="true">←</span> {t.back}</Link>
+          <Link to="/#projetos" className="back"><span aria-hidden="true">←</span> {t.back}</Link>
           <span className="pmeta">{project.type} · {project.year}</span>
           <h1 className="ptitle">{project.title[lang]}</h1>
           <span className="ptag">{project.tag}</span>

@@ -1,61 +1,33 @@
 import { useState } from 'react'
-import { Link } from '../components/Link'
 import { Reveal } from '../components/Reveal'
-import { Expandable } from '../components/Expandable'
 import { PdfModal } from '../components/PdfModal'
 import { useApp } from '../context/AppContext'
 import { certificates } from '../data'
 import type { Certificate } from '../types'
 
-const INITIAL = 6 // 2 linhas de 3; o que passar disso fica atrás de "Ver mais"
-
-export function Certificates({ compact = false }: { compact?: boolean }) {
+// seção da home (âncora #certificados); cada card abre o PDF no modal
+export function Certificates() {
   const { t } = useApp()
   const [selected, setSelected] = useState<Certificate | null>(null)
-  const [expanded, setExpanded] = useState(false)
-  const remaining = certificates.length - INITIAL
-  const list = compact ? certificates.slice(0, 4) : certificates
-
   return (
-    <div className="page">
+    <div className="page" id="certificados">
       <section>
         <Reveal>
-          <div className="head">
-            {compact
-              ? <h2 className="sec">{t.certs}</h2>
-              : <span className="eyebrow">{t.certs}</span>}
-            {!compact && <h1 className="title">{t.cTitle}</h1>}
-          </div>
+          <div className="head"><h2 className="sec">{t.certs}</h2></div>
         </Reveal>
-        <div className={compact ? 'gallery certs two' : 'gallery certs'}>
-          {list.map((c, i) => {
-            const card = (
-              <Reveal delay={(i % (compact ? 2 : 3)) * 0.12}>
+        <div className="gallery certs">
+          {certificates.map((c, i) => (
+            <div key={c.file}>
+              <Reveal delay={(i % 3) * 0.12}>
                 <button className="card cert" onClick={() => setSelected(c)}>
                   <span className="cert-top"><span>{c.issuer}</span><span className="year">{c.year}</span></span>
                   <span className="cert-name">{c.name}</span>
                   <span className="cert-open">{t.openPdf}<i aria-hidden="true">↗</i></span>
                 </button>
               </Reveal>
-            )
-            return i < INITIAL
-              ? <div key={c.file}>{card}</div>
-              : <Expandable key={c.file} expanded={expanded}>{card}</Expandable>
-          })}
-        </div>
-        {compact ? (
-          <Reveal>
-            <div className="showmore">
-              <Link to="/certificados" className="btn solid viewall">{t.viewAll} <span aria-hidden="true">→</span></Link>
             </div>
-          </Reveal>
-        ) : remaining > 0 && (
-          <div className="showmore">
-            <button className="btn ghost" onClick={() => setExpanded(e => !e)}>
-              {expanded ? t.less : t.more.replace('{n}', String(remaining))}
-            </button>
-          </div>
-        )}
+          ))}
+        </div>
       </section>
       {selected && (
         <PdfModal name={selected.name} issuer={`${selected.issuer} · ${selected.year}`} file={selected.file} onClose={() => setSelected(null)} />

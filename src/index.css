@@ -76,9 +76,9 @@ footer a{transition:color .2s}footer a:hover{color:var(--fg)}
 .head .summary{max-width:50ch;margin:0 auto 4rem;font-size:1rem}
 .head .title:last-child{margin-bottom:4rem}
 .head .eyebrow:last-child{margin-bottom:2.2rem} /* sem subtítulo, a frase já respira antes do conteúdo */
-.gallery.certs,.gallery.tight{gap:0 2rem;align-items:start;margin-bottom:-3rem}
+.gallery.certs{gap:0 2rem;align-items:start;margin-bottom:-3rem}
 .card{display:flex;flex-direction:column;gap:.35rem;width:100%;padding:0;border:0;background:none;color:inherit;text-align:left;text-decoration:none;cursor:pointer;font:inherit}
-.gallery.certs .card,.gallery.tight .card{margin-bottom:3rem} /* margin e não gap: uma linha recolhida não ocupa espaço */
+.gallery.certs .card{margin-bottom:3rem}
 .media{display:flex;align-items:center;justify-content:center;aspect-ratio:16/10;margin-bottom:.75rem;border:1px solid var(--border);padding:0;border-radius:10px;background:var(--term-bg);overflow:hidden;transition:transform .3s ease}
 .card:hover .media,.card:focus-visible .media{transform:translateY(-4px)}
 .media img{width:100%;height:100%;object-fit:contain;border-radius:6px;transition:transform .5s ease,opacity .3s ease}
@@ -99,7 +99,6 @@ footer a{transition:color .2s}footer a:hover{color:var(--fg)}
 .btn.solid:hover{opacity:1;transform:translateY(-2px);background:color-mix(in srgb,var(--fg) 80%,var(--bg));border-color:color-mix(in srgb,var(--fg) 80%,var(--bg))} /* o cinza de 85% de opacidade quase não aparecia no botão claro: agora escurece/clareia de verdade e sobe 2px, como os cards */
 .btn.ghost{border-color:var(--border);background:var(--surface);color:var(--text);border-radius:6px;width:auto;padding:0 1.25rem;height:42px;display:inline-flex;align-items:center;justify-content:center;gap:.6rem;font-size:.85rem;font-weight:500;cursor:pointer;font-family:inherit}
 .btn.ghost:hover{border-color:var(--fg);opacity:1;transform:none}
-.showmore{display:flex;justify-content:center;margin-top:3.5rem}
 
 /* Expandable */
 .wrap{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .35s ease,opacity .3s ease}
@@ -246,13 +245,6 @@ h1.intro .w{animation:rise 1s cubic-bezier(.16,1,.3,1) both;animation-delay:calc
 .stack dd{margin:0}
 @media(max-width:560px){.stack>div{grid-template-columns:1fr}}
 
-/* entrada da página Sobre: cada bloco sobe em sequência, como na home */
-.about>*{animation:rise .9s cubic-bezier(.16,1,.3,1) both;animation-delay:calc(var(--i,0)*.12s)}
-.about>:nth-child(2){--i:1}
-.about>:nth-child(3){--i:2}
-.about>:nth-child(4){--i:3}
-.about>:nth-child(5){--i:4}
-@media(prefers-reduced-motion:reduce){.about>*{animation:none}}
 
 /* animação de entrada reutilizável: sobe e aparece, com atraso por classe (d1, d2, d3) */
 .rise{animation:rise .9s cubic-bezier(.16,1,.3,1) both;animation-delay:calc(var(--i,0)*.12s)}
@@ -354,31 +346,24 @@ h1.intro .w{animation:rise 1s cubic-bezier(.16,1,.3,1) both;animation-delay:calc
 .about-bio{display:flex;align-items:flex-start;gap:1.75rem;margin:0 0 4.5rem}
 @media(max-width:560px){.about-bio{flex-direction:column;gap:1.25rem}.about-bio .avatar{align-self:center}}
 .about .tl{margin-top:0;margin-bottom:4.5rem}
-.about .tl:last-child{margin-bottom:0}
 .about .tl .label{margin-bottom:1.5rem}
 
 /* títulos das seções na home (projetos, certificados e leituras): só o nome, em destaque e sem contagem */
 .sec,.shelfhome .tl .label{display:flex;justify-content:center;align-items:baseline;gap:.6rem;margin:clamp(44px,8vw,72px) 0 2.2rem;color:var(--fg);font:500 clamp(1.4rem,2.6vw,1.75rem)/1.2 Inter,system-ui,sans-serif;letter-spacing:-.03em;text-transform:none}
 .shelfhome .tl{position:relative;margin-top:0}
 .shelfhome .binfo{text-align:left}
-section.home+.page .sec{margin-top:24px}
 
 /* fecho da página (home e sobre): chamada para conversar, centralizada como os títulos da home */
-.closing{text-align:center;padding-bottom:32px}
-.closing-text{max-width:44ch;margin:-.6rem auto 0;color:var(--muted);font-size:.95rem;line-height:1.6;text-wrap:balance}
-.closing .cta{margin-top:1.6rem}
-.about .closing{margin-top:1.5rem}
+.closing{margin-top:clamp(44px,8vw,72px);padding-top:clamp(44px,8vw,72px);border-top:1px solid var(--line);text-align:left}
+.closing>.reveal{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1.6rem 3rem}
+.closing-title{margin:0;font-weight:300;font-size:clamp(1.8rem,3.6vw,2.6rem);letter-spacing:-.035em;line-height:1.1}
+.closing-text{max-width:40ch;margin:.7rem 0 0;color:var(--muted);font-size:.95rem;line-height:1.6}
+.closing .btn{width:150px}
+.about .closing{margin-top:3.5rem}
 
 /* projetos e certificados na home: grade 2x2 mais estreita, para os cards não ficarem enormes */
-.gallery.tight,.gallery.certs.two{max-width:720px;margin-left:auto;margin-right:auto;column-gap:1.5rem}
-.gallery.tight .name{font-size:.95rem}
-.gallery.tight .desc{font-size:.85rem}
-.gallery.tight .media{margin-bottom:.6rem}
 
 /* "Ver todos" na home: o mesmo botão sólido do "Ver código" dos projetos, com a seta que anda no hover */
-.viewall span{transition:transform .2s}
-.viewall:hover span{transform:translateX(3px)}
-@media(prefers-reduced-motion:reduce){.viewall span{transition:none}}
 
 /* hero em telas maiores: cargo e nome em cima, a frase grande embaixo */
 @media(min-width:561px){
@@ -410,17 +395,79 @@ section.home .by{margin-top:clamp(22px,4vh,40px);font-size:clamp(17px,1.5vw,21px
 .pitch{max-width:64ch;margin:10px 0 0;color:var(--mute);font-size:clamp(14px,1.1vw,16px);line-height:1.55;text-wrap:balance}
 .cta{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:clamp(18px,3vh,28px)}
 .cta .btn{width:128px}
+@media(max-width:560px){.cta{flex-wrap:nowrap;gap:8px;width:100%;max-width:360px}.cta .btn{flex:1 1 0;min-width:0;width:auto;padding-left:.5rem;padding-right:.5rem}}
 
-/* o fio se mexe também no celular: é o que chama para rolar */
-@media(prefers-reduced-motion:no-preference){.scrolldown i::after{animation:drop 1.8s cubic-bezier(.6,0,.3,1) infinite}}
-@keyframes drop{from{transform:translateY(-100%)}to{transform:translateY(200%)}}
-
-/* convite a rolar no pé do hero: um fio por onde um traço desce; some em telas baixas, onde encostaria no nome */
-.scrolldown{position:absolute;left:0;right:0;bottom:16px;margin:0 auto;width:44px;display:flex;justify-content:center;padding:4px 0;border:0;background:none;cursor:pointer}
-.scrolldown i{position:relative;width:2px;height:36px;border-radius:2px;overflow:hidden;background:color-mix(in srgb,var(--fg) 28%,transparent);transition:background .2s}
-.scrolldown:hover i{background:color-mix(in srgb,var(--fg) 50%,transparent)}
-.scrolldown i::after{content:'';position:absolute;left:0;top:0;width:100%;height:50%;background:var(--fg)}
+/* convite a rolar no pé do hero: botão redondo de fundo sólido, com um halo da cor da página que limpa a rede de pontos em volta;
+   a seta balança devagar (também no celular, é o que chama para rolar). Some em telas baixas, onde encostaria no nome */
+@media(prefers-reduced-motion:no-preference){.scrolldown i{animation:bob 1.6s ease-in-out infinite alternate}}
+@keyframes bob{from{transform:rotate(45deg) translate(-3px,-3px)}to{transform:rotate(45deg) translate(2px,2px)}}
+.scrolldown{position:absolute;left:0;right:0;bottom:16px;margin:0 auto;width:44px;height:44px;padding:0;display:grid;place-items:center;border:1px solid var(--line);border-radius:50%;background:var(--bg);box-shadow:0 0 0 12px var(--bg);cursor:pointer;transition:border-color .2s}
+.scrolldown:hover{border-color:var(--fg)}
+.scrolldown i{display:block;width:9px;height:9px;border:solid var(--fg);border-width:0 2px 2px 0;transform:rotate(45deg) translate(-3px,-3px)}
 @media(min-height:640px){.scrolldown{bottom:9vh}}
 @media(max-width:560px) and (min-height:640px){section.home{padding-bottom:calc(9vh + 76px)}}
 @media(max-height:500px){.scrolldown{display:none}}
-section.home+.page{scroll-margin-top:60px}
+
+/* ---------- movimento ----------
+   Tudo aqui é só transform/opacity (não mexe no layout) e some com prefers-reduced-motion.
+   Os efeitos de entrada ao rolar ficam só a partir de 769px: no celular a home continua sem animação de entrada, como antes. */
+
+/* rede de pontos ao fundo do hero (HeroNet): entra devagar e some no miolo, para o texto continuar limpo */
+section.home{isolation:isolate}
+.heronet{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;color:var(--fg);-webkit-mask-image:radial-gradient(ellipse 52% 46% at 50% 48%,rgba(0,0,0,.18),#000 95%);mask-image:radial-gradient(ellipse 52% 46% at 50% 48%,rgba(0,0,0,.18),#000 95%)}
+@media(prefers-reduced-motion:no-preference){.heronet{animation:fade 2s ease .5s both}}
+
+/* o hero some aos poucos conforme a página rola, e uma linha fina no topo mostra o quanto já foi lido (sem JS: linha do tempo do scroll) */
+@keyframes heroOut{to{opacity:0;transform:translateY(-40px) scale(.97)}}
+@keyframes progress{to{transform:scaleX(1)}}
+@supports (animation-timeline:view()){
+  @media(prefers-reduced-motion:no-preference){
+    section.home{animation:heroOut linear both;animation-timeline:view();animation-range:exit 0% exit 80%}
+    .top::after{content:'';position:absolute;left:0;right:0;bottom:-1px;height:2px;background:color-mix(in srgb,var(--fg) 70%,transparent);transform:scaleX(0);transform-origin:0 50%;animation:progress linear both;animation-timeline:scroll(root block);pointer-events:none}
+  }
+}
+
+@media(min-width:769px) and (prefers-reduced-motion:no-preference){
+  /* a imagem do projeto assenta (de um zoom leve) enquanto o card aparece */
+  .reveal .media img{transform:scale(1.07);transition:transform 1.4s cubic-bezier(.16,1,.3,1) var(--d,0s),opacity .3s ease}
+  .reveal.in .media img{transform:none}
+  .reveal.in .card:hover .media img{transform:scale(1.02);transition:transform .5s ease,opacity .3s ease}
+  /* os livros sobem para a estante um a um */
+  .bshelf:not(.in) .bslot{translate:0 34px;opacity:0}
+  .bslot{transition:width 1s cubic-bezier(.16,1,.3,1),translate 1s cubic-bezier(.16,1,.3,1) calc(var(--i)*.09s),opacity .8s ease calc(var(--i)*.09s)}
+}
+
+/* menu do topo: um fio desenha por baixo do link no hover */
+@media(min-width:961px) and (prefers-reduced-motion:no-preference){
+  .topnav a{position:relative}
+  .topnav a::after{content:'';position:absolute;left:12px;right:12px;bottom:0;height:1px;background:currentColor;transform:scaleX(0);transform-origin:0 50%;transition:transform .35s cubic-bezier(.16,1,.3,1)}
+  .topnav a:hover::after{transform:scaleX(1)}
+}
+
+/* mesma linguagem de movimento em todas as páginas: títulos entram em foco, cards assentam, chips e linha do tempo aparecem em sequência.
+   Só blur/opacity/scale/translate (nada muda de tamanho, então o texto não reflui no meio da animação) */
+@media(prefers-reduced-motion:no-preference){
+  .reveal .sec,.reveal .title,.reveal .label,.reveal .closing-title{filter:blur(8px);transition:filter 1s cubic-bezier(.16,1,.3,1) var(--d,0s)}
+  .reveal.in .sec,.reveal.in .title,.reveal.in .label,.reveal.in .closing-title{filter:none}
+  .reveal .card.cert{scale:.96;transition:transform .3s ease,border-color .2s,scale 1.1s cubic-bezier(.16,1,.3,1) var(--d,0s)}
+  .reveal.in .card.cert{scale:1}
+  .reveal .chips .chip{opacity:0;translate:0 10px;transition:opacity .5s ease calc(.15s + var(--k,0)*45ms),translate .6s cubic-bezier(.16,1,.3,1) calc(.15s + var(--k,0)*45ms)}
+  .reveal.in .chips .chip{opacity:1;translate:none}
+  .tl-dot{transition:transform .6s cubic-bezier(.34,1.56,.64,1) .2s}
+  .tl-item.reveal:not(.in) .tl-dot{transform:scale(0)}
+  .tl-item:not(:last-child)::before{transform-origin:50% 0;transition:transform 1.1s cubic-bezier(.16,1,.3,1) .15s}
+  .tl-item.reveal:not(.in)::before{transform:scaleY(0)}
+}
+
+@media(min-width:769px){
+  /* leituras na home: estante à esquerda e título e dados do livro à direita (o resto da home é centralizado) */
+  .shelfhome.narrow{max-width:none}
+  .shelfhome .tl{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);column-gap:4rem;align-items:center;width:100%;margin-top:clamp(44px,8vw,72px)}
+  .shelfhome .tl>.reveal{grid-area:1/2;align-self:end}
+  .shelfhome .tl .label{justify-content:flex-start;margin:0 0 1.4rem}
+  .shelfhome .bshelf{grid-area:1/1/3/2;margin:0 auto}
+  .shelfhome .binfo{grid-area:2/2;align-self:start;padding-top:0}
+}
+
+/* âncoras do menu (#projetos, #certificados): o título da seção para um pouco abaixo do topo fixo */
+.page[id]{scroll-margin-top:30px}

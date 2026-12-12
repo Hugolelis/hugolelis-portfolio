@@ -1,5 +1,7 @@
 import { useState } from 'react'
 import { useApp } from '../context/AppContext'
+import { useInView } from '../hooks/useInView'
+import { Reveal } from './Reveal'
 import { timeline } from '../data'
 import { Expandable } from './Expandable'
 import type { TimelineEntry } from '../types'
@@ -10,11 +12,12 @@ import type { TimelineEntry } from '../types'
 function Item({ entry, defaultOpen }: { entry: TimelineEntry; defaultOpen: boolean }) {
   const { t, lang } = useApp()
   const [open, setOpen] = useState(defaultOpen)
+  const { ref, inView } = useInView<HTMLLIElement>(0.1, '0px 0px -60px')
   const details = entry.details?.[lang] ?? []
   const skills = entry.skills ?? []
   const category = { work: t.tlWork, education: t.tlEducation, competition: t.tlCompetition }[entry.category]
   return (
-    <li className={`tl-item${entry.current ? ' current' : ''}`}>
+    <li ref={ref} className={`tl-item reveal${inView ? ' in' : ''}${entry.current ? ' current' : ''}`}>
       <span className="tl-dot" aria-hidden="true" />
       <div className="tl-body">
         <div className="tl-meta">
@@ -46,7 +49,7 @@ export function Timeline() {
   const { t } = useApp()
   return (
     <section className="tl">
-      <h2 className="label">{t.tlTitle}</h2>
+      <Reveal><h2 className="label">{t.tlTitle}</h2></Reveal>
       <ol className="tl-list">
         {timeline.map((e, i) => <Item key={e.id} entry={e} defaultOpen={i === 0} />)}
       </ol>

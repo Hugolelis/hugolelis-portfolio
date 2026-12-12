@@ -1,17 +1,19 @@
+import { useEffect } from 'react'
 import { Footer } from './components/Footer'
 import { Top } from './components/Top'
 import { About } from './pages/About'
-import { Certificates } from './pages/Certificates'
 import { Home } from './pages/Home'
 import { Project } from './pages/Project'
-import { Projects } from './pages/Projects'
-import { usePath } from './router'
+import { navigate, scrollToHash, usePath } from './router'
+
+// os endereços antigos das listas viram âncoras da home (links já compartilhados continuam funcionando)
+const legacy: Record<string, string> = { '/projetos': '/#projetos', '/certificados': '/#certificados' }
 
 export default function App() {
   const path = usePath().replace(/\/$/, '') || '/'
+  useEffect(() => { if (legacy[path]) navigate(legacy[path], true) }, [path])
+  useEffect(() => { if (window.location.hash) scrollToHash() }, []) // abrir /#certificados direto já cai na seção
   const page =
-    path === '/projetos' ? <Projects /> :
-    path === '/certificados' ? <Certificates /> :
     path === '/sobre' ? <About /> :
     path.startsWith('/projetos/') ? <Project key={path} slug={path.slice('/projetos/'.length)} /> :
     <Home />
