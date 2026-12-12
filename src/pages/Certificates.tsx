@@ -7,7 +7,7 @@ import type { Certificate } from '../types'
 
 // seção da home (âncora #certificados); cada card abre o PDF no modal
 export function Certificates() {
-  const { t } = useApp()
+  const { t, lang } = useApp()
   const [selected, setSelected] = useState<Certificate | null>(null)
   return (
     <div className="page" id="certificados">
@@ -21,7 +21,7 @@ export function Certificates() {
               <Reveal delay={(i % 3) * 0.12}>
                 <button className="card cert" onClick={() => setSelected(c)}>
                   <span className="cert-top"><span>{c.issuer}</span><span className="year">{c.year}</span></span>
-                  <span className="cert-name">{c.name}</span>
+                  <span className="cert-name">{c.name[lang]}</span>
                   <span className="cert-open">{t.openPdf}<i aria-hidden="true">↗</i></span>
                 </button>
               </Reveal>
@@ -30,7 +30,7 @@ export function Certificates() {
         </div>
       </section>
       {selected && (
-        <PdfModal name={selected.name} issuer={`${selected.issuer} · ${selected.year}`} file={selected.file} onClose={() => setSelected(null)} />
+        <PdfModal name={selected.name[lang]} issuer={`${selected.issuer} · ${selected.year}`} file={selected.file} onClose={() => setSelected(null)} />
       )}
     </div>
   )

@@ -30,7 +30,7 @@ export interface Project {
 }
 
 export interface Certificate {
-  name: string
+  name: Record<Lang, string>
   issuer: string
   year: string
   file: string

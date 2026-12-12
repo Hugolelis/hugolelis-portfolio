@@ -76,9 +76,7 @@ footer a{transition:color .2s}footer a:hover{color:var(--fg)}
 .head .summary{max-width:50ch;margin:0 auto 4rem;font-size:1rem}
 .head .title:last-child{margin-bottom:4rem}
 .head .eyebrow:last-child{margin-bottom:2.2rem} /* sem subtítulo, a frase já respira antes do conteúdo */
-.gallery.certs{gap:0 2rem;align-items:start;margin-bottom:-3rem}
 .card{display:flex;flex-direction:column;gap:.35rem;width:100%;padding:0;border:0;background:none;color:inherit;text-align:left;text-decoration:none;cursor:pointer;font:inherit}
-.gallery.certs .card{margin-bottom:3rem}
 .media{display:flex;align-items:center;justify-content:center;aspect-ratio:16/10;margin-bottom:.75rem;border:1px solid var(--border);padding:0;border-radius:10px;background:var(--term-bg);overflow:hidden;transition:transform .3s ease}
 .card:hover .media,.card:focus-visible .media{transform:translateY(-4px)}
 .media img{width:100%;height:100%;object-fit:contain;border-radius:6px;transition:transform .5s ease,opacity .3s ease}
@@ -176,7 +174,7 @@ html:has(.lightbox[open]){overflow:hidden}
 .others .gallery{max-width:680px;margin:0 auto;gap:2.5rem 1.5rem}
 
 @media(max-width:900px){.gallery{grid-template-columns:repeat(2,1fr)}.gallery.flex>li{width:calc((100% - 2rem)/2)}}
-@media(max-width:640px){.gallery,.gallery.two{grid-template-columns:1fr;gap:2.5rem}.gallery.flex>li{width:100%}.features li{grid-template-columns:1fr;gap:.2rem}.gallery.certs,.gallery.tight{gap:0}}
+@media(max-width:640px){.gallery,.gallery.two{grid-template-columns:1fr;gap:2.5rem}.gallery.flex>li{width:100%}.features li{grid-template-columns:1fr;gap:.2rem}}
 @media(prefers-reduced-motion:reduce){.media,.media img{transition:none}.card:hover .media,.card:hover .media img{transform:none}.reveal{transition:none}}
 
 /* entrada da home: cada bloco sobe e aparece em sequência */
@@ -376,9 +374,10 @@ h1.intro .w{animation:rise 1s cubic-bezier(.16,1,.3,1) both;animation-delay:calc
 .cert-open i{font-style:normal;transition:transform .2s}
 .card.cert:hover .cert-open,.card.cert:focus-visible .cert-open{color:var(--fg)}
 .card.cert:hover .cert-open i,.card.cert:focus-visible .cert-open i{transform:translate(2px,-2px)}
-.gallery.certs{margin-bottom:-2rem}
-.gallery.certs .card.cert{margin-bottom:2rem} /* entre cartões de texto, menos ar que entre cards com imagem */
-@media(max-width:640px){.card.cert{min-height:0}.gallery.certs{margin-bottom:-1rem}.gallery.certs .card.cert{margin-bottom:1rem}.cert-name{font-size:1.1rem}}
+.gallery.certs{gap:2rem} /* entre cartões de texto, menos ar que entre cards com imagem */
+.gallery.certs>div,.gallery.certs .reveal{display:flex;flex-direction:column} /* os cartões de uma linha ficam com a mesma altura, mesmo se um título ocupar mais linhas */
+.gallery.certs .reveal,.gallery.certs .card.cert{flex:1}
+@media(max-width:640px){.card.cert{min-height:0}.gallery.certs{gap:1rem}.cert-name{font-size:1.1rem}}
 @media(prefers-reduced-motion:reduce){.card.cert{transition:none}.card.cert:hover{transform:none}}
 
 /* home no celular: só a animação de abertura (topo e hero); nada que dependa da rolagem, o resto da página já aparece pronto */
@@ -433,9 +432,6 @@ section.home{isolation:isolate}
   .reveal .media img{transform:scale(1.07);transition:transform 1.4s cubic-bezier(.16,1,.3,1) var(--d,0s),opacity .3s ease}
   .reveal.in .media img{transform:none}
   .reveal.in .card:hover .media img{transform:scale(1.02);transition:transform .5s ease,opacity .3s ease}
-  /* os livros sobem para a estante um a um */
-  .bshelf:not(.in) .bslot{translate:0 34px;opacity:0}
-  .bslot{transition:width 1s cubic-bezier(.16,1,.3,1),translate 1s cubic-bezier(.16,1,.3,1) calc(var(--i)*.09s),opacity .8s ease calc(var(--i)*.09s)}
 }
 
 /* menu do topo: um fio desenha por baixo do link no hover */

@@ -141,7 +141,8 @@ Connect the repository to Vercel. No extra configuration is needed: the build co
 | What | Where |
 |---|---|
 | Projects | [src/data/projects.ts](src/data/projects.ts) (texts in PT and EN) |
-| Certificates | [src/data/certificates.ts](src/data/certificates.ts); put the PDF and its `.webp` preview in `public/courses/` |
+| Certificates | [src/data/certificates.ts](src/data/certificates.ts) (course names in PT and EN); put the PDF and its `.webp` preview in `public/courses/` |
+| Books | [src/data/books.ts](src/data/books.ts); covers in `public/books/` (`coverEn` is the English edition's cover, used when the site is in English) |
 | Stack, timeline and books | [src/data/](src/data/) |
 | Interface text | [src/i18n.ts](src/i18n.ts) |
 | Colors and layout | [src/index.css](src/index.css) |

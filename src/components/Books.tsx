@@ -1,7 +1,6 @@
 import { useRef, useState, type CSSProperties, type KeyboardEvent } from 'react'
 import { useApp } from '../context/AppContext'
 import { books } from '../data'
-import { useInView } from '../hooks/useInView'
 import { Reveal } from './Reveal'
 
 // Estante com os livros de lombada para fora. Clique para puxar um livro (ele gira e mostra a capa),
@@ -10,7 +9,6 @@ export function Books() {
   const { t, lang } = useApp()
   const [open, setOpen] = useState<number | null>(0)
   const refs = useRef<(HTMLButtonElement | null)[]>([])
-  const { ref: shelf, inView } = useInView<HTMLDivElement>(0.15)
   const book = open === null ? null : books[open]
 
   const onKeyDown = (e: KeyboardEvent) => {
@@ -27,7 +25,7 @@ export function Books() {
   return (
     <section className="tl">
       <Reveal><h2 className="label">{t.booksTitle}</h2></Reveal>
-      <div ref={shelf} className={`bshelf${inView ? ' in' : ''}`} onKeyDown={onKeyDown}>
+      <div className="bshelf" onKeyDown={onKeyDown}>
         {books.map((b, i) => (
           <button
             key={b.cover}
@@ -36,12 +34,12 @@ export function Books() {
             className={`bslot${open === i ? ' open' : ''}`}
             aria-pressed={open === i}
             aria-label={`${b.title[lang]}, ${b.author}`}
-            style={{ '--c': b.color, '--i': i } as CSSProperties}
+            style={{ '--c': b.color } as CSSProperties}
             onClick={() => setOpen(o => (o === i ? null : i))}
           >
             <span className="bk">
               <span className="bk-front">
-                <img src={b.cover} alt="" decoding="async" draggable={false} />
+                <img src={(lang === 'en' && b.coverEn) || b.cover} alt="" decoding="async" draggable={false} />
               </span>
               <span className="bk-spine">
                 <span className="bk-band" />
