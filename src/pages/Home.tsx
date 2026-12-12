@@ -46,8 +46,8 @@ export function Home() {
       </button>
     </section>
     <Projects />
-    <Certificates />
     <div className="page"><section className="narrow shelfhome"><Books /></section></div>
+    <Certificates />
     <div className="page"><Closing /></div>
     {cvOpen && <PdfModal name={t.cv} issuer="Hugo de Lelis" file="/Hugolelis_cv.pdf" onClose={() => setCvOpen(false)} />}
     </>

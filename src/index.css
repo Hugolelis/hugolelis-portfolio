@@ -299,11 +299,8 @@ h1.intro .w{animation:rise 1s cubic-bezier(.16,1,.3,1) both;animation-delay:calc
   .menuwrap{display:none}
 }
 
-/* estante de leituras (home): livros de lombada numa prateleira, o escolhido gira e mostra a capa */
+/* estante de leituras (home): livros de lombada em fila, o escolhido gira e mostra a capa */
 .bshelf{--W:150px;--H:200px;--D:30px;position:relative;display:flex;align-items:flex-end;gap:4px;width:fit-content;margin:0 auto;padding:26px 0 0}
-/* a prateleira onde os livros apoiam: acompanha a largura dos livros */
-.bshelf::after{content:'';position:absolute;left:-16px;right:-16px;bottom:-9px;height:9px;border-radius:2px;
-  background:linear-gradient(color-mix(in srgb,var(--fg) 20%,var(--bg)),color-mix(in srgb,var(--fg) 9%,var(--bg)));box-shadow:0 16px 22px -12px rgba(0,0,0,.5)}
 .bslot{position:relative;flex:none;width:calc(var(--D) + 6px);height:var(--H);padding:0;border:0;background:none;color:inherit;cursor:pointer;perspective:1400px;transition:width 1s cubic-bezier(.16,1,.3,1);-webkit-tap-highlight-color:transparent}
 .bslot.open{width:calc(var(--W) + 16px)}
 .bslot:focus-visible{outline:2px solid var(--fg);outline-offset:4px;border-radius:4px}
@@ -384,10 +381,12 @@ h1.intro .w{animation:rise 1s cubic-bezier(.16,1,.3,1) both;animation-delay:calc
 @media(max-width:640px){.card.cert{min-height:0}.gallery.certs{margin-bottom:-1rem}.gallery.certs .card.cert{margin-bottom:1rem}.cert-name{font-size:1.1rem}}
 @media(prefers-reduced-motion:reduce){.card.cert{transition:none}.card.cert:hover{transform:none}}
 
-/* home no celular: sem nenhuma animação, tudo aparece pronto */
+/* home no celular: só a animação de abertura (topo e hero); nada que dependa da rolagem, o resto da página já aparece pronto */
 @media(max-width:768px){
   .route:has(>section.home) .reveal{opacity:1;transform:none;transition:none}
-  section.home>:not(h1),h1.intro .w,#root>.top,footer{animation:none}
+  .route:has(>section.home) .reveal :is(.sec,.title,.label,.closing-title){filter:none;transition:none}
+  .route:has(>section.home) .reveal .card.cert{scale:1}
+  #root:has(section.home) .top::after{display:none} /* sem o fio de progresso de leitura */
 }
 
 /* nome assinando o hero, abaixo da frase */
@@ -421,8 +420,10 @@ section.home{isolation:isolate}
 @keyframes heroOut{to{opacity:0;transform:translateY(-40px) scale(.97)}}
 @keyframes progress{to{transform:scaleX(1)}}
 @supports (animation-timeline:view()){
-  @media(prefers-reduced-motion:no-preference){
+  @media(min-width:769px) and (prefers-reduced-motion:no-preference){
     section.home{animation:heroOut linear both;animation-timeline:view();animation-range:exit 0% exit 80%}
+  }
+  @media(prefers-reduced-motion:no-preference){
     .top::after{content:'';position:absolute;left:0;right:0;bottom:-1px;height:2px;background:color-mix(in srgb,var(--fg) 70%,transparent);transform:scaleX(0);transform-origin:0 50%;animation:progress linear both;animation-timeline:scroll(root block);pointer-events:none}
   }
 }
