@@ -1,11 +1,14 @@
 import { useState } from 'react'
+import { Img } from '../components/Img'
 import { Reveal } from '../components/Reveal'
 import { PdfModal } from '../components/PdfModal'
 import { useApp } from '../context/AppContext'
 import { certificates } from '../data'
 import type { Certificate } from '../types'
 
-// seção da home (âncora #certificados); cada card abre o PDF no modal
+// seção da home (âncora #certificados); cada card tem o mesmo desenho dos projetos (prévia, nome e ano, e o emissor no lugar da descrição) e abre o PDF no modal
+const preview = (file: string) => file.replace('/courses/', '/courses/previews/').replace('.pdf', '.webp')
+
 export function Certificates() {
   const { t, lang } = useApp()
   const [selected, setSelected] = useState<Certificate | null>(null)
@@ -15,19 +18,22 @@ export function Certificates() {
         <Reveal>
           <div className="head"><h2 className="sec">{t.certs}</h2></div>
         </Reveal>
-        <div className="gallery certs">
+        <ul className="gallery flex certs">
           {certificates.map((c, i) => (
-            <div key={c.file}>
+            <li key={c.file}>
               <Reveal delay={(i % 3) * 0.12}>
-                <button className="card cert" onClick={() => setSelected(c)}>
-                  <span className="cert-top"><span>{c.issuer}</span><span className="year">{c.year}</span></span>
-                  <span className="cert-name">{c.name[lang]}</span>
-                  <span className="cert-open">{t.openPdf}<i aria-hidden="true">↗</i></span>
+                <button type="button" className="card" onClick={() => setSelected(c)}>
+                  <span className="media"><Img src={preview(c.file)} alt="" loading="lazy" /></span>
+                  <span className="meta">
+                    <span className="name">{c.name[lang]}</span>
+                    <span className="year">{c.year}</span>
+                  </span>
+                  <span className="desc">{c.issuer}</span>
                 </button>
               </Reveal>
-            </div>
+            </li>
           ))}
-        </div>
+        </ul>
       </section>
       {selected && (
         <PdfModal name={selected.name[lang]} issuer={`${selected.issuer} · ${selected.year}`} file={selected.file} onClose={() => setSelected(null)} />

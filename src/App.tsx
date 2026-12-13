@@ -1,4 +1,5 @@
 import { useEffect } from 'react'
+import { BackToTop } from './components/BackToTop'
 import { Footer } from './components/Footer'
 import { Top } from './components/Top'
 import { About } from './pages/About'
@@ -22,6 +23,7 @@ export default function App() {
       <Top />
       <main className="route">{page}</main>
       <Footer />
+      <BackToTop />
     </>
   )
 }

@@ -7,11 +7,11 @@ import { Expandable } from './Expandable'
 import type { TimelineEntry } from '../types'
 
 // linha do tempo vertical, do mais recente para o mais antigo (o cargo atual é o que quem avalia procura primeiro).
-// Os detalhes (o que fez e as tecnologias) ficam atrás de "Ver detalhes"; só o cargo mais recente já abre aberto um marcador por entrada (cheio enquanto está em andamento) com período, tipo e texto ao lado.
-// O que fez e as tecnologias aparecem direto, sem abrir/fechar (só nas entradas que têm isso)
-function Item({ entry, defaultOpen }: { entry: TimelineEntry; defaultOpen: boolean }) {
+// Um marcador por entrada (cheio enquanto está em andamento) com período, tipo e texto ao lado. Os detalhes (o que fez e as
+// tecnologias) vêm fechados, atrás de "Ver detalhes"; só aparecem nas entradas que têm isso.
+function Item({ entry }: { entry: TimelineEntry }) {
   const { t, lang } = useApp()
-  const [open, setOpen] = useState(defaultOpen)
+  const [open, setOpen] = useState(false)
   const { ref, inView } = useInView<HTMLLIElement>(0.1, '0px 0px -60px')
   const details = entry.details?.[lang] ?? []
   const skills = entry.skills ?? []
@@ -51,7 +51,7 @@ export function Timeline() {
     <section className="tl">
       <Reveal><h2 className="label">{t.tlTitle}</h2></Reveal>
       <ol className="tl-list">
-        {timeline.map((e, i) => <Item key={e.id} entry={e} defaultOpen={i === 0} />)}
+        {timeline.map(e => <Item key={e.id} entry={e} />)}
       </ol>
     </section>
   )

@@ -1,5 +1,5 @@
-:root,[data-theme=light]{color-scheme:light;--bg:#fafafa;--fg:#161616;--mute:#757575;--line:#e3e3e3;--surface:#f0f0ee;--btn:#161616;--btn-fg:#fafafa;--api:#2563eb;--cli:#7c3aed;--ai:#db2777;--tool:#16a34a}
-[data-theme=dark]{color-scheme:dark;--bg:#111;--fg:#f2f2f2;--mute:#8a8a8a;--line:#2a2a2a;--surface:#181818;--btn:#f2f2f2;--btn-fg:#111;--api:#60a5fa;--cli:#a78bfa;--ai:#f472b6;--tool:#4ade80}
+:root,[data-theme=light]{color-scheme:light;--bg:#fafafa;--fg:#161616;--mute:#757575;--line:#e3e3e3;--surface:#f0f0ee;--btn:#161616;--btn-fg:#fafafa;--api:#2563eb;--cli:#7c3aed;--ai:#db2777;--tool:#16a34a;--accent:#c2410c;--on-accent:#fff}
+[data-theme=dark]{color-scheme:dark;--bg:#111;--fg:#f2f2f2;--mute:#8a8a8a;--line:#2a2a2a;--surface:#181818;--btn:#f2f2f2;--btn-fg:#111;--api:#60a5fa;--cli:#a78bfa;--ai:#f472b6;--tool:#4ade80;--accent:#fb923c;--on-accent:#111}
 *{box-sizing:border-box;margin:0}
 #root{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}
 body{background:var(--bg);color:var(--fg);font:16px/1.6 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
@@ -11,7 +11,7 @@ a{color:inherit;text-decoration:none}
 .top.scrolled{border-bottom-color:var(--line)} /* fio no topo quando a página já rolou */
 /* barra de borda a borda; o conteúdo interno continua alinhado à coluna de 1040px */
 #root>.top{width:100%;margin:0;padding-left:max(24px,calc((100% - 1040px)/2));padding-right:max(24px,calc((100% - 1040px)/2))}
-.top .logo{display:flex;align-items:center;gap:10px;color:var(--fg);transition:opacity .2s}.logo b{font-size:15px;font-weight:600;letter-spacing:-.03em}.top .logo:hover{opacity:.7}
+.top .logo{display:flex;align-items:center;gap:10px;color:var(--fg);transition:opacity .2s}.logo b{font-size:15px;font-weight:600;letter-spacing:-.03em}.dot{color:var(--accent)}.top .logo:hover{opacity:.7}
 .top a:hover{color:var(--fg)}
 .tools{display:flex;gap:8px}
 .tools button{display:inline-flex;align-items:center;justify-content:center;height:34px;min-width:34px;padding:0 10px;border:1px solid var(--line);border-radius:99px;background:none;color:var(--fg);font:500 12px 'JetBrains Mono',monospace;cursor:pointer;transition:border-color .2s}
@@ -27,9 +27,8 @@ a{color:inherit;text-decoration:none}
 section.home{position:relative;flex:none;min-height:calc(100dvh - 67px);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:32px 24px}
 section.home h1{text-wrap:balance;font-weight:300;font-size:clamp(2rem,4.6vw,2.9rem);line-height:1.15;letter-spacing:-.035em;max-width:760px;margin:0}
 h1 .w{display:inline-block;white-space:pre}
-h1 .dim{color:var(--mute)}
+h1 .dim{color:var(--accent)}
 h1 .ph{display:block} /* cada metade da frase é uma linha; só quebra dentro dela se não couber */
-.avatar{flex:none;width:96px;height:96px;border-radius:50%;object-fit:cover;border:1px solid var(--line)}
 .btn{cursor:pointer;width:170px;text-align:center;padding:14px 0;border-radius:99px;font-weight:500;border:1px solid var(--btn);transition:opacity .2s,transform .2s}
 .btn:hover{opacity:.85;transform:translateY(-1px)}
 .links{list-style:none;padding:0;width:min(680px,100%);margin-top:56px;text-align:left}
@@ -54,16 +53,17 @@ footer b{color:var(--fg);letter-spacing:-.03em}
 .social{display:flex;justify-content:flex-end;gap:20px}
 .social a{display:flex}
 .social svg{width:20px;height:20px}
-footer a{transition:color .2s}footer a:hover{color:var(--fg)}
+footer a{transition:color .2s}footer a:hover{color:var(--accent)}
 @media(max-width:700px){.f-main{grid-template-columns:1fr;gap:20px}.f-nav{flex-wrap:wrap;gap:12px 20px}.social{justify-content:flex-start}}
 @media(max-width:560px){footer{padding:28px 0 18px;gap:24px;font-size:13px}.f-base{flex-direction:column;gap:6px}}
 
 /* ===== páginas de lista: cards portados do site atual (galeria), em 3 colunas ===== */
-:root{--border:var(--line);--term-bg:var(--surface);--text:var(--fg);--muted:var(--mute);--accent:var(--fg)}
-:where(button,a):focus-visible{outline:2px solid var(--fg);outline-offset:3px}
+:root{--border:var(--line);--term-bg:var(--surface);--text:var(--fg);--muted:var(--mute)}
+:where(button,a):focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+::selection{background:color-mix(in srgb,var(--accent) 32%,transparent)}
 .page{flex:1;width:min(1040px,100% - 48px);margin:0 auto;padding-bottom:64px}
 /* cabeçalho de página: etiqueta pequena em mono e uma frase grande e leve, centralizadas */
-.eyebrow{display:block;margin:clamp(44px,8vw,72px) 0 26px;color:var(--muted);font:.72rem 'JetBrains Mono',monospace;letter-spacing:.22em;text-transform:uppercase}
+.eyebrow{display:block;margin:clamp(44px,8vw,72px) 0 26px;color:var(--accent);font:.72rem 'JetBrains Mono',monospace;letter-spacing:.22em;text-transform:uppercase}
 .title{max-width:26ch;margin:0 auto 22px;font-weight:300;font-size:clamp(1.6rem,3.2vw,2.3rem);letter-spacing:-.035em;line-height:1.12;text-wrap:balance}
 .summary{max-width:46ch;color:var(--muted);font-size:.95rem;line-height:1.6;margin-bottom:3.25rem}
 
@@ -88,15 +88,17 @@ footer a{transition:color .2s}footer a:hover{color:var(--fg)}
 .card:hover .media img{transform:scale(1.02)}
 .banner{color:var(--text);font:600 1.6rem/1.3 'JetBrains Mono',monospace;letter-spacing:.08em;text-transform:uppercase;text-align:center;margin:0}
 .meta{display:flex;align-items:baseline;justify-content:space-between;gap:1rem}
-.name{font-size:1rem;font-weight:500;overflow-wrap:anywhere}
-.year{color:var(--muted);font:.75rem 'JetBrains Mono',monospace}
+.name{font-size:1rem;font-weight:500;overflow-wrap:anywhere;transition:color .2s}
+.card:hover .name,.card:focus-visible .name{color:var(--accent)}
+.card:hover .media,.card:focus-visible .media{border-color:var(--accent)}
+.year{color:var(--accent);font:.75rem 'JetBrains Mono',monospace}
 .desc{color:var(--muted);font-size:.9rem;line-height:1.6}
 
 /* botões: sólido para a ação principal, fantasma para as outras */
-.btn.solid{background:var(--accent);border-color:var(--accent);color:var(--bg);border-radius:6px;height:42px;display:inline-flex;align-items:center;justify-content:center;gap:.5rem;padding:0 1.25rem;font-size:.85rem;font-weight:500;transition:opacity .2s,transform .2s,background .2s,border-color .2s}
-.btn.solid:hover{opacity:1;transform:translateY(-2px);background:color-mix(in srgb,var(--fg) 80%,var(--bg));border-color:color-mix(in srgb,var(--fg) 80%,var(--bg))} /* o cinza de 85% de opacidade quase não aparecia no botão claro: agora escurece/clareia de verdade e sobe 2px, como os cards */
+.btn.solid{background:var(--accent);border-color:var(--accent);color:var(--on-accent);border-radius:6px;height:42px;display:inline-flex;align-items:center;justify-content:center;gap:.5rem;padding:0 1.25rem;font-size:.85rem;font-weight:500;transition:opacity .2s,transform .2s,background .2s,border-color .2s}
+.btn.solid:hover{opacity:1;transform:translateY(-2px);background:color-mix(in srgb,var(--accent) 84%,var(--fg));border-color:color-mix(in srgb,var(--accent) 84%,var(--fg))} /* o cinza de 85% de opacidade quase não aparecia no botão claro: agora escurece/clareia de verdade e sobe 2px, como os cards */
 .btn.ghost{border-color:var(--border);background:var(--surface);color:var(--text);border-radius:6px;width:auto;padding:0 1.25rem;height:42px;display:inline-flex;align-items:center;justify-content:center;gap:.6rem;font-size:.85rem;font-weight:500;cursor:pointer;font-family:inherit}
-.btn.ghost:hover{border-color:var(--fg);opacity:1;transform:none}
+.btn.ghost:hover{border-color:var(--accent);opacity:1;transform:none}
 
 /* Expandable */
 .wrap{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .35s ease,opacity .3s ease}
@@ -161,7 +163,7 @@ html:has(.lightbox[open]){overflow:hidden}
 @media(max-width:640px){.lightbox{padding:3.5rem .75rem 4.5rem}.lb-nav{top:auto;bottom:.75rem;translate:none}}
 @media(prefers-reduced-motion:no-preference){.lightbox[open]{animation:fade .2s ease}}
 .psec{margin-top:3.5rem}
-.label{margin-bottom:.85rem;color:var(--muted);font:400 .72rem 'JetBrains Mono',monospace;letter-spacing:.08em;text-transform:uppercase}
+.label{margin-bottom:.85rem;color:var(--accent);font:400 .72rem 'JetBrains Mono',monospace;letter-spacing:.08em;text-transform:uppercase}
 .text{max-width:62ch;color:var(--muted);font-size:.98rem;line-height:1.75}
 .facts{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1.5rem;list-style:none;padding:0}
 .facts li{padding:.35rem .8rem;border:1px solid var(--border);border-radius:6px;background:color-mix(in srgb,var(--muted) 10%,transparent);color:var(--muted);font:.72rem 'JetBrains Mono',monospace}
@@ -194,21 +196,25 @@ h1.intro .w{animation:rise 1s cubic-bezier(.16,1,.3,1) both;animation-delay:calc
 /* trilho: liga o marcador de cada entrada ao da seguinte (gap 2.4rem + topo do marcador 3px) */
 .tl-item:not(:last-child)::before{content:'';position:absolute;left:-25px;top:14px;bottom:calc(-2.4rem - 3px);width:1px;background:var(--line)}
 .tl-dot{position:absolute;left:-30px;top:3px;width:11px;height:11px;border-radius:50%;border:1px solid var(--mute);background:var(--bg)}
-.tl-item.current .tl-dot{border-color:var(--fg);background:var(--fg)}
+.tl-item.current .tl-dot{border-color:var(--accent);background:var(--accent)}
 .tl-body{min-width:0}
 .tl-meta{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;margin-bottom:10px;font:.74rem 'JetBrains Mono',monospace;letter-spacing:.04em;color:var(--muted)}
 .tl-cat,.tl-now{font-size:.66rem;letter-spacing:.08em;text-transform:uppercase}
 .tl-cat::before,.tl-now::before{content:'·';margin-right:8px;color:var(--muted)}
-.tl-now{color:var(--fg)}
+.tl-now{color:var(--accent)}
 .tl-org{font-size:1.1rem;font-weight:500;letter-spacing:-.01em;margin:0 0 .2rem}
 .tl-role{display:block;font:.76rem 'JetBrains Mono',monospace;color:var(--muted);margin-bottom:.7rem}
 .tl-desc{list-style:none;padding:0;margin:0;color:var(--muted);font-size:.9rem;line-height:1.6}
 .tl-desc li+li{margin-top:.35rem}
-/* "Ver detalhes": botão pequeno no mesmo desenho do .btn.ghost (borda fina, cantos de 6px, borda forte no hover) e seta que gira */
-.tl-toggle{display:inline-flex;align-items:center;gap:.55rem;height:32px;margin-top:1rem;padding:0 .8rem;border:1px solid var(--border);border-radius:6px;background:var(--surface);color:var(--fg);font:500 .8rem Inter,system-ui,sans-serif;cursor:pointer;transition:border-color .2s}
-.tl-toggle:hover,.tl-toggle:focus-visible{border-color:var(--fg)}
-.tl-toggle i{width:6px;height:6px;margin-top:-3px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:rotate(45deg);transition:transform .25s ease,margin .25s ease}
-.tl-toggle[aria-expanded=true] i{margin-top:3px;transform:rotate(-135deg)}
+/* "Ver detalhes" / "Ver menos": pílula na cor de destaque, com a seta num círculo que gira; no hover preenche */
+.tl-toggle{display:inline-flex;align-items:center;gap:.65rem;margin-top:1.1rem;padding:.3rem .35rem .3rem 1rem;border:1px solid color-mix(in srgb,var(--accent) 38%,transparent);border-radius:99px;background:color-mix(in srgb,var(--accent) 9%,transparent);color:var(--accent);font:600 .8rem Inter,system-ui,sans-serif;cursor:pointer;transition:background .25s,color .25s,border-color .25s,transform .2s}
+.tl-toggle i{display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--accent);transition:background .25s,transform .3s ease}
+.tl-toggle i::before{content:'';width:5px;height:5px;margin-top:-2px;border:solid var(--bg);border-width:0 1.8px 1.8px 0;transform:rotate(45deg);transition:margin .25s ease,transform .3s ease}
+.tl-toggle[aria-expanded=true] i::before{margin-top:2px;transform:rotate(-135deg)}
+.tl-toggle:hover,.tl-toggle:focus-visible{background:var(--accent);border-color:var(--accent);color:var(--bg)}
+.tl-toggle:hover i,.tl-toggle:focus-visible i{background:var(--bg)}
+.tl-toggle:hover i::before,.tl-toggle:focus-visible i::before{border-color:var(--accent)}
+.tl-toggle:active{transform:scale(.97)}
 .tl-more{list-style:none;padding:0;margin:1.1rem 0 0;display:flex;flex-direction:column;gap:.5rem;color:var(--muted);font-size:.9rem;line-height:1.6}
 .tl-more li{position:relative;padding-left:1rem}
 .tl-more li::before{content:'';position:absolute;left:.1rem;top:calc(.8em - 2px);width:4px;height:4px;border-radius:50%;background:var(--muted)} /* bolinha centrada na primeira linha */
@@ -218,7 +224,8 @@ h1.intro .w{animation:rise 1s cubic-bezier(.16,1,.3,1) both;animation-delay:calc
 
 /* badges de tecnologias (página Sobre) */
 .chips{display:flex;flex-wrap:wrap;justify-content:center;gap:.5rem;max-width:520px;margin:22px 0 0;padding:0;list-style:none}
-.chip{padding:.3rem .8rem;border:1px solid var(--border);border-radius:99px;font-size:.85rem}
+.chip{padding:.3rem .8rem;border:1px solid var(--border);border-radius:99px;font-size:.85rem;transition:border-color .2s,color .2s}
+.chip:hover{border-color:var(--accent);color:var(--accent)}
 
 /* modal de contato (aberto pelo botão do topo) */
 .modal.sm{max-width:460px;height:auto;max-height:calc(100dvh - 3rem)}
@@ -235,7 +242,6 @@ h1.intro .w{animation:rise 1s cubic-bezier(.16,1,.3,1) both;animation-delay:calc
 
 /* página Sobre */
 .about-text{max-width:60ch;margin:0;color:color-mix(in srgb,var(--fg) 80%,var(--bg));font-size:1.05rem;line-height:1.8}
-.about-bio .avatar{width:112px;height:112px}
 .tl .chips{justify-content:flex-start;max-width:none;margin:0}
 .stack{display:flex;flex-direction:column;gap:.9rem;margin:0}
 .stack>div{display:grid;grid-template-columns:170px 1fr;align-items:center;gap:.5rem 1rem}
@@ -255,7 +261,7 @@ h1.intro .w{animation:rise 1s cubic-bezier(.16,1,.3,1) both;animation-delay:calc
 .menu a{display:flex;align-items:center;justify-content:space-between;padding:11px 14px;border-radius:9px;color:var(--fg);font-size:15px;transition:background .15s}
 .menu a:hover{background:color-mix(in srgb,var(--fg) 8%,transparent);color:var(--fg)}
 .menu a.on{font-weight:600}
-.menu a.on::after{content:'';width:7px;height:7px;border-radius:50%;background:var(--fg)}
+.menu a.on::after{content:'';width:7px;height:7px;border-radius:50%;background:var(--accent)}
 
 /* botão voltar na página do projeto */
 .back{display:inline-flex;align-items:center;gap:8px;margin-top:28px;color:var(--muted);font-size:14px;transition:color .2s}
@@ -301,7 +307,7 @@ h1.intro .w{animation:rise 1s cubic-bezier(.16,1,.3,1) both;animation-delay:calc
 .bshelf{--W:150px;--H:200px;--D:30px;position:relative;display:flex;align-items:flex-end;gap:4px;width:fit-content;margin:0 auto;padding:26px 0 0}
 .bslot{position:relative;flex:none;width:calc(var(--D) + 6px);height:var(--H);padding:0;border:0;background:none;color:inherit;cursor:pointer;perspective:1400px;transition:width 1s cubic-bezier(.16,1,.3,1);-webkit-tap-highlight-color:transparent}
 .bslot.open{width:calc(var(--W) + 16px)}
-.bslot:focus-visible{outline:2px solid var(--fg);outline-offset:4px;border-radius:4px}
+.bslot:focus-visible{outline:2px solid var(--accent);outline-offset:4px;border-radius:4px}
 .bk{position:absolute;left:50%;top:0;width:var(--W);height:var(--H);margin-left:calc(var(--W) / -2);transform-style:preserve-3d;transform:translateZ(calc(var(--W) / -2)) rotateY(90deg);transition:transform 1s cubic-bezier(.16,1,.3,1)}
 .bslot:not(.open):hover .bk{transform:translateY(-8px) translateZ(calc(var(--W) / -2)) rotateY(90deg)}
 .bslot.open .bk{transform:translateZ(34px) rotateY(16deg)}
@@ -325,11 +331,11 @@ h1.intro .w{animation:rise 1s cubic-bezier(.16,1,.3,1) both;animation-delay:calc
 .binfo-slot.on{visibility:visible;animation:rise .5s cubic-bezier(.16,1,.3,1) both}
 .brow{display:flex;align-items:baseline;justify-content:space-between;gap:16px}
 .binfo h3{font-size:1.4rem;font-weight:600;letter-spacing:-.03em;line-height:1.15}
-.bcount{flex:none;font:.72rem 'JetBrains Mono',monospace;letter-spacing:.06em;color:var(--muted)}
+.bcount{flex:none;font:.72rem 'JetBrains Mono',monospace;letter-spacing:.06em;color:var(--accent)}
 .bsub{max-width:52ch;margin:6px 0 0;color:var(--muted);font-size:.98rem;line-height:1.5}
 .bmeta{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:14px}
 .bauthor{font-size:.9rem;font-weight:500;color:var(--fg)}
-.btag{padding:.18rem .65rem;border:1px solid var(--border);border-radius:99px;font-size:.78rem;color:var(--muted)}
+.btag{padding:.18rem .65rem;border:1px solid color-mix(in srgb,var(--accent) 40%,transparent);border-radius:99px;font-size:.78rem;color:var(--accent)}
 .bhint{position:absolute;top:100%;left:0;margin-top:18px;display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:.78rem;color:var(--muted)}
 .bhint kbd{padding:1px 7px;border:1px solid var(--line);border-bottom-width:2px;border-radius:6px;font:.68rem 'JetBrains Mono',monospace;color:var(--muted);background:var(--surface)}
 @media(max-width:560px){.bshelf{--W:118px;--H:157px;--D:24px;gap:3px}.bk-stitle{font-size:10px}}
@@ -338,53 +344,32 @@ h1.intro .w{animation:rise 1s cubic-bezier(.16,1,.3,1) both;animation-delay:calc
 
 /* página Sobre: título e etiqueta centralizados; texto e seções à esquerda, com espaçamento regular */
 .about .head .title{margin-bottom:2.75rem}
-.about-bio{display:flex;align-items:flex-start;gap:1.75rem;margin:0 0 4.5rem}
-@media(max-width:560px){.about-bio{flex-direction:column;gap:1.25rem}.about-bio .avatar{align-self:center}}
+.about-bio{margin:0 0 4.5rem}
 .about .tl{margin-top:0;margin-bottom:4.5rem}
 .about .tl .label{margin-bottom:1.5rem}
 
 /* títulos das seções na home (projetos, certificados e leituras): só o nome, em destaque e sem contagem */
-.sec,.shelfhome .tl .label{display:flex;justify-content:center;align-items:baseline;gap:.6rem;margin:clamp(44px,8vw,72px) 0 2.2rem;color:var(--fg);font:500 clamp(1.4rem,2.6vw,1.75rem)/1.2 Inter,system-ui,sans-serif;letter-spacing:-.03em;text-transform:none}
+.sec,.shelfhome .tl .label{position:relative;display:flex;justify-content:center;align-items:baseline;gap:.6rem;margin:clamp(44px,8vw,72px) 0 2.2rem;color:var(--fg);font:500 clamp(1.4rem,2.6vw,1.75rem)/1.2 Inter,system-ui,sans-serif;letter-spacing:-.03em;text-transform:none}
 .shelfhome .tl{position:relative;margin-top:0}
 .shelfhome .binfo{text-align:left}
 
 /* fecho da página (home e sobre): chamada para conversar, centralizada como os títulos da home */
-.closing{margin-top:clamp(44px,8vw,72px);padding-top:clamp(44px,8vw,72px);border-top:1px solid var(--line);text-align:left}
+.closing{margin-top:clamp(44px,8vw,72px);padding-top:clamp(44px,8vw,72px);border-top:1px solid color-mix(in srgb,var(--accent) 45%,var(--line));text-align:left}
 .closing>.reveal{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1.6rem 3rem}
 .closing-title{margin:0;font-weight:300;font-size:clamp(1.8rem,3.6vw,2.6rem);letter-spacing:-.035em;line-height:1.1}
 .closing-text{max-width:40ch;margin:.7rem 0 0;color:var(--muted);font-size:.95rem;line-height:1.6}
 .closing .btn{width:150px}
 .about .closing{margin-top:3.5rem}
 
-/* projetos e certificados na home: grade 2x2 mais estreita, para os cards não ficarem enormes */
-
-/* "Ver todos" na home: o mesmo botão sólido do "Ver código" dos projetos, com a seta que anda no hover */
-
 /* hero em telas maiores: cargo e nome em cima, a frase grande embaixo */
 @media(min-width:561px){
   section.home h1{font-size:clamp(2.4rem,5.4vw,4.6rem);max-width:1000px;line-height:1.1}
 }
 
-/* certificado como cartão de texto: emissor e ano no topo, nome do curso logo abaixo (sempre na mesma posição) e a ação fixa no pé, separada por um fio (o PDF abre no modal) */
-.card.cert{justify-content:flex-start;gap:0;min-height:11rem;padding:1.15rem 1.4rem 0;border:1px solid var(--border);border-radius:10px;background:var(--term-bg);transition:transform .3s ease,border-color .2s}
-.card.cert:hover,.card.cert:focus-visible{transform:translateY(-4px);border-color:var(--fg)}
-.cert-top{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;color:var(--muted);font-size:.8rem;line-height:1.5}
-.cert-name{flex:1;margin:.85rem 0 1rem;color:var(--fg);font-size:1.2rem;font-weight:500;letter-spacing:-.02em;line-height:1.3;text-wrap:balance}
-.cert-open{display:flex;align-items:center;justify-content:space-between;padding:.8rem 0;border-top:1px solid var(--line);color:var(--muted);font-size:.82rem;transition:color .2s}
-.cert-open i{font-style:normal;transition:transform .2s}
-.card.cert:hover .cert-open,.card.cert:focus-visible .cert-open{color:var(--fg)}
-.card.cert:hover .cert-open i,.card.cert:focus-visible .cert-open i{transform:translate(2px,-2px)}
-.gallery.certs{gap:2rem} /* entre cartões de texto, menos ar que entre cards com imagem */
-.gallery.certs>div,.gallery.certs .reveal{display:flex;flex-direction:column} /* os cartões de uma linha ficam com a mesma altura, mesmo se um título ocupar mais linhas */
-.gallery.certs .reveal,.gallery.certs .card.cert{flex:1}
-@media(max-width:640px){.card.cert{min-height:0}.gallery.certs{gap:1rem}.cert-name{font-size:1.1rem}}
-@media(prefers-reduced-motion:reduce){.card.cert{transition:none}.card.cert:hover{transform:none}}
 
-/* home no celular: só a animação de abertura (topo e hero); nada que dependa da rolagem, o resto da página já aparece pronto */
+/* home no celular: só a animação de abertura (topo e hero) e o fio de progresso de leitura; o resto da página já aparece pronto, sem entradas ao rolar */
 @media(max-width:768px){
   .route:has(>section.home) .reveal{opacity:1;transform:none;transition:none}
-  .route:has(>section.home) .reveal .card.cert{scale:1}
-  #root:has(section.home) .top::after{display:none} /* sem o fio de progresso de leitura */
 }
 
 /* nome assinando o hero, abaixo da frase */
@@ -399,8 +384,8 @@ section.home .by{margin-top:clamp(22px,4vh,40px);font-size:clamp(17px,1.5vw,21px
 @media(prefers-reduced-motion:no-preference){.scrolldown i{animation:bob 1.6s ease-in-out infinite alternate}}
 @keyframes bob{from{transform:rotate(45deg) translate(-3px,-3px)}to{transform:rotate(45deg) translate(2px,2px)}}
 .scrolldown{position:absolute;left:0;right:0;bottom:16px;margin:0 auto;width:44px;height:44px;padding:0;display:grid;place-items:center;border:1px solid var(--line);border-radius:50%;background:var(--bg);box-shadow:0 0 0 12px var(--bg);cursor:pointer;transition:border-color .2s}
-.scrolldown:hover{border-color:var(--fg)}
-.scrolldown i{display:block;width:9px;height:9px;border:solid var(--fg);border-width:0 2px 2px 0;transform:rotate(45deg) translate(-3px,-3px)}
+.scrolldown:hover{border-color:var(--accent)}
+.scrolldown i{display:block;width:9px;height:9px;border:solid var(--accent);border-width:0 2px 2px 0;transform:rotate(45deg) translate(-3px,-3px)}
 @media(min-height:640px){.scrolldown{bottom:9vh}}
 @media(max-width:560px) and (min-height:640px){section.home{padding-bottom:calc(9vh + 76px)}}
 @media(max-height:500px){.scrolldown{display:none}}
@@ -422,7 +407,7 @@ section.home{isolation:isolate}
     section.home{animation:heroOut linear both;animation-timeline:view();animation-range:exit 0% exit 80%}
   }
   @media(prefers-reduced-motion:no-preference){
-    .top::after{content:'';position:absolute;left:0;right:0;bottom:-1px;height:2px;background:color-mix(in srgb,var(--fg) 70%,transparent);transform:scaleX(0);transform-origin:0 50%;animation:progress linear both;animation-timeline:scroll(root block);pointer-events:none}
+    .top::after{content:'';position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--accent);transform:scaleX(0);transform-origin:0 50%;animation:progress linear both;animation-timeline:scroll(root block);pointer-events:none}
   }
 }
 
@@ -436,15 +421,13 @@ section.home{isolation:isolate}
 /* menu do topo: um fio desenha por baixo do link no hover */
 @media(min-width:961px) and (prefers-reduced-motion:no-preference){
   .topnav a{position:relative}
-  .topnav a::after{content:'';position:absolute;left:12px;right:12px;bottom:0;height:1px;background:currentColor;transform:scaleX(0);transform-origin:0 50%;transition:transform .35s cubic-bezier(.16,1,.3,1)}
-  .topnav a:hover::after{transform:scaleX(1)}
+  .topnav a::after{content:'';position:absolute;left:12px;right:12px;bottom:0;height:1px;background:var(--accent);transform:scaleX(0);transform-origin:0 50%;transition:transform .35s cubic-bezier(.16,1,.3,1)}
+  .topnav a:hover::after,.topnav a.on::after{transform:scaleX(1)}
 }
 
 /* mesma linguagem de movimento em todas as páginas: cards assentam, chips e linha do tempo aparecem em sequência.
    Só opacity/scale/translate (nada muda de tamanho, então o texto não reflui no meio da animação) */
 @media(prefers-reduced-motion:no-preference){
-  .reveal .card.cert{scale:.96;transition:transform .3s ease,border-color .2s,scale 1.1s cubic-bezier(.16,1,.3,1) var(--d,0s)}
-  .reveal.in .card.cert{scale:1}
   .reveal .chips .chip{opacity:0;translate:0 10px;transition:opacity .5s ease calc(.15s + var(--k,0)*45ms),translate .6s cubic-bezier(.16,1,.3,1) calc(.15s + var(--k,0)*45ms)}
   .reveal.in .chips .chip{opacity:1;translate:none}
   .tl-dot{transition:transform .6s cubic-bezier(.34,1.56,.64,1) .2s}
@@ -465,3 +448,17 @@ section.home{isolation:isolate}
 
 /* âncoras do menu (#projetos, #certificados): o título da seção para um pouco abaixo do topo fixo */
 .page[id]{scroll-margin-top:30px}
+
+/* traço de destaque sob os títulos de seção (absoluto: não muda o espaçamento) */
+.sec::after,.shelfhome .tl .label::after{content:'';position:absolute;left:50%;bottom:-.8rem;width:28px;height:2px;margin-left:-14px;border-radius:2px;background:var(--accent)}
+@media(min-width:769px){.shelfhome .tl .label::after{left:0;margin-left:0}}
+
+/* voltar ao topo: botão redondo na cor de destaque, no canto; só aparece depois de rolar uma tela */
+.totop{position:fixed;right:max(20px,env(safe-area-inset-right));bottom:max(20px,env(safe-area-inset-bottom));z-index:40;display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;border-radius:50%;background:var(--accent);color:var(--on-accent);cursor:pointer;box-shadow:0 12px 26px -12px color-mix(in srgb,var(--accent) 70%,transparent);opacity:0;visibility:hidden;transform:translateY(12px);transition:opacity .3s,transform .3s,visibility .3s,background .2s}
+.totop.show{opacity:1;visibility:visible;transform:none}
+.totop.show:hover,.totop.show:focus-visible{transform:translateY(-3px);background:color-mix(in srgb,var(--accent) 84%,var(--fg))}
+@media(prefers-reduced-motion:reduce){.totop{transition:opacity .2s,visibility .2s}.totop.show:hover{transform:none}}
+
+/* certificados: o nome sempre ocupa duas linhas (e quebra de forma equilibrada), então o emissor fica na mesma altura em todos os cards da linha */
+.certs .name{text-wrap:balance}
+.certs .name{min-height:3.2em}

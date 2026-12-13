@@ -63,7 +63,7 @@ export function Top() {
   return (
     <>
       <header className={`top${scrolled ? ' scrolled' : ''}`}>
-        <Link to="/" className="logo" aria-label="Hugo Lelis"><Logo /><b aria-hidden="true">hugolelis.</b></Link>
+        <Link to="/" className="logo" aria-label="Hugo Lelis"><Logo /><b aria-hidden="true">hugolelis<span className="dot">.</span></b></Link>
         {/* telas largas: links no topo, como em qualquer site; telas pequenas usam o menu hambúrguer */}
         <nav className="topnav" aria-label={t.menu}>
           {items.map(i => (

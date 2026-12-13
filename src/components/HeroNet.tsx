@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react'
 
-type Dot = { x: number; y: number; vx: number; vy: number }
+type Dot = { x: number; y: number; vx: number; vy: number; hot: boolean }
 
 const LINK = 150 // distância máxima para dois pontos se ligarem
 const REACH = 190 // alcance do mouse
@@ -20,8 +20,8 @@ export function HeroNet() {
     const still = window.matchMedia('(prefers-reduced-motion:reduce)').matches
     const mouse = { x: -9999, y: -9999 }
     const dots: Dot[] = []
-    let w = 0, h = 0, raf = 0, onScreen = true, color = ''
-    const readColor = () => { color = getComputedStyle(canvas).color }
+    let w = 0, h = 0, raf = 0, onScreen = true, color = '', accent = ''
+    const readColor = () => { const cs = getComputedStyle(canvas); color = cs.color; accent = cs.getPropertyValue('--accent').trim() || color }
 
     const size = () => {
       const dpr = Math.min(window.devicePixelRatio || 1, 2)
@@ -29,7 +29,7 @@ export function HeroNet() {
       canvas.width = w * dpr; canvas.height = h * dpr
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
       const n = Math.round(Math.min(72, Math.max(24, (w * h) / 13000)))
-      while (dots.length < n) dots.push({ x: Math.random() * w, y: Math.random() * h, vx: (Math.random() - .5) * .3, vy: (Math.random() - .5) * .3 })
+      while (dots.length < n) dots.push({ x: Math.random() * w, y: Math.random() * h, vx: (Math.random() - .5) * .3, vy: (Math.random() - .5) * .3, hot: Math.random() < .12 })
       dots.length = n
     }
 
@@ -53,12 +53,16 @@ export function HeroNet() {
           ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke()
         }
         const m = Math.hypot(a.x - mouse.x, a.y - mouse.y)
-        if (m < REACH) {
-          ctx.globalAlpha = (1 - m / REACH) * .55
+        const near = m < REACH
+        if (near) {
+          ctx.strokeStyle = accent
+          ctx.globalAlpha = (1 - m / REACH) * .7
           ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(mouse.x, mouse.y); ctx.stroke()
+          ctx.strokeStyle = color
         }
-        ctx.globalAlpha = m < REACH ? .45 + (1 - m / REACH) * .5 : .45
-        ctx.beginPath(); ctx.arc(a.x, a.y, m < REACH ? 2.1 : 1.6, 0, Math.PI * 2); ctx.fill()
+        ctx.fillStyle = near || a.hot ? accent : color
+        ctx.globalAlpha = near ? .55 + (1 - m / REACH) * .45 : a.hot ? .75 : .45
+        ctx.beginPath(); ctx.arc(a.x, a.y, near ? 2.1 : a.hot ? 2 : 1.6, 0, Math.PI * 2); ctx.fill()
       }
       raf = !still && onScreen && !document.hidden ? requestAnimationFrame(frame) : 0
     }

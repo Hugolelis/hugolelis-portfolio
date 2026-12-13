@@ -25,7 +25,6 @@ export function About() {
         </Reveal>
         <Reveal delay={0.1}>
           <div className="about-bio">
-            <img className="avatar" src="/avatar.jpg" alt="Hugo Lelis" />
             <p className="about-text">{t.aboutText}</p>
           </div>
         </Reveal>

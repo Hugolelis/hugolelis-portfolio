@@ -14,7 +14,7 @@ export function Footer() {
     <footer className="wrapw">
       <div className="f-main">
         <div className="f-brand">
-          <b>hugolelis.</b>
+          <b>hugolelis<span className="dot">.</span></b>
           <span>{t.role}</span>
         </div>
         <nav className="f-nav" aria-label="Footer">
