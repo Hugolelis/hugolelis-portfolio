@@ -6,9 +6,9 @@
 
 <div align="left">
 
-[![Status](https://img.shields.io/badge/Status-Live-0f766e?style=for-the-badge&labelColor=1a1a1a&logoColor=white)](https://hugolelis-dev.vercel.app)
-[![Version](https://img.shields.io/badge/Version-3.0.0-0f766e?style=for-the-badge&labelColor=1a1a1a&logoColor=white)]()
-[![License](https://img.shields.io/badge/License-MIT-0f766e?style=for-the-badge&labelColor=1a1a1a&logoColor=white)](LICENSE)
+[![Status](https://img.shields.io/badge/Status-Live-fb923c?style=for-the-badge&labelColor=161616&logoColor=white)](https://hugolelis-dev.vercel.app)
+[![Version](https://img.shields.io/badge/Version-3.0.0-2a2a2a?style=for-the-badge&labelColor=161616&logoColor=white)]()
+[![License](https://img.shields.io/badge/License-MIT-2a2a2a?style=for-the-badge&labelColor=161616&logoColor=white)](LICENSE)
 
 </div>
 
