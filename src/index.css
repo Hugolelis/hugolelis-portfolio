@@ -399,17 +399,15 @@ section.home{isolation:isolate}
 .heronet{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;color:var(--fg);-webkit-mask-image:radial-gradient(ellipse 52% 46% at 50% 48%,rgba(0,0,0,.18),#000 95%);mask-image:radial-gradient(ellipse 52% 46% at 50% 48%,rgba(0,0,0,.18),#000 95%)}
 @media(prefers-reduced-motion:no-preference){.heronet{animation:fade 2s ease .5s both}}
 
-/* o hero some aos poucos conforme a página rola, e uma linha fina no topo mostra o quanto já foi lido (sem JS: linha do tempo do scroll) */
+/* o hero some aos poucos conforme a página rola (linha do tempo do scroll: onde não há suporte, ele só fica parado) */
 @keyframes heroOut{to{opacity:0;transform:translateY(-40px) scale(.97)}}
-@keyframes progress{to{transform:scaleX(1)}}
 @supports (animation-timeline:view()){
   @media(min-width:769px) and (prefers-reduced-motion:no-preference){
     section.home{animation:heroOut linear both;animation-timeline:view();animation-range:exit 0% exit 80%}
   }
-  @media(prefers-reduced-motion:no-preference){
-    .top::after{content:'';position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--accent);transform:scaleX(0);transform-origin:0 50%;animation:progress linear both;animation-timeline:scroll(root block);pointer-events:none}
-  }
 }
+/* fio de progresso de leitura no pé do topo: a largura vem de --p, que o Top atualiza ao rolar (funciona em qualquer navegador) */
+.top::after{content:'';position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--accent);transform:scaleX(var(--p,0));transform-origin:0 50%;pointer-events:none}
 
 @media(min-width:769px) and (prefers-reduced-motion:no-preference){
   /* a imagem do projeto assenta (de um zoom leve) enquanto o card aparece */

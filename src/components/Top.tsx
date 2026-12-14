@@ -21,12 +21,16 @@ export function Top() {
   const [scrolled, setScrolled] = useState(false)
   const [spy, setSpy] = useState('') // seção da home que está na tela
   const menuRef = useRef<HTMLDivElement>(null)
+  const headRef = useRef<HTMLElement>(null)
 
   // com a página rolada, o topo ganha um fio embaixo para se separar do conteúdo que passa por baixo;
+  // o fio laranja (--p, de 0 a 1) mostra quanto da página já foi lido: feito aqui, e não com scroll-timeline do CSS, porque o Firefox não suporta;
   // na home, o item do menu acompanha a seção que cruza 40% da altura da janela
   useEffect(() => {
     const on = () => {
       setScrolled(window.scrollY > 8)
+      const max = document.documentElement.scrollHeight - window.innerHeight
+      headRef.current?.style.setProperty('--p', String(max > 0 ? Math.min(1, window.scrollY / max) : 0))
       const mid = window.innerHeight * 0.4
       setSpy(['projetos', 'certificados'].find(id => {
         const r = document.getElementById(id)?.getBoundingClientRect()
@@ -35,7 +39,11 @@ export function Top() {
     }
     on()
     window.addEventListener('scroll', on, { passive: true })
-    return () => window.removeEventListener('scroll', on)
+    window.addEventListener('resize', on)
+    return () => {
+      window.removeEventListener('scroll', on)
+      window.removeEventListener('resize', on)
+    }
   }, [path])
 
   // fecha o menu ao clicar fora ou com Esc
@@ -62,7 +70,7 @@ export function Top() {
 
   return (
     <>
-      <header className={`top${scrolled ? ' scrolled' : ''}`}>
+      <header ref={headRef} className={`top${scrolled ? ' scrolled' : ''}`}>
         <Link to="/" className="logo" aria-label="Hugo Lelis"><Logo /><b aria-hidden="true">hugolelis<span className="dot">.</span></b></Link>
         {/* telas largas: links no topo, como em qualquer site; telas pequenas usam o menu hambúrguer */}
         <nav className="topnav" aria-label={t.menu}>

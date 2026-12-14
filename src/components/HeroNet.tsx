@@ -74,7 +74,7 @@ export function HeroNet() {
       mouse.x = e.clientX - r.left; mouse.y = e.clientY - r.top
     }
     const leave = () => { mouse.x = mouse.y = -9999 }
-    const io = new IntersectionObserver(([e]) => { onScreen = e.isIntersecting; if (onScreen) start() })
+    const io = new IntersectionObserver(entries => { onScreen = entries[entries.length - 1].isIntersecting; if (onScreen) start() })
     const ro = new ResizeObserver(() => { size(); if (still) frame() })
     const vis = () => { if (!document.hidden) start() }
     const theme = new MutationObserver(() => { readColor(); if (still) frame() })
