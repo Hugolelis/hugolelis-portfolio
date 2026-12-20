@@ -2,6 +2,7 @@ import { useRef, useState, type CSSProperties, type KeyboardEvent } from 'react'
 import { useApp } from '../context/AppContext'
 import { books } from '../data'
 import { Reveal } from './Reveal'
+import { cx } from '../helpers'
 
 // Estante com os livros de lombada para fora. Clique para puxar um livro (ele gira e mostra a capa),
 // clique de novo para guardar. Setas navegam entre os livros e Esc guarda.
@@ -31,7 +32,7 @@ export function Books() {
             key={b.cover}
             ref={el => { refs.current[i] = el }}
             type="button"
-            className={`bslot${open === i ? ' open' : ''}`}
+            className={cx('bslot', open === i && 'open')}
             aria-pressed={open === i}
             aria-label={`${b.title[lang]}, ${b.author}`}
             style={{ '--c': b.color } as CSSProperties}
@@ -53,9 +54,9 @@ export function Books() {
       </div>
       {/* todos os textos ficam empilhados na mesma célula: a caixa tem sempre a altura do maior, então a página não pula ao trocar de livro */}
       <div className="binfo" aria-live="polite">
-        <p className={`bsub binfo-slot${book ? '' : ' on'}`}>{t.booksPick}</p>
+        <p className={cx('bsub binfo-slot', !book && 'on')}>{t.booksPick}</p>
         {books.map((b, i) => (
-          <div key={b.cover} className={`binfo-slot${open === i ? ' on' : ''}`}>
+          <div key={b.cover} className={cx('binfo-slot', open === i && 'on')}>
             <div className="brow">
               <h3>{b.title[lang]}</h3>
               <span className="bcount">{String(i + 1).padStart(2, '0')} / {String(books.length).padStart(2, '0')}</span>

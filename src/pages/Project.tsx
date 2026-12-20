@@ -8,18 +8,11 @@ import { Reveal } from '../components/Reveal'
 import { GithubIcon } from '../components/icons'
 import { useApp } from '../context/AppContext'
 import { projects } from '../data'
-import { projectSlug } from '../utils/projectSlug'
+import { projectSlug, shuffle } from '../helpers'
 import type { Project as ProjectType } from '../types'
 
-// até 4 outros projetos, em ordem aleatória (Fisher-Yates); sorteado uma vez por visita à página
-function pickOthers(current: ProjectType | undefined) {
-  const pool = projects.filter(p => p !== current)
-  for (let i = pool.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1))
-    ;[pool[i], pool[j]] = [pool[j], pool[i]]
-  }
-  return pool.slice(0, 4)
-}
+// até 4 outros projetos, em ordem aleatória; sorteado uma vez por visita à página
+const pickOthers = (current: ProjectType | undefined) => shuffle(projects.filter(p => p !== current)).slice(0, 4)
 
 export function Project() {
   const { slug } = useParams({ strict: false })

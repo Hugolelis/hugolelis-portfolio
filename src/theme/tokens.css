@@ -1,0 +1,20 @@
+/* tema: data-theme no <html> troca as variáveis (o script do index.html define antes do React, sem piscar); o Tailwind as enxerga como cores: bg-bg, text-mute, border-line... */
+:root,[data-theme=light]{color-scheme:light;--bg:#fafafa;--fg:#161616;--mute:#757575;--line:#e3e3e3;--surface:#f0f0ee;--accent:#c2410c;--on-accent:#fff}
+[data-theme=dark]{color-scheme:dark;--bg:#111;--fg:#f2f2f2;--mute:#8a8a8a;--line:#2a2a2a;--surface:#181818;--accent:#fb923c;--on-accent:#111}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-fg: var(--fg);
+  --color-mute: var(--mute);
+  --color-line: var(--line);
+  --color-surface: var(--surface);
+  --color-accent: var(--accent);
+  --color-on-accent: var(--on-accent);
+  --font-sans: 'Inter Variable', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+  --animate-spin: spin .8s linear infinite;
+}
+
+/* coluna de conteúdo de 1040px, e a página que a usa */
+@utility wrap { width: min(1040px, 100% - 48px); margin-inline: auto; }
+@utility page { width: min(1040px, 100% - 48px); margin-inline: auto; flex: 1; padding-bottom: 4rem; }

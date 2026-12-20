@@ -82,9 +82,10 @@ The main goal was to keep the site fast and easy to maintain while still support
 │   ├── data/          # Projects, certificates, stack, timeline and books
 │   ├── context/       # Language and theme state
 │   ├── hooks/         # Small reusable hooks
+│   ├── helpers/       # Plain helper functions: class joining, shuffle, storage access, project slug
+│   ├── theme/         # Global styles: tokens, fonts, base and the CSS Tailwind can't express (entry: theme/index.css)
 │   ├── i18n.ts        # All interface text, in Portuguese and English
-│   ├── router.tsx     # Route tree (TanStack Router)
-│   └── index.css      # Theme, fonts and the CSS Tailwind can't express (animations, 3D shelf, timeline)
+│   └── router.tsx     # Route tree (TanStack Router)
 ├── vercel.json        # Sends every path to index.html
 └── README.md
 ```
@@ -93,7 +94,7 @@ The main goal was to keep the site fast and easy to maintain while still support
 
 - **Content as data:** projects, certificates and books are typed objects in `src/data/`. Each project carries its texts in both languages, and its URL (`/projetos/<slug>`) is derived from the English title, so a new project needs no extra field.
 - **Code-based routes:** `router.tsx` declares four routes (home, about, one page per project and the old list paths, which redirect to the anchors). Home is in the main bundle because it is the entry page; About and Project are `lazyRouteComponent`s. Unknown paths fall back to Home. The menu links to `/#projetos` and `/#certificados` from any page, and `vercel.json` rewrites every path to `index.html` so deep links work on refresh.
-- **Tailwind on top of CSS variables:** colors are CSS variables switched by a `data-theme` attribute and mapped in `@theme`, so `bg-bg`, `text-mute` and `border-line` follow the theme without `dark:` variants. A small inline script in `index.html` sets the theme before React loads, which avoids a flash of the wrong theme. Layout and typography are utilities in the components; what stays as CSS in `index.css` is what depends on an ancestor's state (`.reveal.in`, card hover), pseudo-element rails, the 3D book shelf and scroll-driven animations.
+- **Tailwind on top of CSS variables:** colors are CSS variables switched by a `data-theme` attribute and mapped in `@theme`, so `bg-bg`, `text-mute` and `border-line` follow the theme without `dark:` variants. A small inline script in `index.html` sets the theme before React loads, which avoids a flash of the wrong theme. Layout and typography are utilities in the components; what stays as CSS in `src/theme/components/` is what depends on an ancestor's state (`.reveal.in`, card hover), pseudo-element rails, the 3D book shelf and scroll-driven animations.
 - **Self-hosted fonts:** Inter and JetBrains Mono (latin subset) come from `@fontsource`, so the first paint no longer waits for a stylesheet from another origin.
 - **Context for preferences:** language and theme live in one context and are saved to `localStorage` (wrapped in `try/catch` for private mode).
 
@@ -148,7 +149,7 @@ Connect the repository to Vercel. No extra configuration is needed: the build co
 | Books | [src/data/books.ts](src/data/books.ts); covers in `public/books/` (`coverEn` is the English edition's cover, used when the site is in English) |
 | Stack, timeline and books | [src/data/](src/data/) |
 | Interface text | [src/i18n.ts](src/i18n.ts) |
-| Theme colors and the custom CSS | [src/index.css](src/index.css) |
+| Theme colors, fonts and the custom CSS | [src/theme/](src/theme/) (`index.css` is the entry that `main.tsx` imports) |
 | Routes | [src/router.tsx](src/router.tsx) |
 
 ---

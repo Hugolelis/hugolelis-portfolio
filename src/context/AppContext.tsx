@@ -1,4 +1,5 @@
 import { createContext, useContext, useEffect, useState, type ReactNode } from 'react'
+import { readStorage, writeStorage } from '../helpers'
 import { dict, type Dict } from '../i18n'
 import type { Lang, Theme } from '../types'
 
@@ -12,24 +13,21 @@ interface AppState {
 
 const Ctx = createContext<AppState | null>(null)
 
-const read = (k: string) => {
-  try { return localStorage.getItem(k) } catch { return null }
-}
-
 export function AppProvider({ children }: { children: ReactNode }) {
   const [lang, setLang] = useState<Lang>(() => {
-    const s = read('lang')
+    const s = readStorage('lang')
     return s === 'pt' || s === 'en' ? s : navigator.language.startsWith('pt') ? 'pt' : 'en'
   })
   const [theme, setTheme] = useState<Theme>(() => {
-    const s = read('theme')
+    const s = readStorage('theme')
     return s === 'dark' || s === 'light' ? s : matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
   })
 
   useEffect(() => {
     document.documentElement.lang = lang === 'pt' ? 'pt-BR' : 'en'
     document.documentElement.dataset.theme = theme
-    try { localStorage.setItem('lang', lang); localStorage.setItem('theme', theme) } catch { /* modo privado */ }
+    writeStorage('lang', lang)
+    writeStorage('theme', theme)
   }, [lang, theme])
 
   const value: AppState = {

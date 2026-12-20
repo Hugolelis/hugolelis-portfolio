@@ -1,0 +1,16 @@
+@layer components {
+  /* galeria do projeto em tela cheia: <dialog> ocupando a viewport; o clique no fundo (o próprio dialog) fecha */
+  .lightbox { width:100%; height:100%; max-width:none; max-height:none; margin:0; padding:3.5rem 5rem; border:0; background:transparent; align-items:center; justify-content:center; }
+  .lightbox[open] { display:flex; }
+  .lightbox::backdrop { background:rgba(0,0,0,.88); backdrop-filter:blur(4px); }
+  .lightbox img { max-width:100%; max-height:100%; object-fit:contain; } /* sem sombra: o print tem fundo transparente e a janela já traz a dela */
+  .lb-close,.lb-nav { position:absolute; width:2.75rem; height:2.75rem; display:flex; align-items:center; justify-content:center; border:1px solid rgba(255,255,255,.2); border-radius:50%; background:rgba(17,17,17,.6); color:#f2f2f2; font-size:1.05rem; cursor:pointer; transition:background .2s,border-color .2s; }
+  .lb-close:hover,.lb-nav:hover { background:rgba(255,255,255,.12); border-color:rgba(255,255,255,.55); }
+  .lb-close { top:1rem; right:1rem; }
+  .lb-nav { top:50%; translate:0 -50%; }
+  .lb-nav.prev { left:1rem; }
+  .lb-nav.next { right:1rem; }
+  .lb-count { position:absolute; bottom:1.25rem; left:50%; translate:-50% 0; color:#d4d4d4; font:.8rem 'JetBrains Mono',monospace; }
+  @media(max-width:640px){ .lightbox{padding:3.5rem .75rem 4.5rem} .lb-nav{top:auto;bottom:.75rem;translate:none} }
+  @media(prefers-reduced-motion:no-preference){ .lightbox[open]{animation:fade .2s ease} }
+}

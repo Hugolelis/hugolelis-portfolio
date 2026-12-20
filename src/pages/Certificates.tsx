@@ -4,10 +4,10 @@ import { Reveal } from '../components/Reveal'
 import { PdfModal } from '../components/PdfModal'
 import { useApp } from '../context/AppContext'
 import { certificates } from '../data'
+import { certificatePreview } from '../helpers'
 import type { Certificate } from '../types'
 
 // seção da home (âncora #certificados); cada card tem o mesmo desenho dos projetos (prévia, nome e ano, e o emissor no lugar da descrição) e abre o PDF no modal
-const preview = (file: string) => file.replace('/courses/', '/courses/previews/').replace('.pdf', '.webp')
 
 export function Certificates() {
   const { t, lang } = useApp()
@@ -23,7 +23,7 @@ export function Certificates() {
             <li key={c.file}>
               <Reveal delay={(i % 3) * 0.12}>
                 <button type="button" className="card" onClick={() => setSelected(c)}>
-                  <span className="media"><Img src={preview(c.file)} alt="" loading="lazy" /></span>
+                  <span className="media"><Img src={certificatePreview(c.file)} alt="" loading="lazy" /></span>
                   <span className="meta">
                     <span className="name min-h-[3.2em] text-balance">{c.name[lang]}</span>
                     <span className="year">{c.year}</span>

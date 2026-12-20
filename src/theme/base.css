@@ -1,0 +1,12 @@
+@layer base {
+  body { @apply bg-bg font-sans text-base/[1.6] text-fg antialiased; }
+  button { cursor: pointer; }
+  :where(button,a):focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+  ::selection { background: color-mix(in srgb, var(--accent) 32%, transparent); }
+  html:has(.lightbox[open]) { overflow: hidden; }
+}
+
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@keyframes bob{from{transform:rotate(45deg) translate(-3px,-3px)}to{transform:rotate(45deg) translate(2px,2px)}}
+@keyframes heroOut{to{opacity:0;transform:translateY(-40px) scale(.97)}}

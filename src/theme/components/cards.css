@@ -1,0 +1,14 @@
+@layer components {
+  /* cards de projeto e certificado: o card inteiro reage ao hover e ao foco */
+  .card { display:flex; flex-direction:column; gap:.35rem; width:100%; padding:0; border:0; background:none; color:inherit; text-align:left; cursor:pointer; font:inherit; }
+  .media { position:relative; display:flex; align-items:center; justify-content:center; aspect-ratio:16/10; margin-bottom:.75rem; border:1px solid var(--line); border-radius:10px; background:var(--surface); overflow:hidden; transition:transform .3s ease; }
+  .media img { width:100%; height:100%; object-fit:contain; border-radius:6px; transition:transform .5s ease,opacity .3s ease; }
+  .card:hover .media,.card:focus-visible .media { transform:translateY(-4px); border-color:var(--accent); }
+  .card:hover .media img { transform:scale(1.02); }
+  .meta { display:flex; align-items:baseline; justify-content:space-between; gap:1rem; }
+  .name { font-size:1rem; font-weight:500; overflow-wrap:anywhere; transition:color .2s; }
+  .card:hover .name,.card:focus-visible .name { color:var(--accent); }
+  .year { color:var(--accent); font:.75rem 'JetBrains Mono',monospace; }
+  .desc { color:var(--mute); font-size:.9rem; line-height:1.6; }
+  @media(prefers-reduced-motion:reduce){ .media,.media img{transition:none} .card:hover .media,.card:hover .media img{transform:none} }
+}

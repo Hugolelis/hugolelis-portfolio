@@ -5,6 +5,7 @@ import { Reveal } from './Reveal'
 import { timeline } from '../data'
 import { Expandable } from './Expandable'
 import type { TimelineEntry } from '../types'
+import { cx } from '../helpers'
 
 // linha do tempo vertical, do mais recente para o mais antigo (o cargo atual é o que quem avalia procura primeiro).
 // Um marcador por entrada (cheio enquanto está em andamento) com período, tipo e texto ao lado. Os detalhes (o que fez e as
@@ -17,7 +18,7 @@ function Item({ entry }: { entry: TimelineEntry }) {
   const skills = entry.skills ?? []
   const category = { work: t.tlWork, education: t.tlEducation, competition: t.tlCompetition }[entry.category]
   return (
-    <li ref={ref} className={`tl-item reveal${inView ? ' in' : ''}${entry.current ? ' current' : ''}`}>
+    <li ref={ref} className={cx('tl-item reveal', inView && 'in', entry.current && 'current')}>
       <span className="tl-dot" aria-hidden="true" />
       <div className="tl-body">
         <div className="tl-meta">

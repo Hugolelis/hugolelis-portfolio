@@ -1,0 +1,18 @@
+/* Estilos globais do site. O main.tsx importa só este arquivo; a ordem abaixo é a da cascata.
+   Layout, tipografia e cores ficam como utilitários do Tailwind nos componentes. O que mora aqui, em components/, é o que o
+   Tailwind não expressa bem: seletores que dependem do estado de um ancestral (.reveal.in, :hover do card), pseudo-elementos
+   com várias camadas, 3D e animações de scroll. */
+@import 'tailwindcss';
+
+@import './fonts.css';
+@import './tokens.css';
+@import './base.css';
+
+@import './components/buttons.css';
+@import './components/sections.css';
+@import './components/cards.css';
+@import './components/motion.css';
+@import './components/modal.css';
+@import './components/timeline.css';
+@import './components/lightbox.css';
+@import './components/books.css';

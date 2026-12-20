@@ -1,0 +1,7 @@
+@layer components {
+  /* modais (contato e PDF) */
+  .overlay { @apply fixed inset-0 z-[100] flex items-center justify-center overscroll-contain bg-[rgba(0,0,0,.75)] p-6 max-[900px]:p-3 max-[768px]:p-4; backdrop-filter: blur(4px); }
+  .modal { @apply flex h-[88vh] w-full max-w-[860px] flex-col overflow-hidden rounded-xl border border-line bg-surface max-[900px]:h-[94vh] max-[900px]:rounded-lg max-[768px]:h-auto max-[768px]:max-h-[calc(100dvh_-_2rem)] max-[768px]:w-[min(100%,360px)]; }
+  .mhead { @apply flex shrink-0 items-center justify-between border-b border-line px-6 py-4 max-[900px]:px-4 max-[900px]:py-3; }
+  .mbtn { @apply flex size-8 items-center justify-center rounded-md border border-line bg-transparent text-base text-mute transition-[border-color,color] duration-200 hover:border-fg hover:text-fg; }
+}

@@ -1,0 +1,6 @@
+@layer components {
+  /* botões: sólido para a ação principal, fantasma para as outras; a largura é de cada lugar onde o botão aparece */
+  .btn { @apply inline-flex h-[42px] cursor-pointer items-center justify-center gap-2 rounded-md border px-5 text-center text-[.85rem] font-medium transition-[opacity,translate,background-color,border-color] duration-200; }
+  .btn-solid { @apply w-[170px] border-accent bg-accent text-on-accent hover:-translate-y-0.5 hover:border-[color-mix(in_srgb,var(--accent)_84%,var(--fg))] hover:bg-[color-mix(in_srgb,var(--accent)_84%,var(--fg))]; }
+  .btn-ghost { @apply w-auto gap-[.6rem] border-line bg-surface text-fg hover:border-accent; }
+}

@@ -1,6 +1,7 @@
 import { useApp } from '../context/AppContext'
 import { GithubIcon, LinkedinIcon, MailIcon } from './icons'
 import { Link } from './Link'
+import { cx } from '../helpers'
 
 const hover = 'transition-colors duration-200 hover:text-accent'
 
@@ -23,9 +24,9 @@ export function Footer() {
           {pages.map(p => <Link key={p.to} to={p.to} className={hover}>{p.name}</Link>)}
         </nav>
         <nav className="flex justify-end gap-5 max-[700px]:justify-start [&_svg]:size-5">
-          <a className={`flex ${hover}`} href="https://github.com/Hugolelis" target="_blank" rel="noreferrer" aria-label="GitHub" title="GitHub"><GithubIcon /></a>
-          <a className={`flex ${hover}`} href="https://www.linkedin.com/in/hugolelis/" target="_blank" rel="noreferrer" aria-label="LinkedIn" title="LinkedIn"><LinkedinIcon /></a>
-          <a className={`flex ${hover}`} href="mailto:hugodelelis05@gmail.com" aria-label={t.mail} title={t.mail}><MailIcon /></a>
+          <a className={cx('flex', hover)} href="https://github.com/Hugolelis" target="_blank" rel="noreferrer" aria-label="GitHub" title="GitHub"><GithubIcon /></a>
+          <a className={cx('flex', hover)} href="https://www.linkedin.com/in/hugolelis/" target="_blank" rel="noreferrer" aria-label="LinkedIn" title="LinkedIn"><LinkedinIcon /></a>
+          <a className={cx('flex', hover)} href="mailto:hugodelelis05@gmail.com" aria-label={t.mail} title={t.mail}><MailIcon /></a>
         </nav>
       </div>
       <div className="flex justify-between gap-4 border-t border-line pt-5 font-mono text-[.72rem] leading-[normal] tracking-[.03em] max-[560px]:flex-col max-[560px]:gap-1.5">

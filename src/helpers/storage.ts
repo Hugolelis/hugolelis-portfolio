@@ -1,0 +1,8 @@
+// localStorage pode lançar (modo privado, armazenamento bloqueado): nesses casos ler devolve null e gravar é ignorado
+export const readStorage = (key: string) => {
+  try { return localStorage.getItem(key) } catch { return null }
+}
+
+export const writeStorage = (key: string, value: string) => {
+  try { localStorage.setItem(key, value) } catch { /* modo privado */ }
+}

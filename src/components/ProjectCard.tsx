@@ -3,14 +3,14 @@ import { Banner } from './Banner'
 import { Img } from './Img'
 import { Reveal } from './Reveal'
 import { Link } from './Link'
-import { projectSlug } from '../utils/projectSlug'
+import { projectPath } from '../helpers'
 import type { Project } from '../types'
 
 export function ProjectCard({ project, index }: { project: Project; index: number }) {
   const { lang } = useApp()
   const card = (
       <Reveal delay={(index % 3) * 0.12}>
-        <Link to={`/projetos/${projectSlug(project)}`} className="card">
+        <Link to={projectPath(project)} className="card">
           <span className="media">
             {project.images?.length ? (
               <Img src={project.images[0]} alt="" loading="lazy" />
