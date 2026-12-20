@@ -6,9 +6,9 @@
 
 <div align="left">
 
-[![Status](https://img.shields.io/badge/Status-Live-fb923c?style=for-the-badge&labelColor=161616&logoColor=white)](https://hugolelis-dev.vercel.app)
-[![Version](https://img.shields.io/badge/Version-3.0.0-2a2a2a?style=for-the-badge&labelColor=161616&logoColor=white)]()
-[![License](https://img.shields.io/badge/License-MIT-2a2a2a?style=for-the-badge&labelColor=161616&logoColor=white)](LICENSE)
+[![Status](https://img.shields.io/badge/Status-Live-2ea44f?style=for-the-badge&labelColor=161616&logoColor=white)](https://hugolelis-dev.vercel.app)
+[![Version](https://img.shields.io/badge/Version-3.0.0-fe7d37?style=for-the-badge&labelColor=161616&logoColor=white)]()
+[![License](https://img.shields.io/badge/License-MIT-007ec6?style=for-the-badge&labelColor=161616&logoColor=white)](LICENSE)
 
 </div>
 
@@ -151,16 +151,9 @@ Connect the repository to Vercel. No extra configuration is needed: the build co
 
 ## Author
 
-<table>
-  <tr>
-    <td align="center">
-      <a href="https://github.com/Hugolelis">
-        <img src="https://github.com/Hugolelis.png?size=100" width="100" alt="Hugolelis" /><br />
-        <sub><b>Hugolelis</b></sub>
-      </a>
-    </td>
-  </tr>
-</table>
+<a href="https://github.com/Hugolelis"><img src="https://github.com/Hugolelis.png?size=96" width="48" height="48" alt="Hugolelis" title="Hugolelis" /></a>
+
+**[Hugolelis](https://github.com/Hugolelis)** · [LinkedIn](https://www.linkedin.com/in/hugo-de-lelis-120922356/) · [Portfolio](https://hugolelis-dev.vercel.app/)
 
 ---
 
