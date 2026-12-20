@@ -1,9 +1,10 @@
 import { createRootRoute, createRoute, createRouter, lazyRouteComponent, redirect } from '@tanstack/react-router'
 import App from './App'
 import { Home } from './pages/Home'
+import { NotFound } from './pages/NotFound'
 
 // a home é a página de entrada, então vai no pacote principal; Sobre e Projeto só baixam quando visitadas
-const root = createRootRoute({ component: App, notFoundComponent: Home }) // endereço desconhecido cai na home, como antes
+const root = createRootRoute({ component: App, notFoundComponent: NotFound })
 const home = createRoute({ getParentRoute: () => root, path: '/', component: Home })
 const about = createRoute({ getParentRoute: () => root, path: '/sobre', component: lazyRouteComponent(() => import('./pages/About'), 'About') })
 const project = createRoute({

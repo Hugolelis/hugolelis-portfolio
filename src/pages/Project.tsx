@@ -4,6 +4,7 @@ import { Banner } from '../components/Banner'
 import { Gallery } from '../components/Gallery'
 import { Link } from '../components/Link'
 import { ProjectCard } from '../components/ProjectCard'
+import { NotFound } from './NotFound'
 import { Reveal } from '../components/Reveal'
 import { GithubIcon } from '../components/icons'
 import { useApp } from '../context/AppContext'
@@ -20,13 +21,7 @@ export function Project() {
   const project = projects.find(p => projectSlug(p) === slug)
   const [others] = useState(() => pickOthers(project))
 
-  if (!project) {
-    return (
-      <div className="page">
-        <p className="mt-12 mb-[3.25rem] max-w-[46ch] text-[.95rem] leading-[1.6] text-mute">{t.notFound}</p>
-      </div>
-    )
-  }
+  if (!project) return <NotFound />
 
   return (
     <div className="page">

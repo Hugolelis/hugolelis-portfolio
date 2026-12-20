@@ -93,7 +93,7 @@ The main goal was to keep the site fast and easy to maintain while still support
 **Why this shape:**
 
 - **Content as data:** projects, certificates and books are typed objects in `src/data/`. Each project carries its texts in both languages, and its URL (`/projetos/<slug>`) is derived from the English title, so a new project needs no extra field.
-- **Code-based routes:** `router.tsx` declares four routes (home, about, one page per project and the old list paths, which redirect to the anchors). Home is in the main bundle because it is the entry page; About and Project are `lazyRouteComponent`s. Unknown paths fall back to Home. The menu links to `/#projetos` and `/#certificados` from any page, and `vercel.json` rewrites every path to `index.html` so deep links work on refresh.
+- **Code-based routes:** `router.tsx` declares four routes (home, about, one page per project and the old list paths, which redirect to the anchors). Home is in the main bundle because it is the entry page; About and Project are `lazyRouteComponent`s. Unknown paths, and project slugs that don't exist, render a 404 page (`NotFound`, marked `noindex`). The menu links to `/#projetos` and `/#certificados` from any page, and `vercel.json` rewrites every path to `index.html` so deep links work on refresh.
 - **Tailwind on top of CSS variables:** colors are CSS variables switched by a `data-theme` attribute and mapped in `@theme`, so `bg-bg`, `text-mute` and `border-line` follow the theme without `dark:` variants. A small inline script in `index.html` sets the theme before React loads, which avoids a flash of the wrong theme. Layout and typography are utilities in the components; what stays as CSS in `src/theme/components/` is what depends on an ancestor's state (`.reveal.in`, card hover), pseudo-element rails, the 3D book shelf and scroll-driven animations.
 - **Self-hosted fonts:** Inter and JetBrains Mono (latin subset) come from `@fontsource`, so the first paint no longer waits for a stylesheet from another origin.
 - **Context for preferences:** language and theme live in one context and are saved to `localStorage` (wrapped in `try/catch` for private mode).
@@ -101,7 +101,7 @@ The main goal was to keep the site fast and easy to maintain while still support
 **Known limitations:**
 
 - Routes are in Portuguese (`/sobre`, `/projetos/<slug>`, `/#projetos`, `/#certificados`) and are the same for both languages. The old `/projetos` and `/certificados` paths redirect to the anchors.
-- There is no server side rendering or prerendering, so the page content is only available after JavaScript runs.
+- There is no server side rendering or prerendering, so the page content is only available after JavaScript runs. For the same reason every path answers HTTP 200 (`vercel.json` rewrites to `index.html`), so the 404 page is a client-side screen; it sets `noindex` so search engines don't index it.
 - There are no automated tests; type checking and linting are the only checks.
 
 ---
