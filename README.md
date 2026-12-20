@@ -100,7 +100,7 @@ The main goal was to keep the site fast and easy to maintain while still support
 
 **Known limitations:**
 
-- Routes are in Portuguese (`/sobre`, `/projetos/<slug>`, `/#projetos`, `/#certificados`) and are the same for both languages. The old `/projetos` and `/certificados` paths redirect to the anchors.
+- Routes are in Portuguese (`/sobre`, `/projetos/<slug>`, `/#projetos`, `/#livros`, `/#certificados`) and are the same for both languages. The old `/projetos` and `/certificados` paths redirect to the anchors.
 - There is no server side rendering or prerendering, so the page content is only available after JavaScript runs. For the same reason every path answers HTTP 200 (`vercel.json` rewrites to `index.html`), so the 404 page is a client-side screen; it sets `noindex` so search engines don't index it.
 - There are no automated tests; type checking and linting are the only checks.
 

@@ -51,7 +51,7 @@ export function Home() {
       </button>
     </section>
     <Projects />
-    <div className="page"><section className="shelfhome mx-auto max-w-[680px] min-[769px]:max-w-none"><Books /></section></div>
+    <div className="page scroll-mt-[30px]" id="livros"><section className="shelfhome mx-auto max-w-[680px] min-[769px]:max-w-none"><Books /></section></div>
     <Certificates />
     <div className="page"><Closing /></div>
     {cvOpen && <PdfModal name={t.cv} issuer="Hugo de Lelis" file="/Hugolelis_cv.pdf" onClose={() => setCvOpen(false)} />}

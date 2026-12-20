@@ -9,13 +9,14 @@ import { cx } from '../helpers'
 const items = [
   { to: '/', key: 'home' },
   { to: '/#projetos', key: 'projects' },
+  { to: '/#livros', key: 'books' },
   { to: '/#certificados', key: 'certs' },
   { to: '/sobre', key: 'about' },
 ] as const
 
 const tool = 'inline-flex h-[34px] min-w-[34px] items-center justify-center whitespace-nowrap rounded-full border border-line font-mono text-[12px] leading-[normal] font-medium text-fg transition-[border-color] duration-200 hover:border-fg'
 
-// topo fixo: logo e nome à esquerda, as 4 seções ao centro (hambúrguer em telas menores) e as ações à direita
+// topo fixo: logo e nome à esquerda, as 5 seções ao centro (hambúrguer em telas menores) e as ações à direita
 export function Top() {
   const { lang, theme, t, toggleLang, toggleTheme } = useApp()
   const path = useLocation({ select: l => l.pathname }).replace(/\/$/, '') || '/'
@@ -35,7 +36,7 @@ export function Top() {
       const max = document.documentElement.scrollHeight - window.innerHeight
       headRef.current?.style.setProperty('--p', String(max > 0 ? Math.min(1, window.scrollY / max) : 0))
       const mid = window.innerHeight * 0.4
-      setSpy(['projetos', 'certificados'].find(id => {
+      setSpy(['projetos', 'livros', 'certificados'].find(id => {
         const r = document.getElementById(id)?.getBoundingClientRect()
         return r && r.top <= mid && r.bottom > mid
       }) ?? '')
