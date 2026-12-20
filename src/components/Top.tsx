@@ -1,9 +1,9 @@
 import { useEffect, useRef, useState } from 'react'
+import { useLocation } from '@tanstack/react-router'
 import { ContactModal } from './ContactModal'
 import { useApp } from '../context/AppContext'
 import { Link } from './Link'
 import { ChatIcon, Logo, MenuIcon, MoonIcon, SunIcon } from './icons'
-import { usePath } from '../router'
 
 const items = [
   { to: '/', key: 'home' },
@@ -12,10 +12,12 @@ const items = [
   { to: '/sobre', key: 'about' },
 ] as const
 
+const tool = 'inline-flex h-[34px] min-w-[34px] items-center justify-center whitespace-nowrap rounded-full border border-line font-mono text-[12px] leading-[normal] font-medium text-fg transition-[border-color] duration-200 hover:border-fg'
+
 // topo fixo: logo e nome à esquerda, as 4 seções ao centro (hambúrguer em telas menores) e as ações à direita
 export function Top() {
   const { lang, theme, t, toggleLang, toggleTheme } = useApp()
-  const path = usePath().replace(/\/$/, '') || '/'
+  const path = useLocation({ select: l => l.pathname }).replace(/\/$/, '') || '/'
   const [contactOpen, setContactOpen] = useState(false)
   const [menuOpen, setMenuOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
@@ -70,28 +72,29 @@ export function Top() {
 
   return (
     <>
-      <header ref={headRef} className={`top${scrolled ? ' scrolled' : ''}`}>
-        <Link to="/" className="logo" aria-label="Hugo Lelis"><Logo /><b aria-hidden="true">hugolelis<span className="dot">.</span></b></Link>
+      <header ref={headRef} className={`sticky top-0 z-50 flex w-full animate-[fade_1s_ease_.2s_both] items-center justify-between border-b bg-[color-mix(in_srgb,var(--bg)_82%,transparent)] px-[max(24px,calc((100%_-_1040px)/2))] py-3 text-[14px] text-mute [backdrop-filter:blur(12px)] transition-[border-color] duration-[250ms] after:pointer-events-none after:absolute after:inset-x-0 after:-bottom-px after:h-0.5 after:origin-left after:bg-accent after:[transform:scaleX(var(--p,0))] motion-reduce:animate-none min-[961px]:grid min-[961px]:grid-cols-[1fr_auto_1fr] ${scrolled ? 'border-line' : 'border-transparent'}`}>
+        <Link to="/" className="flex items-center gap-2.5 whitespace-nowrap text-fg transition-opacity duration-200 hover:opacity-70 min-[961px]:justify-self-start" aria-label="Hugo Lelis"><Logo /><b className="text-[15px] font-semibold tracking-[-.03em] max-[560px]:hidden" aria-hidden="true">hugolelis<span className="text-accent">.</span></b></Link>
         {/* telas largas: links no topo, como em qualquer site; telas pequenas usam o menu hambúrguer */}
-        <nav className="topnav" aria-label={t.menu}>
+        <nav className="hidden gap-1 min-[961px]:flex" aria-label={t.menu}>
           {items.map(i => (
-            <Link key={i.to} to={i.to} className={isActive(i.to) ? 'on' : undefined}>{t[i.key]}</Link>
+            <Link key={i.to} to={i.to} className={`relative whitespace-nowrap px-3 py-[5px] text-[13.5px] transition-colors duration-200 hover:text-fg motion-safe:after:absolute motion-safe:after:inset-x-3 motion-safe:after:bottom-0 motion-safe:after:h-px motion-safe:after:origin-left motion-safe:after:bg-accent motion-safe:after:transition-transform motion-safe:after:duration-[350ms] motion-safe:after:ease-[cubic-bezier(.16,1,.3,1)] motion-safe:hover:after:scale-x-100 ${isActive(i.to) ? 'text-fg motion-safe:after:scale-x-100' : 'text-mute motion-safe:after:scale-x-0'}`}>{t[i.key]}</Link>
           ))}
         </nav>
-        <div className="tools">
-          <button className="contact" onClick={() => setContactOpen(true)} title={t.contact} aria-label={t.contact}>
-            <ChatIcon /><span>{t.contact}</span>
+        <div className="flex gap-2 min-[961px]:justify-self-end">
+          <button className={`${tool} w-[34px] gap-2 px-0 min-[961px]:w-auto min-[961px]:rounded-md min-[961px]:border-fg min-[961px]:bg-fg min-[961px]:px-3.5 min-[961px]:font-sans min-[961px]:text-[13px] min-[961px]:text-bg min-[961px]:hover:opacity-85`} onClick={() => setContactOpen(true)} title={t.contact} aria-label={t.contact}>
+            <ChatIcon /><span className="hidden min-[961px]:inline">{t.contact}</span>
           </button>
-          <button onClick={toggleLang} title={t.langTitle}>{lang === 'pt' ? 'EN' : 'PT'}</button>
-          <button className="icon" onClick={toggleTheme} title={t.themeTitle} aria-label={t.themeTitle}>{theme === 'dark' ? <SunIcon /> : <MoonIcon />}</button>
-          <div className="menuwrap" ref={menuRef}>
-            <button className="icon" onClick={() => setMenuOpen(o => !o)} aria-expanded={menuOpen} aria-label={t.menu} title={t.menu}>
+          <button className={`${tool} px-2.5`} onClick={toggleLang} title={t.langTitle}>{lang === 'pt' ? 'EN' : 'PT'}</button>
+          <button className={`${tool} w-[34px] px-0`} onClick={toggleTheme} title={t.themeTitle} aria-label={t.themeTitle}>{theme === 'dark' ? <SunIcon /> : <MoonIcon />}</button>
+          <div className="relative flex min-[961px]:hidden" ref={menuRef}>
+            <button className={`${tool} w-[34px] px-0`} onClick={() => setMenuOpen(o => !o)} aria-expanded={menuOpen} aria-label={t.menu} title={t.menu}>
               <MenuIcon open={menuOpen} />
             </button>
             {menuOpen && (
-              <nav className="menu" aria-label={t.menu}>
+              <nav className="absolute top-[calc(100%_+_10px)] right-0 z-[60] flex w-[210px] animate-[fade_.15s_ease_both] flex-col rounded-[14px] border border-line bg-surface p-1.5 [box-shadow:0_12px_32px_rgba(0,0,0,.18)]" aria-label={t.menu}>
                 {items.map(i => (
-                  <Link key={i.to} to={i.to} className={isActive(i.to) ? 'on' : undefined} onClick={() => setMenuOpen(false)}>
+                  <Link key={i.to} to={i.to} onClick={() => setMenuOpen(false)}
+                    className={`flex items-center justify-between whitespace-nowrap rounded-[9px] px-3.5 py-[11px] text-[15px] text-fg transition-colors duration-150 hover:bg-[color-mix(in_srgb,var(--fg)_8%,transparent)] ${isActive(i.to) ? 'font-semibold after:size-[7px] after:rounded-full after:bg-accent' : ''}`}>
                     {t[i.key]}
                   </Link>
                 ))}

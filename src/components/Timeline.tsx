@@ -48,8 +48,8 @@ function Item({ entry }: { entry: TimelineEntry }) {
 export function Timeline() {
   const { t } = useApp()
   return (
-    <section className="tl">
-      <Reveal><h2 className="label">{t.tlTitle}</h2></Reveal>
+    <section className="mb-[4.5rem] w-[min(680px,100%)] text-left">
+      <Reveal><h2 className="mb-6 flex items-baseline text-[1.05rem] leading-[normal] font-semibold tracking-[-.02em] text-fg">{t.tlTitle}</h2></Reveal>
       <ol className="tl-list">
         {timeline.map(e => <Item key={e.id} entry={e} />)}
       </ol>

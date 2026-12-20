@@ -15,15 +15,17 @@ export function Gallery({ images, title }: { images: string[]; title: string }) 
   }
 
   return (
-    <div className="pgal rise d3">
-      <button className="pmedia" onClick={() => box.current?.showModal()} aria-label={`${t.zoom}: ${alt(cur)}`}>
-        <Img key={images[cur]} src={images[cur]} alt={alt(cur)} />
+    // imagem grande + miniaturas ao lado, na largura da coluna do texto (100px: 5 miniaturas ≈ altura da grande)
+    <div className="rise d3 mt-12 grid grid-cols-[1fr_100px] items-start gap-3 max-[640px]:grid-cols-1">
+      <button className="relative flex aspect-[16/10] w-full cursor-zoom-in items-center justify-center overflow-hidden rounded-[10px] border border-line bg-surface p-0" onClick={() => box.current?.showModal()} aria-label={`${t.zoom}: ${alt(cur)}`}>
+        <Img key={images[cur]} src={images[cur]} alt={alt(cur)} className="size-full object-contain" />
       </button>
       {images.length > 1 && (
-        <div className="thumbs">
+        <div className="flex flex-col gap-[.6rem] max-[640px]:flex-row">
           {images.map((src, i) => (
-            <button key={src} onClick={() => setCur(i)} aria-label={alt(i)} aria-current={i === cur}>
-              <img src={src} alt="" />
+            <button key={src} className="group aspect-[16/10] overflow-hidden rounded-md border border-line bg-surface p-0 transition-[border-color] duration-200 aria-[current=true]:border-fg max-[640px]:min-w-0 max-[640px]:flex-1" onClick={() => setCur(i)} aria-label={alt(i)} aria-current={i === cur}>
+              {/* inativas escurecidas por filtro, não opacidade: no tema claro a opacidade as deixaria cinza-lavado */}
+              <img className="block size-full object-cover [filter:brightness(.55)_saturate(.5)] transition-[filter] duration-200 group-hover:[filter:none] group-aria-[current=true]:[filter:none]" src={src} alt="" />
             </button>
           ))}
         </div>

@@ -13,19 +13,19 @@ export function Certificates() {
   const { t, lang } = useApp()
   const [selected, setSelected] = useState<Certificate | null>(null)
   return (
-    <div className="page" id="certificados">
+    <div className="page scroll-mt-[30px]" id="certificados">
       <section>
         <Reveal>
-          <div className="head"><h2 className="sec">{t.certs}</h2></div>
+          <div className="text-center"><h2 className="sec">{t.certs}</h2></div>
         </Reveal>
-        <ul className="gallery flex certs">
+        <ul className="flex flex-wrap justify-center gap-x-8 gap-y-14 max-[640px]:gap-10 [&>li]:w-[calc((100%_-_4rem)/3)] max-[900px]:[&>li]:w-[calc((100%_-_2rem)/2)] max-[640px]:[&>li]:w-full">
           {certificates.map((c, i) => (
             <li key={c.file}>
               <Reveal delay={(i % 3) * 0.12}>
                 <button type="button" className="card" onClick={() => setSelected(c)}>
                   <span className="media"><Img src={preview(c.file)} alt="" loading="lazy" /></span>
                   <span className="meta">
-                    <span className="name">{c.name[lang]}</span>
+                    <span className="name min-h-[3.2em] text-balance">{c.name[lang]}</span>
                     <span className="year">{c.year}</span>
                   </span>
                   <span className="desc">{c.issuer}</span>

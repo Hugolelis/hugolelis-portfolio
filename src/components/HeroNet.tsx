@@ -91,5 +91,5 @@ export function HeroNet() {
     }
   }, [])
 
-  return <canvas ref={ref} className="heronet" aria-hidden="true" />
+  return <canvas ref={ref} className="pointer-events-none absolute inset-0 -z-1 size-full text-fg [mask-image:radial-gradient(ellipse_52%_46%_at_50%_48%,rgba(0,0,0,.18),#000_95%)]" aria-hidden="true" />
 }

@@ -1,12 +1,8 @@
-import type { AnchorHTMLAttributes, MouseEvent } from 'react'
-import { navigate } from '../router'
+import { Link as RouterLink } from '@tanstack/react-router'
+import type { AnchorHTMLAttributes } from 'react'
 
-export function Link({ to, onClick, ...rest }: { to: string } & AnchorHTMLAttributes<HTMLAnchorElement>) {
-  const go = (e: MouseEvent<HTMLAnchorElement>) => {
-    onClick?.(e)
-    if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return
-    e.preventDefault()
-    navigate(to)
-  }
-  return <a href={to} onClick={go} {...rest} />
+// "/#projetos" vira a página "/" com a âncora; o resto das props vai direto para o <a>
+export function Link({ to, ...rest }: { to: string } & AnchorHTMLAttributes<HTMLAnchorElement>) {
+  const [path, hash] = to.split('#')
+  return <RouterLink to={path} hash={hash} {...rest} />
 }
