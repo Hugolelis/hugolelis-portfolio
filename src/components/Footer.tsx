@@ -17,7 +17,7 @@ export function Footer() {
   const [cvOpen, setCvOpen] = useState(false)
   return (
     <footer id="contato" className="mt-(--gap) scroll-mt-16">
-      <div data-theme="dark" data-scroll className="foot bg-bg text-fg">
+      <div data-theme="dark" data-scroll className="foot text-fg">
         <div className="wrap pt-[clamp(72px,8vw,120px)]">
           <div className="grid items-center gap-x-8 gap-y-14 min-[640px]:grid-cols-[1fr_164px] min-[900px]:grid-cols-4">
             <div className="min-[900px]:col-span-3">

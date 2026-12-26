@@ -12,7 +12,7 @@ export function About() {
     { label: t.stackInfra, items: stack.infra },
   ]
   return (
-    <>
+    <div className="still contents">
       <Section as="h1" title={t.about} className="rise pt-[clamp(48px,8vw,112px)]">
         <p className="lead max-w-[34ch]">{t.aboutLead}</p>
         <p className="mt-7 max-w-[60ch] text-[1.0625rem] text-pretty text-mute">{t.aboutText}</p>
@@ -26,6 +26,6 @@ export function About() {
       <Section title={t.interestsTitle}>
         <ul className="grid gap-x-8 gap-y-2 min-[640px]:grid-cols-3">{interests[lang].map(i => <li key={i} data-scroll className="show">{i}</li>)}</ul>
       </Section>
-    </>
+    </div>
   )
 }

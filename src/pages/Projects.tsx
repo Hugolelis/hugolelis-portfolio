@@ -19,7 +19,7 @@ export function Projects() {
     <section id="projetos" data-scroll className="wrap rule scroll-mt-28 pt-6">
       <h2 className="section-title show">{t.projects}</h2>
       <ul className="deck mt-8 min-[900px]:mt-10" onFocus={uncover}>
-        {projects.map(p => <li key={p.id} data-scroll><ProjectCard project={p} wide /></li>)}
+        {projects.map(p => <li key={p.id} data-scroll="out"><ProjectCard project={p} wide /></li>)}
       </ul>
     </section>
   )

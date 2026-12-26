@@ -1,13 +1,19 @@
 @layer components {
   /* estante de leituras (home): livros de lombada em fila, o escolhido gira e mostra a capa */
   .bshelf { --W:168px; --H:224px; --D:32px; display:flex; align-items:flex-end; gap:5px; padding-top:12px; }
-  .bslot { position:relative; flex:none; width:calc(var(--D) + 4px); height:var(--H); perspective:1400px; transition:width .9s cubic-bezier(.16,1,.3,1); -webkit-tap-highlight-color:transparent; }
-  /* ao rolar até a estante, os livros sobem da tábua um a um (--k) e o escolhido se abre (--o); depois disso os dois valem 1 */
-  .bslot { --k:clamp(0,(var(--in) - 100 - var(--i)*24)/200,1); --o:clamp(0,(var(--in) - 300)/280,1); opacity:var(--k); translate:0 calc((1 - var(--k))*56px); }
-  .bslot.open { width:calc(var(--D) + 4px + var(--o)*(var(--W) - var(--D) + 10px)); }
-  .bk { position:absolute; left:50%; top:0; width:var(--W); height:var(--H); margin-left:calc(var(--W) / -2); transform-style:preserve-3d; transform:translateZ(calc(var(--W) / -2)) rotateY(90deg); transition:transform .9s cubic-bezier(.16,1,.3,1); }
-  .bslot:not(.open):hover .bk { transform:translateY(-6px) translateZ(calc(var(--W) / -2)) rotateY(90deg); }
-  .bslot.open .bk { transform:translateZ(calc((1 - var(--o))*var(--W) / -2)) rotateY(calc(90deg - var(--o)*76deg)); }
+  /* ao rolar até a estante, os livros sobem da tábua um a um (--k) e o escolhido se abre (--o); depois disso os dois valem 1.
+     Para não travar: só anima transform e opacity (a largura é fixa, quem vem depois do aberto anda para o lado), e a transição (--t)
+     só existe com a entrada terminada, senão ela recomeçaria a cada passo da rolagem */
+  .bshelf.used { --in:9999; } /* já mexeram na estante: ela não depende mais da rolagem */
+  .bslot { --k:clamp(0,(var(--in) - 100 - var(--i)*24)/200,1); --o:clamp(0,(var(--in) - 300)/280,1); --t:calc(clamp(0,var(--in) - 579,1)*.9s); --side:calc(var(--o)*(var(--W) - var(--D) + 10px));
+    position:relative; flex:none; width:calc(var(--D) + 4px); height:var(--H); opacity:var(--k); transform:translateY(calc((1 - var(--k))*56px)); transition:translate var(--t) cubic-bezier(.16,1,.3,1),transform var(--t),opacity var(--t); -webkit-tap-highlight-color:transparent; }
+  .bslot.open~.bslot { translate:var(--side) 0; }
+  .bk { position:absolute; left:50%; top:0; width:var(--W); height:var(--H); margin-left:calc(var(--W) / -2); transform-style:preserve-3d; transform:translateX(0) perspective(1400px) translateZ(calc(var(--W) / -2)) rotateY(90deg); transition:transform var(--t) cubic-bezier(.16,1,.3,1),translate .4s ease; }
+  .bslot:not(.open):hover .bk { translate:0 -6px; }
+  .bslot.open .bk { transform:translateX(calc(var(--side) / 2)) perspective(1400px) translateZ(calc((1 - var(--o))*var(--W) / -2)) rotateY(calc(90deg - var(--o)*76deg)); }
+  /* o contorno de foco do aberto vai na capa, que é bem mais larga que o botão */
+  .bslot.open:focus-visible { outline:0; }
+  .bslot.open:focus-visible .bk-front { outline:2px solid var(--fg); outline-offset:4px; }
   .bk>span { position:absolute; top:0; height:var(--H); backface-visibility:hidden; }
   /* capa, com a sombra da encadernação na borda esquerda */
   .bk-front { left:0; width:var(--W); transform:translateZ(calc(var(--D) / 2)); overflow:hidden; background:var(--surface); border-radius:1px 3px 3px 1px; }

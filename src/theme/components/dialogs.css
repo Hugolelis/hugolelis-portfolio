@@ -1,6 +1,15 @@
 @layer components {
   dialog::backdrop { background:rgba(10,11,13,.72); backdrop-filter:blur(3px); }
   @media(prefers-reduced-motion:no-preference){ dialog[open],dialog[open]::backdrop{animation:fade .2s ease} }
+  /* menu das telas estreitas: uma gaveta que sobe de baixo. Fechada ela continua montada, invisível e fora da tela: assim desce animada em qualquer navegador */
+  .menu { display:block; visibility:hidden; position:fixed; inset:auto 0 0; width:100%; max-width:none; max-height:calc(100dvh - 24px); margin:0; padding:0; border:0; outline:0; border-radius:16px 16px 0 0; background:var(--bg); color:var(--fg); overflow:auto; overscroll-behavior:contain; translate:0 100%; }
+  [data-theme=dark] .menu { --bg:#17191b; } /* um tom acima da página, para a borda dela aparecer */
+  .menu[open] { visibility:visible; translate:0 0; animation:none; }
+  .menu::backdrop { background:rgba(10,11,13,.5); backdrop-filter:none; }
+  @media(prefers-reduced-motion:no-preference){
+    .menu { transition:translate .4s cubic-bezier(.16,1,.3,1),visibility .4s; }
+    .menu[open] { transition:translate .4s cubic-bezier(.16,1,.3,1); }
+  }
   /* janela do PDF */
   .sheet { width:min(920px,100% - 32px); max-width:none; height:min(90dvh,1200px); max-height:none; margin:auto; padding:0; border:0; border-radius:6px; background:var(--bg); color:var(--fg); overflow:hidden; }
   @media(max-width:768px){ .sheet{height:fit-content} } /* sem o PDF embutido, só a altura do texto e do botão */

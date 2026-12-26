@@ -23,7 +23,7 @@ export function Home() {
   ]
   return (
     <>
-      <section data-scroll className="wrap flex min-h-[min(calc(100dvh_-_65px),860px)] flex-col">
+      <section data-scroll="out" className="wrap flex min-h-[min(calc(100dvh_-_65px),860px)] flex-col">
         <div className="grid flex-1 items-center gap-x-8 gap-y-12 py-14 min-[640px]:grid-cols-[1fr_164px] min-[900px]:grid-cols-4">
           <div className="recede min-[900px]:col-span-3">
             <h1 className="text-[length:clamp(2.75rem,5.5vw,5rem)] leading-[1.04] font-[450] tracking-[-.04em]">
@@ -37,7 +37,7 @@ export function Home() {
               <a className="link" href="https://www.linkedin.com/in/hugolelis/" target="_blank" rel="noreferrer">LinkedIn<ArrowIcon className="-rotate-45" /></a>
             </div>
           </div>
-          <Mark className="w-full max-w-[164px] min-[900px]:max-w-none" />
+          <Mark className="w-full max-w-[164px] max-[639px]:hidden min-[900px]:max-w-none" />
         </div>
         <dl className="rise grid grid-cols-2 gap-x-8 gap-y-6 border-t border-line py-7 text-[.9375rem] leading-[1.45] min-[900px]:grid-cols-4" style={step(6)}>
           {facts.map(f => (

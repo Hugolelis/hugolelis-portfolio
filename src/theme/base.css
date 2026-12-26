@@ -1,7 +1,7 @@
 @layer base {
   html { scrollbar-gutter: stable; } /* abrir um dialog trava a rolagem; com o espaço da barra reservado, a página não desloca */
   html { scroll-padding-bottom: 180px; } /* o foco do teclado para acima da faixa em que o conteúdo ainda está aparecendo (motion.css) */
-  html:has(dialog[open]) { overflow: hidden; }
+  html:has(dialog[open]) { overflow: hidden; overscroll-behavior: none; } /* e puxar a gaveta do menu não recarrega a página */
   body { @apply bg-bg font-sans text-base/[1.6] text-fg antialiased; }
   button { cursor: pointer; }
   :where(button,a):focus-visible { outline: 2px solid var(--fg); outline-offset: 4px; border-radius: 2px; }

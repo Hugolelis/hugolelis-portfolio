@@ -18,13 +18,13 @@ export function Gallery({ images, title }: { images: string[]; title: string }) 
   return (
     <>
       <button data-scroll className="media w-full cursor-zoom-in" onClick={() => box.current?.showModal()} aria-label={`${t.zoom}: ${alt(cur)}`}>
-        <Img key={images[cur]} src={images[cur]} alt={alt(cur)} />
+        <Img key={images[cur]} src={images[cur]} alt={alt(cur)} sizes="(min-width:900px) min(892px,73vw), 95vw" />
       </button>
       {images.length > 1 && (
         <div className="mt-3 grid grid-cols-5 gap-3">
           {images.map((src, i) => (
             <button key={src} className="media opacity-45 transition-opacity duration-200 hover:opacity-100 aria-[current=true]:opacity-100" onClick={() => setCur(i)} aria-label={alt(i)} aria-current={i === cur}>
-              <img src={src} alt="" />
+              <Img src={src} alt="" sizes="18vw" />
             </button>
           ))}
         </div>
@@ -32,7 +32,7 @@ export function Gallery({ images, title }: { images: string[]; title: string }) 
 
       {/* clique fora da imagem (no fundo do dialog) fecha */}
       <dialog ref={box} className="lightbox" onKeyDown={keys} onClick={e => e.target === e.currentTarget && box.current?.close()}>
-        <img src={images[cur]} alt={alt(cur)} />
+        <Img key={images[cur]} src={images[cur]} alt={alt(cur)} loading="lazy" sizes="100vw" />
         <button className="lb-btn top-4 right-4" onClick={() => box.current?.close()} aria-label={t.close}><CloseIcon /></button>
         {images.length > 1 && <>
           <button className="lb-btn bottom-4 left-4 min-[640px]:top-1/2 min-[640px]:bottom-auto min-[640px]:-translate-y-1/2" onClick={() => go(-1)} aria-label={t.prev}><ArrowIcon className="rotate-180" /></button>

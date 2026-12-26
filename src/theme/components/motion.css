@@ -3,7 +3,9 @@
      o conteúdo sobe até eles, as telas encaixam. O H e os livros usam as mesmas variáveis nos arquivos deles.
      Os valores daqui são os de repouso: sem JS, com movimento reduzido ou no papel, tudo aparece no lugar. */
   [data-scroll],.rows>* { --in:9999; --out:0; }
+  .roll,.show>.link,.bk>* { --in:0; --out:0; --k:0; --o:0; --side:0; --t:0s; } /* daqui para dentro ninguém usa as variáveis: parar a herança evita refazer o estilo de cada letra a cada passo da rolagem */
   @media print { [data-scroll],.rows>* { --in:9999!important; --out:0!important; } }
+  @media(max-width:639px){ .still :is([data-scroll],.rows>*){--in:9999!important} } /* a Sobre fica parada no celular: ali são só linhas de texto */
 
   /* o que entra aparece subindo, nos primeiros 160px de rolagem; --i atrasa quem vem depois na mesma linha */
   .show,.rows>*>* { --k:clamp(0,(var(--in) - var(--i,0)*50)/160,1); opacity:var(--k); translate:0 calc((1 - var(--k))*24px); }
@@ -24,7 +26,8 @@
   .media[data-scroll]>img,[data-scroll] .media>img { --k:clamp(0,var(--in)/560,1); translate:0 calc((1 - var(--k))*26%); scale:calc(.92 + var(--k)*.08); }
 
   /* rodapé: o painel entra perto da largura do conteúdo e se abre até as bordas da tela, enquanto o H se monta */
-  .foot { --k:clamp(0,var(--in)/480,1); clip-path:inset(0 calc((1 - var(--k))*(100% - min(1200px,100% - 48px))*.3) 0 round calc((1 - var(--k))*16px) calc((1 - var(--k))*16px) 0 0); }
+  .foot { --k:clamp(0,var(--in)/480,1); position:relative; isolation:isolate; }
+  .foot::before { content:''; position:absolute; inset:0; z-index:-1; background:var(--bg); clip-path:inset(0 calc((1 - var(--k))*(100% - min(1200px,100% - 48px))*.3) 0 round calc((1 - var(--k))*16px) calc((1 - var(--k))*16px) 0 0); }
   .foot .mark { --out:calc(1 - clamp(0,(var(--in) - 180)/460,1)); }
 
   /* projetos: um baralho. Cada cartão prende no alto da tela e o seguinte desliza por cima; o que fica embaixo recua e apaga.
