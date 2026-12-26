@@ -1,3 +1,4 @@
+export { pages } from './pages'
 export { projects } from './projects'
 export { certificates } from './certificates'
 export { timeline } from './timeline'

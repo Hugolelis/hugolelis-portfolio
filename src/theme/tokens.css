@@ -1,20 +1,22 @@
-/* tema: data-theme no <html> troca as variáveis (o script do index.html define antes do React, sem piscar); o Tailwind as enxerga como cores: bg-bg, text-mute, border-line... */
-:root,[data-theme=light]{color-scheme:light;--bg:#fafafa;--fg:#161616;--mute:#757575;--line:#e3e3e3;--surface:#f0f0ee;--accent:#c2410c;--on-accent:#fff}
-[data-theme=dark]{color-scheme:dark;--bg:#111;--fg:#f2f2f2;--mute:#8a8a8a;--line:#2a2a2a;--surface:#181818;--accent:#fb923c;--on-accent:#111}
+/* tema: data-theme no <html> troca as variáveis (o script do index.html define antes do React, sem piscar); o Tailwind as enxerga como cores: bg-bg, text-mute, border-line...
+   Só neutros, de propósito: a cor do site vem das telas dos projetos e das capas dos livros. */
+:root,[data-theme=light]{color-scheme:light;--bg:#fbfbfc;--fg:#15171a;--mute:#61656a;--line:#dbdcdf;--surface:#eceef0}
+[data-theme=dark]{color-scheme:dark;--bg:#0f1112;--fg:#eff0f1;--mute:#9b9fa3;--line:#2d2f32;--surface:#212326}
+[data-theme=dark] [data-theme=dark]{--bg:#17191b} /* o rodapé é sempre escuro; no tema escuro fica um tom acima da página */
+
+:root{--gap:clamp(72px,10vw,144px)} /* espaço entre as seções, um só no site inteiro */
 
 @theme inline {
   --color-bg: var(--bg);
   --color-fg: var(--fg);
   --color-mute: var(--mute);
   --color-line: var(--line);
-  --color-surface: var(--surface);
-  --color-accent: var(--accent);
-  --color-on-accent: var(--on-accent);
-  --font-sans: 'Inter Variable', system-ui, sans-serif;
-  --font-mono: 'JetBrains Mono', monospace;
-  --animate-spin: spin .8s linear infinite;
+  --font-sans: 'Albert Sans Variable', system-ui, sans-serif;
 }
 
-/* coluna de conteúdo de 1040px, e a página que a usa */
-@utility wrap { width: min(1040px, 100% - 48px); margin-inline: auto; }
-@utility page { width: min(1040px, 100% - 48px); margin-inline: auto; flex: 1; padding-bottom: 4rem; }
+/* largura do conteúdo; dentro dela tudo se alinha a uma grade de 4 colunas com 32px entre elas */
+@utility wrap { width: min(1200px, 100% - 48px); margin-inline: auto; }
+/* texto de abertura de uma página ou seção */
+@utility lead { font-size: clamp(1.375rem, 2.3vw, 1.875rem); line-height: 1.32; letter-spacing: -.018em; text-wrap: balance; }
+/* título de seção: o mesmo em todas as páginas */
+@utility section-title { font-size: 1.375rem; line-height: 1.3; font-weight: 500; letter-spacing: -.015em; }

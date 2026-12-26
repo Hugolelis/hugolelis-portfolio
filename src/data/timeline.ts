@@ -6,7 +6,7 @@ export const timeline: TimelineEntry[] = [
     id: 'metta-innovations',
     role: { pt: 'Estagiário de Desenvolvimento de Software', en: 'Software Developer Intern' },
     org: { pt: 'Metta Innovations', en: 'Metta Innovations' },
-    period: { pt: 'Jul 2025', en: 'Jul 2025' },
+    period: { pt: 'Jul 2025 – hoje', en: 'Jul 2025 – present' },
     current: true,
     category: 'work',
     description: {

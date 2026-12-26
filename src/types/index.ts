@@ -17,6 +17,8 @@ export interface Project {
   year: string
   link?: string
   deploy?: string
+  /** backdrop of the screenshots, a muted tone taken from them */
+  color: string
   /** screenshots, first one is the cover */
   images?: string[]
   /** shown instead of a screenshot when the project has none */
@@ -45,7 +47,7 @@ export interface TimelineEntry {
   period: LocalizedText
   current?: boolean
   description: LocalizedList
-  /** shown under "view details": what was done, in more depth */
+  /** what was done, in more depth */
   details?: LocalizedList
   skills?: string[]
   category: TimelineCategory

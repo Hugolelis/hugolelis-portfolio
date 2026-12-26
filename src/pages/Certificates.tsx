@@ -1,43 +1,30 @@
 import { useState } from 'react'
-import { Img } from '../components/Img'
-import { Reveal } from '../components/Reveal'
 import { PdfModal } from '../components/PdfModal'
+import { Section } from '../components/Section'
 import { useApp } from '../context/AppContext'
 import { certificates } from '../data'
-import { certificatePreview } from '../helpers'
+import { cx } from '../helpers'
 import type { Certificate } from '../types'
 
-// seção da home (âncora #certificados); cada card tem o mesmo desenho dos projetos (prévia, nome e ano, e o emissor no lugar da descrição) e abre o PDF no modal
-
+// seção da home (âncora #certificados): uma lista para ler de uma vez; cada linha abre o PDF no modal
 export function Certificates() {
   const { t, lang } = useApp()
   const [selected, setSelected] = useState<Certificate | null>(null)
   return (
-    <div className="page scroll-mt-[30px]" id="certificados">
-      <section>
-        <Reveal>
-          <div className="text-center"><h2 className="sec">{t.certs}</h2></div>
-        </Reveal>
-        <ul className="flex flex-wrap justify-center gap-x-8 gap-y-14 max-[640px]:gap-10 [&>li]:w-[calc((100%_-_4rem)/3)] max-[900px]:[&>li]:w-[calc((100%_-_2rem)/2)] max-[640px]:[&>li]:w-full">
-          {certificates.map((c, i) => (
-            <li key={c.file}>
-              <Reveal delay={(i % 3) * 0.12}>
-                <button type="button" className="card" onClick={() => setSelected(c)}>
-                  <span className="media"><Img src={certificatePreview(c.file)} alt="" loading="lazy" /></span>
-                  <span className="meta">
-                    <span className="name min-h-[3.2em] text-balance">{c.name[lang]}</span>
-                    <span className="year">{c.year}</span>
-                  </span>
-                  <span className="desc">{c.issuer}</span>
-                </button>
-              </Reveal>
-            </li>
-          ))}
-        </ul>
-      </section>
+    <Section id="certificados" title={t.certs}>
+      <ul className="-my-[1.15rem]">
+        {certificates.map((c, i) => (
+          <li key={c.file} data-scroll className={cx(i > 0 && 'rule')}>
+            <button type="button" className="show grid w-full items-baseline gap-x-8 gap-y-0.5 py-[1.15rem] text-left min-[640px]:grid-cols-3" onClick={() => setSelected(c)}>
+              <span className="u font-medium text-pretty min-[640px]:col-span-2">{c.name[lang]}</span>
+              <span className="flex justify-between gap-4 text-[.9375rem] leading-[1.7] text-mute"><span>{c.issuer}</span><span className="tabular-nums">{c.year}</span></span>
+            </button>
+          </li>
+        ))}
+      </ul>
       {selected && (
-        <PdfModal name={selected.name[lang]} issuer={`${selected.issuer} · ${selected.year}`} file={selected.file} onClose={() => setSelected(null)} />
+        <PdfModal name={selected.name[lang]} issuer={`${selected.issuer}, ${selected.year}`} file={selected.file} onClose={() => setSelected(null)} />
       )}
-    </div>
+    </Section>
   )
 }

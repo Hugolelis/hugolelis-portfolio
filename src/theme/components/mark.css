@@ -1,0 +1,16 @@
+@layer components {
+  /* cada peça tem três faces (topo, frente, lado) com a luz vindo de cima; a viga é a mais forte, como no logo */
+  .mark { overflow:visible; --pt:#e3e5e8; --pf:#ccd0d4; --ps:#b1b5ba; --bt:#43474d; --bf:#202327; --bs:#0d0e10; }
+  [data-theme=dark] .mark { --pt:#5c6066; --pf:#45484d; --ps:#303338; --bt:#fff; --bf:#dcdee1; --bs:#b2b5ba; }
+  .mark polygon { stroke:var(--bg); stroke-width:.1; stroke-linejoin:round; }
+  .post .t{fill:var(--pt)} .post .f{fill:var(--pf)} .post .s{fill:var(--ps)}
+  .beam .t{fill:var(--bt)} .beam .f{fill:var(--bf)} .beam .s{fill:var(--bs)}
+  .mark .high { --from:-5px; transform:translateY(calc(var(--out)*-5px)); }
+  .mark .low { --from:5px; transform:translateY(calc(var(--out)*5px)); }
+  @media(prefers-reduced-motion:no-preference){
+    .mark { animation:markIn .9s ease both; }
+    .mark :is(.high,.low) { animation:markBuild 1.4s cubic-bezier(.16,1,.3,1) both; }
+  }
+}
+@keyframes markIn{from{opacity:0}}
+@keyframes markBuild{from{translate:0 var(--from)}}

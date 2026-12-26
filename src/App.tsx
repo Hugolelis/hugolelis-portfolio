@@ -1,15 +1,17 @@
+import { useEffect } from 'react'
 import { Outlet } from '@tanstack/react-router'
-import { BackToTop } from './components/BackToTop'
 import { Footer } from './components/Footer'
 import { Top } from './components/Top'
+import { scrollMotion } from './helpers'
 
 export default function App() {
+  useEffect(scrollMotion, [])
   return (
     <>
       <Top />
-      <main className="route contents"><Outlet /></main>
+      {/* o espaço entre as seções é um só no site inteiro (--gap) */}
+      <main className="flex flex-1 flex-col gap-(--gap)"><Outlet /></main>
       <Footer />
-      <BackToTop />
     </>
   )
 }

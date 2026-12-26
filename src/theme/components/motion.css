@@ -1,39 +1,39 @@
 @layer components {
-  /* entrada ao rolar: o bloco sobe e aparece, e de novo a cada passagem */
-  .reveal { opacity:0; transform:translateY(20px); transition:opacity .6s cubic-bezier(.16,1,.3,1) var(--d,0s),transform .6s cubic-bezier(.16,1,.3,1) var(--d,0s); }
-  .reveal.in { opacity:1; transform:none; }
-  @media(prefers-reduced-motion:reduce){ .reveal{transition:none} }
-  /* na home, no celular, só a abertura anima; o resto já aparece pronto */
-  @media(max-width:768px){ .route:has(>.home) .reveal{opacity:1;transform:none;transition:none} }
-  /* a imagem do projeto assenta (de um zoom leve) enquanto o card aparece */
-  @media(min-width:769px) and (prefers-reduced-motion:no-preference){
-    .reveal .media img{transform:scale(1.07);transition:transform 1.4s cubic-bezier(.16,1,.3,1) var(--d,0s),opacity .3s ease}
-    .reveal.in .media img{transform:none}
-    .reveal.in .card:hover .media img{transform:scale(1.02);transition:transform .5s ease,opacity .3s ease}
-  }
-  /* chips em sequência (só opacity/translate: nada muda de tamanho, então o texto não reflui no meio da animação) */
-  @media(prefers-reduced-motion:no-preference){
-    .reveal .chips .chip{opacity:0;translate:0 10px;transition:opacity .5s ease calc(.15s + var(--k,0)*45ms),translate .6s cubic-bezier(.16,1,.3,1) calc(.15s + var(--k,0)*45ms)}
-    .reveal.in .chips .chip{opacity:1;translate:none}
-  }
+  /* Movimento ligado à rolagem (--in e --out vêm de helpers/scrollMotion.ts). É um gesto só no site inteiro, o de montar: os fios se desenham,
+     o conteúdo sobe até eles, as telas encaixam. O H e os livros usam as mesmas variáveis nos arquivos deles.
+     Os valores daqui são os de repouso: sem JS, com movimento reduzido ou no papel, tudo aparece no lugar. */
+  [data-scroll],.rows>* { --in:9999; --out:0; }
+  @media print { [data-scroll],.rows>* { --in:9999!important; --out:0!important; } }
 
-  /* entrada do topo de uma página: sobe e aparece, com atraso por classe (d1, d2, d3) */
-  .rise { animation:rise .9s cubic-bezier(.16,1,.3,1) both; animation-delay:calc(var(--i,0)*.12s); }
-  .d1{--i:1} .d2{--i:2} .d3{--i:3}
-  @media(prefers-reduced-motion:reduce){ .rise{animation:none} }
+  /* o que entra aparece subindo, nos primeiros 160px de rolagem; --i atrasa quem vem depois na mesma linha */
+  .show,.rows>*>* { --k:clamp(0,(var(--in) - var(--i,0)*50)/160,1); opacity:var(--k); translate:0 calc((1 - var(--k))*24px); }
+  .rows>*>:nth-child(2) { --i:1; }
+  @media(min-width:640px){ ul.grid>:nth-child(3n+2){--i:1} ul.grid>:nth-child(3n){--i:2} }
 
-  /* hero da home: cada bloco sobe e aparece em sequência (--d), as palavras do título uma a uma (--i) */
-  .home { isolation:isolate; }
-  .home>:not(h1) { animation:rise .9s cubic-bezier(.16,1,.3,1) both; animation-delay:calc(var(--d,0)*.12s); }
-  .home h1.intro .w { animation:rise 1s cubic-bezier(.16,1,.3,1) both; animation-delay:calc(.2s + var(--i)*.09s); }
-  @media(prefers-reduced-motion:reduce){ .home>*,.home h1.intro .w{animation:none} }
-  /* o hero some aos poucos conforme a página rola (linha do tempo do scroll: onde não há suporte, ele só fica parado) */
-  @supports (animation-timeline:view()){
-    @media(min-width:769px) and (prefers-reduced-motion:no-preference){
-      .home{animation:heroOut linear both;animation-timeline:view();animation-range:exit 0% exit 80%}
-    }
+  /* fio de cima, desenhado da esquerda para a direita */
+  .rule,.rows>*+* { position:relative; }
+  .rule::before,.rows>*+*::before { content:''; position:absolute; inset:0 0 auto; height:1px; background:var(--line); transform-origin:left; scale:clamp(0,(var(--in) - var(--i,0)*50)/300,1) 1; }
+
+  /* frase que se escreve: a cor cheia corre pelo texto na ordem de leitura (num elemento inline o fundo segue de uma linha para a outra) */
+  .ink { color:transparent; background:linear-gradient(90deg,var(--fg) 45%,color-mix(in srgb,var(--mute) 50%,var(--bg)) 55%) calc(100% - clamp(0,(var(--in) - 80)/340,1)*100%) 0/220% 100%; -webkit-background-clip:text; background-clip:text; }
+
+  /* abertura da home: o texto fica para trás e apaga enquanto a página sobe */
+  .recede { opacity:calc(1 - var(--out)*1.4); translate:0 calc(var(--out)*96px); }
+
+  /* a tela do projeto sobe até encaixar no palco */
+  .media[data-scroll]>img,[data-scroll] .media>img { --k:clamp(0,var(--in)/560,1); translate:0 calc((1 - var(--k))*26%); scale:calc(.92 + var(--k)*.08); }
+
+  /* rodapé: o painel entra perto da largura do conteúdo e se abre até as bordas da tela, enquanto o H se monta */
+  .foot { --k:clamp(0,var(--in)/480,1); clip-path:inset(0 calc((1 - var(--k))*(100% - min(1200px,100% - 48px))*.3) 0 round calc((1 - var(--k))*16px) calc((1 - var(--k))*16px) 0 0); }
+  .foot .mark { --out:calc(1 - clamp(0,(var(--in) - 180)/460,1)); }
+
+  /* projetos: um baralho. Cada cartão prende no alto da tela e o seguinte desliza por cima; o que fica embaixo recua e apaga.
+     Em tela estreita, baixa demais ou com movimento reduzido, são só um embaixo do outro */
+  .deck { display:flex; flex-direction:column; gap:clamp(64px,8vw,112px); }
+  @media(min-width:900px) and (min-height:480px) and (prefers-reduced-motion:no-preference){
+    .deck { gap:clamp(96px,20vh,220px); }
+    .deck>li { position:sticky; top:96px; background:var(--bg); }
+    .deck .media { max-height:calc(100dvh - 136px); scale:calc(1 - var(--out)*.07); opacity:calc(1 - var(--out)*.7); }
+    .deck .say { opacity:calc(1 - var(--out)*2.2); }
   }
-  /* convite a rolar no pé do hero: a seta balança devagar (também no celular, é o que chama para rolar) */
-  .scrolldown i { display:block; width:9px; height:9px; border:solid var(--accent); border-width:0 2px 2px 0; transform:rotate(45deg) translate(-3px,-3px); }
-  @media(prefers-reduced-motion:no-preference){ .scrolldown i{animation:bob 1.6s ease-in-out infinite alternate} }
 }

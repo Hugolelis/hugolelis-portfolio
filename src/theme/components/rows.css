@@ -1,0 +1,9 @@
+@layer components {
+  /* lista em linhas (experiência, tecnologias, funcionalidades, contato): o termo na primeira coluna do conteúdo, o texto nas outras duas.
+     O fio entre elas é o de motion.css; a primeira não leva porque já vem depois do fio da seção */
+  .rows>* { display:grid; align-items:baseline; gap:.25rem 2rem; padding-block:var(--row,1.25rem); }
+  .rows>:first-child { padding-top:0; }
+  .rows>:last-child { padding-bottom:0; }
+  .rows>*>:first-child { color:var(--mute); }
+  @media(min-width:640px){ .rows>*{grid-template-columns:repeat(3,minmax(0,1fr))} .rows>*>:nth-child(2){grid-column:span 2} } /* três trilhos iguais: o texto cai na mesma vertical da grade da página */
+}

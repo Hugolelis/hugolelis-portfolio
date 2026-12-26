@@ -1,0 +1,15 @@
+@layer components {
+  dialog::backdrop { background:rgba(10,11,13,.72); backdrop-filter:blur(3px); }
+  @media(prefers-reduced-motion:no-preference){ dialog[open],dialog[open]::backdrop{animation:fade .2s ease} }
+  /* janela do PDF */
+  .sheet { width:min(920px,100% - 32px); max-width:none; height:min(90dvh,1200px); max-height:none; margin:auto; padding:0; border:0; border-radius:6px; background:var(--bg); color:var(--fg); overflow:hidden; }
+  @media(max-width:768px){ .sheet{height:fit-content} } /* sem o PDF embutido, só a altura do texto e do botão */
+  /* galeria do projeto em tela cheia, sempre no escuro; os controles são brancos nos dois temas */
+  .lightbox { width:100%; height:100%; max-width:none; max-height:none; margin:0; padding:4rem 5rem; border:0; background:transparent; color:#eff0f1; align-items:center; justify-content:center; }
+  .lightbox[open] { display:flex; }
+  .lightbox::backdrop { background:rgba(10,11,13,.94); }
+  .lightbox img { max-width:100%; max-height:100%; object-fit:contain; } /* sem sombra: o print tem fundo transparente e a janela já traz a dela */
+  .lb-btn { @apply absolute grid size-12 place-items-center rounded-full transition-colors duration-200 hover:bg-white/12; }
+  @media(max-width:639px){ .lightbox{padding:4.5rem .75rem} }
+}
+@keyframes fade{from{opacity:0}}

@@ -12,5 +12,6 @@ export function Link({ to, ...rest }: { to: string } & AnchorHTMLAttributes<HTML
     if (hash) document.getElementById(hash)?.scrollIntoView({ behavior: 'smooth' })
     else window.scrollTo({ top: 0, behavior: 'smooth' })
   }
-  return <RouterLink to={path} hash={hash} {...rest} onClick={again} />
+  // a âncora conta para saber qual link é o da página atual; sem ela, todos os que levam a seções da home seriam marcados de uma vez
+  return <RouterLink to={path} hash={hash} activeOptions={{ exact: true, includeHash: true }} {...rest} onClick={again} />
 }

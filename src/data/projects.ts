@@ -17,6 +17,7 @@ export const projects: Project[] = [
       ],
     },
     year: '2026',
+    color: '#a9bcc6',
     link: 'https://github.com/Hugolelis/nexo-app',
     features: {
       pt: [
@@ -65,6 +66,7 @@ export const projects: Project[] = [
       ],
     },
     year: '2026',
+    color: '#c6beb8',
     link: 'https://github.com/Hugolelis/person_detector-ai',
     features: {
       pt: [
@@ -113,6 +115,7 @@ export const projects: Project[] = [
       ],
     },
     year: '2026',
+    color: '#adbfb1',
     link: 'https://github.com/Hugolelis/generator-api',
     features: {
       pt: [
@@ -161,6 +164,7 @@ export const projects: Project[] = [
       ],
     },
     year: '2026',
+    color: '#c3c3be',
     link: 'https://github.com/Hugolelis/qrcode-lib',
     features: {
       pt: [
@@ -209,6 +213,7 @@ export const projects: Project[] = [
       ],
     },
     year: '2026',
+    color: '#b9b5cb',
     link: 'https://github.com/Hugolelis/lexio-cli',
     features: {
       pt: [
@@ -257,6 +262,7 @@ export const projects: Project[] = [
       ],
     },
     year: '2026',
+    color: '#c9b2b0',
     link: 'https://github.com/Hugolelis/yt_downloader-cli',
     features: {
       pt: [

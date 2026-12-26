@@ -1,5 +1,5 @@
-export { certificatePreview } from './certificatePreview'
 export { cx } from './cx'
 export { projectPath, projectSlug } from './projectSlug'
+export { scrollMotion } from './scrollMotion'
 export { shuffle } from './shuffle'
 export { readStorage, writeStorage } from './storage'

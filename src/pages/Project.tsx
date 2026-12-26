@@ -1,19 +1,19 @@
-import { useState } from 'react'
+import { useState, type CSSProperties } from 'react'
 import { useParams } from '@tanstack/react-router'
 import { Banner } from '../components/Banner'
 import { Gallery } from '../components/Gallery'
 import { Link } from '../components/Link'
 import { ProjectCard } from '../components/ProjectCard'
+import { Section } from '../components/Section'
 import { NotFound } from './NotFound'
-import { Reveal } from '../components/Reveal'
-import { GithubIcon } from '../components/icons'
+import { ArrowIcon } from '../components/icons'
 import { useApp } from '../context/AppContext'
 import { projects } from '../data'
 import { projectSlug, shuffle } from '../helpers'
 import type { Project as ProjectType } from '../types'
 
-// até 4 outros projetos, em ordem aleatória; sorteado uma vez por visita à página
-const pickOthers = (current: ProjectType | undefined) => shuffle(projects.filter(p => p !== current)).slice(0, 4)
+// três outros projetos, em ordem aleatória; sorteado uma vez por visita à página
+const pickOthers = (current: ProjectType | undefined) => shuffle(projects.filter(p => p !== current)).slice(0, 3)
 
 export function Project() {
   const { slug } = useParams({ strict: false })
@@ -23,56 +23,47 @@ export function Project() {
 
   if (!project) return <NotFound />
 
+  const [lead, ...more] = project.description[lang]
   return (
-    <div className="page">
-      <section className="mx-auto max-w-[680px]">
-        {/* topo da página: entra em sequência ao abrir; as seções de baixo animam ao rolar */}
-        <div className="rise">
-          <Link to="/#projetos" className="group mt-7 inline-flex items-center gap-2 text-[14px] text-mute transition-colors duration-200 hover:text-fg"><span className="transition-transform duration-200 group-hover:-translate-x-[3px]" aria-hidden="true">←</span> {t.back}</Link>
-          <span className="mt-[22px] mb-3 block font-mono text-[.75rem] leading-[normal] tracking-[.12em] text-accent uppercase">{project.type} · {project.year}</span>
-          <h1 className="mb-2 text-[length:clamp(2.2rem,6vw,3.25rem)] leading-[1.1] font-light tracking-[-.04em]">{project.title[lang]}</h1>
-          <span className="font-mono text-[.8rem] leading-[normal] text-mute">{project.tag}</span>
-        </div>
-        <div className="rise d1 mt-6 flex max-w-[62ch] flex-col gap-[.6rem] text-[1.02rem] leading-[1.7] text-mute">{project.description[lang].map(l => <p key={l}>{l}</p>)}</div>
-        {project.link && (
-          <div className="rise d2 mt-7 flex flex-wrap gap-3">
-            <a className="btn btn-solid min-h-[46px] w-auto px-[1.4rem]" href={project.link} target="_blank" rel="noreferrer">
-              <GithubIcon size={16} /> {t.viewCode}
-            </a>
+    <>
+      <div className="rise wrap pt-8" style={{ '--stage': project.color } as CSSProperties}>
+        <Link to="/#projetos" className="link text-mute"><ArrowIcon className="rotate-180" />{t.projects}</Link>
+        <div className="mt-[clamp(40px,6vw,80px)] grid gap-x-8 gap-y-6 min-[900px]:grid-cols-4 min-[900px]:items-baseline">
+          <h1 className="text-[length:clamp(2.25rem,3.5vw,3rem)] leading-[1.06] font-[450] tracking-[-.035em]">{project.title[lang]}</h1>
+          <div className="min-[900px]:col-span-3">
+            <p className="lead max-w-[36ch]">{lead}.</p>
+            {more.map(l => <p key={l} className="mt-6 max-w-[60ch] text-[1.0625rem] text-pretty text-mute">{l}.</p>)}
+            {project.link && <a className="btn mt-8" href={project.link} target="_blank" rel="noreferrer">{t.viewCode}<ArrowIcon className="-rotate-45" /></a>}
           </div>
-        )}
-        {project.images?.length
-          ? <Gallery images={project.images} title={project.title[lang]} />
-          : <div className="rise d3 relative mt-12 flex aspect-[16/10] w-full items-center justify-center overflow-hidden rounded-[10px] border border-line bg-surface p-4"><Banner text={project.banner?.[lang] ?? project.type} /></div>}
+        </div>
+        <div className="mt-[clamp(48px,6vw,80px)] grid gap-x-8 gap-y-8 min-[900px]:grid-cols-4">
+          <dl className="grid grid-cols-2 content-start gap-x-8 gap-y-5 text-[.9375rem] max-[899px]:order-1 min-[900px]:grid-cols-1">
+            <div><dt className="text-mute">{t.year}</dt><dd>{project.year}</dd></div>
+            <div><dt className="text-mute">{t.type}</dt><dd>{project.type}</dd></div>
+            <div className="max-[899px]:col-span-2"><dt className="text-mute">{t.stackTitle}</dt>{project.tag.split(' · ').map(x => <dd key={x} className="max-[899px]:inline max-[899px]:after:content-[',_'] max-[899px]:last:after:content-none">{x}</dd>)}</div>
+          </dl>
+          <div className="min-w-0 min-[900px]:col-span-3">
+            {project.images?.length ? <Gallery images={project.images} title={project.title[lang]} /> : <div className="media"><Banner text={project.banner?.[lang] ?? project.type} /></div>}
+          </div>
+        </div>
+      </div>
 
-        <div className="mt-14"><Reveal>
-          <h2 className="mb-[.85rem] font-mono text-[.72rem] leading-[normal] tracking-[.08em] text-accent uppercase">{t.problem}</h2>
-          <p className="max-w-[62ch] text-[.98rem] leading-[1.75] text-mute">{project.caseStudy.problem[lang]}</p>
-        </Reveal></div>
-
-        <div className="mt-14"><Reveal>
-          <h2 className="mb-[.85rem] font-mono text-[.72rem] leading-[normal] tracking-[.08em] text-accent uppercase">{t.decision}</h2>
-          <p className="max-w-[62ch] text-[.98rem] leading-[1.75] text-mute">{project.caseStudy.decision[lang]}</p>
-          <ul className="mt-6 flex flex-wrap gap-[.6rem]">{project.caseStudy.facts.map(f => <li key={f} className="rounded-md border border-line bg-[color-mix(in_srgb,var(--mute)_10%,transparent)] px-[.8rem] py-[.35rem] font-mono text-[.72rem] leading-[normal] text-mute">{f}</li>)}</ul>
-        </Reveal></div>
-
-        <div className="mt-14"><Reveal>
-          <h2 className="mb-[.85rem] font-mono text-[.72rem] leading-[normal] tracking-[.08em] text-accent uppercase">{t.features}</h2>
-          <ul className="flex flex-col">
-            {project.features[lang].map(item => {
-              const [lead, ...rest] = item.split(': ')
-              return <li key={item} className="grid grid-cols-[minmax(0,200px)_1fr] gap-6 border-t border-line py-[.9rem] text-[.92rem] leading-[1.6] last:border-b max-[640px]:grid-cols-1 max-[640px]:gap-[.2rem]"><strong className="font-medium">{lead}</strong><span className="text-mute">{rest.join(': ')}</span></li>
-            })}
-          </ul>
-        </Reveal></div>
-
-        <section className="mt-20 border-t border-line pt-10">
-          <Reveal><h2 className="mb-7 text-center font-mono text-[.72rem] leading-[normal] tracking-[.08em] text-accent uppercase">{t.others}</h2></Reveal>
-          <ul className="mx-auto grid max-w-[680px] grid-cols-2 gap-x-6 gap-y-10 max-[640px]:grid-cols-1">
-            {others.map((p, i) => <ProjectCard key={p.id} project={p} index={i} />)}
-          </ul>
-        </section>
-      </section>
-    </div>
+      <Section title={t.problem}><p data-scroll className="max-w-[60ch] text-[1.125rem] leading-[1.65] text-pretty"><span className="ink">{project.caseStudy.problem[lang]}</span></p></Section>
+      <Section title={t.decision}>
+        <p data-scroll className="max-w-[60ch] text-[1.125rem] leading-[1.65] text-pretty"><span className="ink">{project.caseStudy.decision[lang]}</span></p>
+        <ul className="mt-10 grid gap-x-8 gap-y-3 text-[.9375rem] text-mute min-[640px]:grid-cols-3">{project.caseStudy.facts.map(f => <li key={f} data-scroll className="rule pt-3"><span className="show block">{f}</span></li>)}</ul>
+      </Section>
+      <Section title={t.features}>
+        <dl className="rows">
+          {project.features[lang].map(item => {
+            const [term, ...rest] = item.split(': ')
+            return <div key={item}><dt className="font-medium text-fg">{term}</dt><dd className="text-mute">{rest.join(': ')}</dd></div>
+          })}
+        </dl>
+      </Section>
+      <Section title={t.others} media>
+        <ul className="grid gap-x-8 gap-y-12 min-[640px]:grid-cols-3">{others.map(p => <li key={p.id} data-scroll className="show"><ProjectCard project={p} /></li>)}</ul>
+      </Section>
+    </>
   )
 }
